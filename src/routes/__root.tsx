@@ -76,10 +76,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Premium World Cup 2026 dashboard: matches, teams, stats, and tournament insights." },
       { name: "author", content: "World Cup 2026" },
       { property: "og:title", content: "World Cup 2026 — Football Intelligence" },
-      { property: "og:description", content: "Matches, teams, stats, and tournament insights for the FIFA World Cup 2026." },
+      { property: "og:description", content: "Premium World Cup 2026 dashboard: matches, teams, stats, and tournament insights." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "World Cup 2026 — Football Intelligence" },
+      { name: "twitter:description", content: "Premium World Cup 2026 dashboard: matches, teams, stats, and tournament insights." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/caa7a6fb-1582-435f-9c40-f3ab8f235a90/id-preview-13caa34d--7f366a26-556a-4583-a560-8fedc64681c7.lovable.app-1779733188888.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/caa7a6fb-1582-435f-9c40-f3ab8f235a90/id-preview-13caa34d--7f366a26-556a-4583-a560-8fedc64681c7.lovable.app-1779733188888.png" },
     ],
     links: [
       {
