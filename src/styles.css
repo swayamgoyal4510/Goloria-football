@@ -2,7 +2,8 @@
 @source "../src";
 @import "tw-animate-css";
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+/* Reduced weights to cut font payload */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 @custom-variant dark (&:is(.dark *));
 
@@ -66,6 +67,8 @@
 @layer base {
   * {
     border-color: var(--color-border);
+    /* Faster, snappier tap response */
+    -webkit-tap-highlight-color: transparent;
   }
   html,
   body {
@@ -73,27 +76,52 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    scroll-behavior: smooth;
+    text-rendering: optimizeSpeed;
+    /* Smooth native-style momentum scroll */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: none;
   }
   body {
     min-height: 100vh;
   }
+  /* Interactive elements feel instant */
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  button:active,
+  a:active,
+  [role="button"]:active {
+    transform: scale(0.97);
+    transition: transform 80ms ease-out;
+  }
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
 }
 
-/* Glassmorphism card */
+/*
+ * Glass cards: backdrop-filter is GPU-expensive on mobile and stacks badly
+ * with many cards on a single scrollable page. Use solid backgrounds with a
+ * subtle border instead — visually similar, massively cheaper to paint.
+ */
 .glass-card {
-  background: linear-gradient(180deg, rgba(18, 26, 43, 0.85) 0%, rgba(16, 24, 38, 0.85) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: #101826;
   border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 .glass-card-soft {
-  background: rgba(18, 26, 43, 0.6);
+  background: #121a2b;
   border: 1px solid rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(10px);
 }
 
 .gold-text {
@@ -106,4 +134,5 @@
 }
 .no-scrollbar {
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
