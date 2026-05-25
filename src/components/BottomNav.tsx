@@ -18,9 +18,8 @@ export function BottomNav() {
         <div
           className="grid grid-cols-5 rounded-2xl border border-white/5 px-2 py-2"
           style={{
-            background: "rgba(16,24,38,0.92)",
-            backdropFilter: "blur(18px)",
-            boxShadow: "0 -6px 24px rgba(0,0,0,0.5)",
+            background: "#0d1422",
+            boxShadow: "0 -4px 16px rgba(0,0,0,0.4)",
           }}
         >
           {items.map(({ to, label, icon: Icon }) => {
