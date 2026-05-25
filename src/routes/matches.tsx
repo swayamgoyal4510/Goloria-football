@@ -5,41 +5,74 @@ import { PageShell, PageHeader, Flag } from "@/components/PageShell";
 
 export const Route = createFileRoute("/matches")({ component: MatchesPage });
 
-const tabs = ["All", "Upcoming", "Group Stage", "Knockout"] as const;
+const tabs = ["All", "Group Stage", "Round of 32", "Knockout"] as const;
 
 const matches = [
   {
-    group: "Group A · Match 1",
-    home: "Qatar",
-    homeCode: "QAT",
-    away: "Ecuador",
-    awayCode: "ECU",
-    date: "20 NOV · 18:00",
-    venue: "Al Bayt Stadium",
-    kickoff: "2026-06-12T18:00:00Z",
-    pred: { home: 32, draw: 28, away: 40 },
+    group: "Group A · Matchday 1",
+    home: "Mexico",
+    homeCode: "MEX",
+    away: "Morocco",
+    awayCode: "MAR",
+    date: "Thu 11 Jun · 20:00 CT",
+    venue: "Estadio Azteca, Mexico City",
+    kickoff: "2026-06-12T01:00:00Z",
+    pred: { home: 46, draw: 30, away: 24 },
   },
   {
-    group: "Group B · Match 2",
-    home: "England",
-    homeCode: "ENG",
-    away: "Iran",
-    awayCode: "IRN",
-    date: "21 NOV · 15:00",
-    venue: "Khalifa International Stadium",
-    kickoff: "2026-06-13T15:00:00Z",
-    pred: { home: 58, draw: 25, away: 17 },
-  },
-  {
-    group: "Group C · Match 3",
+    group: "Group D · Matchday 1",
     home: "Argentina",
     homeCode: "ARG",
-    away: "Saudi Arabia",
-    awayCode: "KSA",
-    date: "22 NOV · 12:00",
-    venue: "Lusail Stadium",
-    kickoff: "2026-06-14T12:00:00Z",
-    pred: { home: 70, draw: 20, away: 10 },
+    away: "Brazil",
+    awayCode: "BRA",
+    date: "Fri 19 Jun · 20:00 ET",
+    venue: "MetLife Stadium, New Jersey",
+    kickoff: "2026-06-20T00:00:00Z",
+    pred: { home: 38, draw: 28, away: 34 },
+  },
+  {
+    group: "Group F · Matchday 1",
+    home: "France",
+    homeCode: "FRA",
+    away: "Germany",
+    awayCode: "GER",
+    date: "Sat 20 Jun · 21:00 PT",
+    venue: "SoFi Stadium, Los Angeles",
+    kickoff: "2026-06-21T04:00:00Z",
+    pred: { home: 44, draw: 27, away: 29 },
+  },
+  {
+    group: "Group B · Matchday 1",
+    home: "England",
+    homeCode: "ENG",
+    away: "Serbia",
+    awayCode: "SRB",
+    date: "Sun 21 Jun · 15:00 ET",
+    venue: "Mercedes-Benz Stadium, Atlanta",
+    kickoff: "2026-06-21T19:00:00Z",
+    pred: { home: 62, draw: 24, away: 14 },
+  },
+  {
+    group: "Group C · Matchday 1",
+    home: "Spain",
+    homeCode: "ESP",
+    away: "Netherlands",
+    awayCode: "NED",
+    date: "Mon 22 Jun · 18:00 ET",
+    venue: "BMO Field, Toronto",
+    kickoff: "2026-06-22T22:00:00Z",
+    pred: { home: 49, draw: 28, away: 23 },
+  },
+  {
+    group: "Group H · Matchday 1",
+    home: "Portugal",
+    homeCode: "POR",
+    away: "Uruguay",
+    awayCode: "URU",
+    date: "Wed 24 Jun · 21:00 ET",
+    venue: "AT&T Stadium, Arlington",
+    kickoff: "2026-06-25T01:00:00Z",
+    pred: { home: 51, draw: 26, away: 23 },
   },
 ];
 
@@ -57,10 +90,10 @@ function useCountdown(target: string) {
 }
 
 function MatchesPage() {
-  const [tab, setTab] = useState<(typeof tabs)[number]>("Upcoming");
+  const [tab, setTab] = useState<(typeof tabs)[number]>("Group Stage");
   return (
     <PageShell>
-      <PageHeader title="Matches" />
+      <PageHeader title="Matches" subtitle="104 matches · 16 host cities" />
 
       <div className="no-scrollbar mb-5 -mx-1 flex gap-2 overflow-x-auto px-1">
         {tabs.map((t) => {
@@ -83,7 +116,7 @@ function MatchesPage() {
       </div>
 
       <h2 className="mb-3 text-xs font-semibold tracking-wider text-muted-foreground">
-        UPCOMING MATCHES
+        UPCOMING FIXTURES
       </h2>
 
       <div className="space-y-4">
@@ -126,14 +159,14 @@ function MatchCard({ m }: { m: (typeof matches)[number] }) {
           <span className="text-xs font-bold">{m.away.toUpperCase()}</span>
         </div>
       </div>
-      <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-3 text-[11px] text-muted-foreground">
+      <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/5 pt-3 text-[11px] text-muted-foreground">
         <span className="flex items-center gap-1">
           <Clock className="h-3 w-3" />
           {m.date}
         </span>
-        <span className="flex items-center gap-1">
-          <MapPin className="h-3 w-3" />
-          {m.venue}
+        <span className="flex items-center gap-1 truncate">
+          <MapPin className="h-3 w-3 shrink-0" />
+          <span className="truncate">{m.venue}</span>
         </span>
       </div>
 
@@ -148,9 +181,13 @@ function MatchCard({ m }: { m: (typeof matches)[number] }) {
           <div className="bg-white/15" style={{ width: `${m.pred.away}%` }} />
         </div>
         <div className="mt-1.5 flex justify-between text-[10px] text-muted-foreground">
-          <span>{m.pred.home}% {m.homeCode}</span>
+          <span>
+            {m.pred.home}% {m.homeCode}
+          </span>
           <span>{m.pred.draw}% Draw</span>
-          <span>{m.pred.away}% {m.awayCode}</span>
+          <span>
+            {m.pred.away}% {m.awayCode}
+          </span>
         </div>
       </div>
     </article>
