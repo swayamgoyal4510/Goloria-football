@@ -1,0 +1,158 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Star, MapPin, Clock, TrendingUp } from "lucide-react";
+import { PageShell, PageHeader, Flag } from "@/components/PageShell";
+
+export const Route = createFileRoute("/matches")({ component: MatchesPage });
+
+const tabs = ["All", "Upcoming", "Group Stage", "Knockout"] as const;
+
+const matches = [
+  {
+    group: "Group A · Match 1",
+    home: "Qatar",
+    homeCode: "QAT",
+    away: "Ecuador",
+    awayCode: "ECU",
+    date: "20 NOV · 18:00",
+    venue: "Al Bayt Stadium",
+    kickoff: "2026-06-12T18:00:00Z",
+    pred: { home: 32, draw: 28, away: 40 },
+  },
+  {
+    group: "Group B · Match 2",
+    home: "England",
+    homeCode: "ENG",
+    away: "Iran",
+    awayCode: "IRN",
+    date: "21 NOV · 15:00",
+    venue: "Khalifa International Stadium",
+    kickoff: "2026-06-13T15:00:00Z",
+    pred: { home: 58, draw: 25, away: 17 },
+  },
+  {
+    group: "Group C · Match 3",
+    home: "Argentina",
+    homeCode: "ARG",
+    away: "Saudi Arabia",
+    awayCode: "KSA",
+    date: "22 NOV · 12:00",
+    venue: "Lusail Stadium",
+    kickoff: "2026-06-14T12:00:00Z",
+    pred: { home: 70, draw: 20, away: 10 },
+  },
+];
+
+function useCountdown(target: string) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(id);
+  }, []);
+  const diff = Math.max(0, new Date(target).getTime() - now);
+  const d = Math.floor(diff / 86_400_000);
+  const h = Math.floor((diff % 86_400_000) / 3_600_000);
+  const m = Math.floor((diff % 3_600_000) / 60_000);
+  return { d, h, m };
+}
+
+function MatchesPage() {
+  const [tab, setTab] = useState<(typeof tabs)[number]>("Upcoming");
+  return (
+    <PageShell>
+      <PageHeader title="Matches" />
+
+      <div className="no-scrollbar mb-5 -mx-1 flex gap-2 overflow-x-auto px-1">
+        {tabs.map((t) => {
+          const active = t === tab;
+          return (
+            <button
+              key={t}
+              onClick={() => setTab(t)}
+              className={
+                "shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors " +
+                (active
+                  ? "bg-[var(--gold)] text-[var(--primary-foreground)]"
+                  : "bg-[var(--card-2)] text-muted-foreground")
+              }
+            >
+              {t}
+            </button>
+          );
+        })}
+      </div>
+
+      <h2 className="mb-3 text-xs font-semibold tracking-wider text-muted-foreground">
+        UPCOMING MATCHES
+      </h2>
+
+      <div className="space-y-4">
+        {matches.map((m) => (
+          <MatchCard key={m.group} m={m} />
+        ))}
+      </div>
+
+      <button className="mt-6 w-full rounded-2xl border border-[var(--gold)]/30 py-3 text-center text-sm font-semibold text-[var(--gold)]">
+        View Full Schedule
+      </button>
+    </PageShell>
+  );
+}
+
+function MatchCard({ m }: { m: (typeof matches)[number] }) {
+  const c = useCountdown(m.kickoff);
+  return (
+    <article className="glass-card rounded-2xl p-4">
+      <div className="mb-3 flex items-center justify-between">
+        <div className="rounded-md bg-black/30 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-muted-foreground">
+          {m.group}
+        </div>
+        <Star className="h-4 w-4 text-muted-foreground" />
+      </div>
+      <div className="grid grid-cols-3 items-center">
+        <div className="flex flex-col items-center gap-2">
+          <Flag code={m.homeCode} />
+          <span className="text-xs font-bold">{m.home.toUpperCase()}</span>
+        </div>
+        <div className="text-center">
+          <div className="text-xs font-bold text-muted-foreground">VS</div>
+          <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-black/30 px-2 py-0.5 text-[10px] font-semibold text-[var(--gold)]">
+            <Clock className="h-3 w-3" />
+            {c.d}d {c.h}h {c.m}m
+          </div>
+        </div>
+        <div className="flex flex-col items-center gap-2">
+          <Flag code={m.awayCode} />
+          <span className="text-xs font-bold">{m.away.toUpperCase()}</span>
+        </div>
+      </div>
+      <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-3 text-[11px] text-muted-foreground">
+        <span className="flex items-center gap-1">
+          <Clock className="h-3 w-3" />
+          {m.date}
+        </span>
+        <span className="flex items-center gap-1">
+          <MapPin className="h-3 w-3" />
+          {m.venue}
+        </span>
+      </div>
+
+      <div className="mt-4">
+        <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
+          <TrendingUp className="h-3 w-3 text-[var(--gold)]" />
+          MATCH PREDICTION
+        </div>
+        <div className="flex h-2 overflow-hidden rounded-full bg-[var(--card-2)]">
+          <div className="bg-[var(--gold)]" style={{ width: `${m.pred.home}%` }} />
+          <div className="bg-muted-foreground/40" style={{ width: `${m.pred.draw}%` }} />
+          <div className="bg-white/15" style={{ width: `${m.pred.away}%` }} />
+        </div>
+        <div className="mt-1.5 flex justify-between text-[10px] text-muted-foreground">
+          <span>{m.pred.home}% {m.homeCode}</span>
+          <span>{m.pred.draw}% Draw</span>
+          <span>{m.pred.away}% {m.awayCode}</span>
+        </div>
+      </div>
+    </article>
+  );
+}
