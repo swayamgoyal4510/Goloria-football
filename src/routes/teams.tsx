@@ -10,56 +10,93 @@ type Team = {
   code: string;
   rank: number;
   group: string;
+  coach: string;
   keyPlayer: { num: number; name: string };
   value: string;
   form: ("W" | "D" | "L")[];
 };
 
+// FIFA ranking style ordering (realistic late-2025 / 2026 cycle)
 const teams: Team[] = [
   {
-    name: "Brazil",
-    code: "BR",
-    rank: 3,
-    group: "A",
-    keyPlayer: { num: 7, name: "Vinícius Jr." },
-    value: "€850M",
+    name: "Argentina",
+    code: "ARG",
+    rank: 1,
+    group: "D",
+    coach: "Lionel Scaloni",
+    keyPlayer: { num: 10, name: "L. Messi" },
+    value: "€615M",
     form: ["W", "W", "D", "W", "W"],
   },
   {
-    name: "Argentina",
-    code: "AR",
-    rank: 1,
-    group: "A",
-    keyPlayer: { num: 10, name: "Messi" },
-    value: "€780M",
-    form: ["W", "W", "W", "L", "W"],
-  },
-  {
     name: "France",
-    code: "FR",
+    code: "FRA",
     rank: 2,
-    group: "B",
-    keyPlayer: { num: 10, name: "Mbappé" },
+    group: "F",
+    coach: "Didier Deschamps",
+    keyPlayer: { num: 10, name: "K. Mbappé" },
     value: "€1.05B",
     form: ["W", "W", "W", "D", "W"],
   },
   {
-    name: "England",
-    code: "EN",
-    rank: 4,
+    name: "Spain",
+    code: "ESP",
+    rank: 3,
     group: "C",
-    keyPlayer: { num: 9, name: "Kane" },
-    value: "€1.12B",
+    coach: "Luis de la Fuente",
+    keyPlayer: { num: 19, name: "L. Yamal" },
+    value: "€1.20B",
+    form: ["W", "W", "W", "W", "D"],
+  },
+  {
+    name: "England",
+    code: "ENG",
+    rank: 4,
+    group: "B",
+    coach: "Thomas Tuchel",
+    keyPlayer: { num: 9, name: "H. Kane" },
+    value: "€1.35B",
     form: ["W", "D", "W", "W", "L"],
   },
   {
-    name: "Spain",
-    code: "ES",
+    name: "Brazil",
+    code: "BRA",
     rank: 5,
     group: "D",
-    keyPlayer: { num: 17, name: "Yamal" },
-    value: "€920M",
-    form: ["W", "W", "W", "W", "D"],
+    coach: "Carlo Ancelotti",
+    keyPlayer: { num: 7, name: "Vinícius Jr." },
+    value: "€990M",
+    form: ["W", "W", "L", "W", "W"],
+  },
+  {
+    name: "Portugal",
+    code: "POR",
+    rank: 6,
+    group: "H",
+    coach: "Roberto Martínez",
+    keyPlayer: { num: 7, name: "C. Ronaldo" },
+    value: "€870M",
+    form: ["W", "W", "W", "L", "W"],
+  },
+  {
+    name: "Netherlands",
+    code: "NED",
+    rank: 7,
+    group: "C",
+    coach: "Ronald Koeman",
+    keyPlayer: { num: 4, name: "V. van Dijk" },
+    value: "€720M",
+    form: ["D", "W", "W", "W", "D"],
+  },
+  {
+    name: "Germany",
+    code: "GER",
+    rank: 9,
+    group: "F",
+    coach: "Julian Nagelsmann",
+    keyPlayer: { num: 10, name: "J. Musiala" },
+    value: "€865M",
+    form: ["W", "L", "W", "W", "D"],
   },
 ];
 
@@ -68,7 +105,7 @@ function TeamsPage() {
   const filtered = teams.filter((t) => t.name.toLowerCase().includes(q.toLowerCase()));
   return (
     <PageShell>
-      <PageHeader title="Teams" subtitle="32 National Teams Competing" />
+      <PageHeader title="Teams" subtitle="48 nations · 12 groups" />
 
       <div className="mb-5 flex items-center gap-2 rounded-2xl bg-[var(--card-2)] px-4 py-3">
         <Search className="h-4 w-4 text-muted-foreground" />
@@ -107,8 +144,9 @@ function TeamCard({ t }: { t: Team }) {
         <div className="flex-1">
           <h3 className="text-lg font-bold">{t.name}</h3>
           <p className="text-xs text-muted-foreground">
-            FIFA Rank: {t.rank} · Group {t.group}
+            FIFA Rank #{t.rank} · Group {t.group}
           </p>
+          <p className="text-[11px] text-muted-foreground">Manager: {t.coach}</p>
         </div>
         <div className="rounded-xl bg-black/30 px-3 py-2 text-base font-bold text-[var(--gold)]">
           #{t.rank}
@@ -132,7 +170,7 @@ function TeamCard({ t }: { t: Team }) {
       </div>
 
       <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-3">
-        <span className="text-xs text-muted-foreground">Recent Form</span>
+        <span className="text-xs text-muted-foreground">Last 5</span>
         <div className="flex gap-1.5">
           {t.form.map((f, i) => (
             <span

@@ -5,19 +5,46 @@ import { PageShell, Flag } from "@/components/PageShell";
 export const Route = createFileRoute("/")({ component: Home });
 
 const upcoming = [
-  { home: "France", homeCode: "FR", away: "Germany", awayCode: "DE", time: "Wed, 5:00 PM", venue: "SoFi Stadium" },
-  { home: "Spain", homeCode: "ES", away: "Italy", awayCode: "IT", time: "Thu, 2:30 PM", venue: "Rose Bowl" },
+  {
+    home: "France",
+    homeCode: "FRA",
+    away: "Germany",
+    awayCode: "GER",
+    time: "Sat 20 Jun · 21:00",
+    venue: "SoFi Stadium, LA",
+  },
+  {
+    home: "Spain",
+    homeCode: "ESP",
+    away: "Netherlands",
+    awayCode: "NED",
+    time: "Sun 21 Jun · 18:00",
+    venue: "MetLife Stadium, NJ",
+  },
 ];
 
 const news = [
-  { tag: "Squad News", time: "2 hours ago", title: "Brazil announces final 26-man squad" },
-  { tag: "Exclusive", time: "5 hours ago", title: "Messi declares 2026 will be his last World Cup" },
+  {
+    tag: "Squad News",
+    time: "2 hours ago",
+    title: "Brazil name 26-man squad: Vinícius and Rodrygo lead attack",
+  },
+  {
+    tag: "Exclusive",
+    time: "5 hours ago",
+    title: "Messi confirms 2026 will be his final World Cup appearance",
+  },
+  {
+    tag: "Tactics",
+    time: "Yesterday",
+    title: "Tuchel's England settle on 4-2-3-1 ahead of opener vs Serbia",
+  },
 ];
 
 const watch = [
   { num: 7, name: "Vinícius Jr.", country: "Brazil" },
   { num: 10, name: "Mbappé", country: "France" },
-  { num: 9, name: "Haaland", country: "Norway" },
+  { num: 19, name: "Yamal", country: "Spain" },
 ];
 
 function Home() {
@@ -29,7 +56,9 @@ function Home() {
           <span className="mt-1 block h-9 w-1 rounded-full bg-[var(--gold)]" />
           <div>
             <h1 className="text-[28px] leading-tight font-bold">World Cup 2026</h1>
-            <p className="mt-1 text-sm text-muted-foreground">USA · Canada · Mexico</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              11 Jun – 19 Jul · USA · Canada · Mexico
+            </p>
           </div>
         </div>
         <button className="rounded-full p-2 text-muted-foreground hover:text-foreground">
@@ -41,19 +70,19 @@ function Home() {
       <section className="glass-card rounded-2xl p-5 mb-7">
         <div className="flex items-center gap-2 mb-5">
           <span className="rounded-full bg-[var(--gold)] px-3 py-1 text-[11px] font-bold tracking-wider text-[var(--primary-foreground)]">
-            FEATURED
+            FEATURED · GROUP D
           </span>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Clock className="h-3.5 w-3.5" />
-            Tomorrow, 3:00 PM EST
+            Fri 19 Jun · 20:00 ET
           </div>
         </div>
         <div className="grid grid-cols-3 items-center">
           <div className="flex flex-col items-center gap-2">
-            <Flag code="BR" className="!h-16 !w-16 text-base" />
+            <Flag code="BRA" className="!h-16 !w-16 text-base" />
             <div className="text-center">
               <div className="font-bold">Brazil</div>
-              <div className="text-xs text-muted-foreground">5x Champion</div>
+              <div className="text-xs text-muted-foreground">5× Champion</div>
             </div>
           </div>
           <div className="flex flex-col items-center">
@@ -61,10 +90,10 @@ function Home() {
             <div className="mt-1 h-0.5 w-10 rounded-full bg-[var(--gold)]" />
           </div>
           <div className="flex flex-col items-center gap-2">
-            <Flag code="AR" className="!h-16 !w-16 text-base" />
+            <Flag code="ARG" className="!h-16 !w-16 text-base" />
             <div className="text-center">
               <div className="font-bold">Argentina</div>
-              <div className="text-xs text-muted-foreground">3x Champion</div>
+              <div className="text-xs text-muted-foreground">3× Champion</div>
             </div>
           </div>
         </div>
@@ -150,17 +179,44 @@ function Home() {
       <SectionTitle icon={<AlertCircle className="h-4 w-4 text-[var(--gold)]" />}>
         Injury Updates
       </SectionTitle>
-      <div className="glass-card-soft flex items-center justify-between rounded-2xl p-4">
-        <div>
-          <div className="font-bold">Neymar Jr.</div>
-          <div className="text-xs text-muted-foreground">Brazil</div>
-          <div className="text-xs text-muted-foreground">Ankle strain</div>
-        </div>
-        <span className="rounded-full bg-black/40 px-3 py-1 text-[11px] font-semibold text-[var(--gold)]">
-          Doubtful
-        </span>
+      <div className="space-y-3">
+        <InjuryRow name="Rodri" country="Spain" issue="Knee (ACL) — return uncertain" status="Out" />
+        <InjuryRow name="Neymar Jr." country="Brazil" issue="Hamstring strain" status="Doubtful" />
+        <InjuryRow name="Bukayo Saka" country="England" issue="Calf knock" status="Doubtful" />
       </div>
     </PageShell>
+  );
+}
+
+function InjuryRow({
+  name,
+  country,
+  issue,
+  status,
+}: {
+  name: string;
+  country: string;
+  issue: string;
+  status: "Out" | "Doubtful";
+}) {
+  return (
+    <div className="glass-card-soft flex items-center justify-between rounded-2xl p-4">
+      <div>
+        <div className="font-bold">{name}</div>
+        <div className="text-xs text-muted-foreground">{country}</div>
+        <div className="text-xs text-muted-foreground">{issue}</div>
+      </div>
+      <span
+        className={
+          "rounded-full px-3 py-1 text-[11px] font-semibold " +
+          (status === "Out"
+            ? "bg-red-500/15 text-red-400"
+            : "bg-black/40 text-[var(--gold)]")
+        }
+      >
+        {status}
+      </span>
+    </div>
   );
 }
 
