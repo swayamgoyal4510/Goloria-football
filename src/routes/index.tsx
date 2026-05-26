@@ -147,8 +147,8 @@ function Home() {
         )}
         {scorersQ.data?.scorers.map((s) => (
           <div key={s.player.id} className="glass-card-soft rounded-2xl p-3 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-[var(--gold)] p-1.5">
-              <img src={s.team.crest} alt={s.team.tla} className="h-full w-full object-contain" />
+            <div className="mx-auto">
+              <Flag code={s.team.tla} className="!h-12 !w-12 !text-xs" />
             </div>
             <div className="mt-2 truncate text-sm font-semibold">{s.player.name}</div>
             <div className="text-[11px] text-muted-foreground">{s.team.tla}</div>

@@ -28,40 +28,37 @@ export function PageHeader({
   );
 }
 
+// Deterministic hue from a string so each team gets a stable accent color
+function hueFrom(code: string) {
+  let h = 0;
+  for (let i = 0; i < code.length; i++) h = (h * 31 + code.charCodeAt(i)) % 360;
+  return h;
+}
+
 export function Flag({
   code,
-  crest,
+  // `crest` is accepted for API compatibility but intentionally NOT rendered —
+  // we use clean minimal monogram badges instead of official club/federation crests.
+  crest: _crest,
   className = "",
 }: {
   code: string;
   crest?: string;
   className?: string;
 }) {
-  if (crest) {
-    return (
-      <div
-        className={
-          "flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[var(--card-2)] p-1.5 " +
-          className
-        }
-      >
-        <img
-          src={crest}
-          alt={code}
-          loading="lazy"
-          className="h-full w-full object-contain"
-        />
-      </div>
-    );
-  }
+  const label = (code || "?").slice(0, 3).toUpperCase();
+  const hue = hueFrom(label);
+  const bg = `linear-gradient(135deg, hsl(${hue} 45% 22%), hsl(${(hue + 30) % 360} 50% 14%))`;
   return (
     <div
+      aria-label={label}
       className={
-        "flex h-10 w-10 items-center justify-center rounded-full bg-[var(--card-2)] text-xs font-bold tracking-wider text-muted-foreground " +
+        "flex h-10 w-10 items-center justify-center rounded-full text-[10px] font-bold tracking-wider text-[var(--gold)] ring-1 ring-[var(--gold)]/25 " +
         className
       }
+      style={{ background: bg }}
     >
-      {code}
+      {label}
     </div>
   );
 }
