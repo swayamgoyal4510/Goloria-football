@@ -1,113 +1,139 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Trophy, TrendingUp, Footprints, Award } from "lucide-react";
-import { PageShell, PageHeader, Flag } from "@/components/PageShell";
+import { useServerFn } from "@tanstack/react-start";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { Trophy, TrendingUp, Footprints } from "lucide-react";
+import { PageShell, PageHeader, Flag, LoadingBlock, ErrorBlock } from "@/components/PageShell";
+import { getScorers, getStandings } from "@/lib/football.functions";
 
 export const Route = createFileRoute("/stats")({ component: StatsPage });
 
-// FIFA-style World Ranking points (representative)
-const rankings = [
-  { rank: 1, name: "Argentina", code: "ARG", pts: 1886, diff: "+0" },
-  { rank: 2, name: "France", code: "FRA", pts: 1859, diff: "+1" },
-  { rank: 3, name: "Spain", code: "ESP", pts: 1854, diff: "+2" },
-  { rank: 4, name: "England", code: "ENG", pts: 1820, diff: "-1" },
-  { rank: 5, name: "Brazil", code: "BRA", pts: 1776, diff: "-2" },
-];
-
-// Qualifying-cycle top scorers (representative)
-const scorers = [
-  { name: "Erling Haaland", country: "Norway", goals: 12 },
-  { name: "Harry Kane", country: "England", goals: 10 },
-  { name: "Kylian Mbappé", country: "France", goals: 9 },
-  { name: "Cristiano Ronaldo", country: "Portugal", goals: 8 },
-];
-
-const assists = [
-  { name: "Kevin De Bruyne", country: "Belgium", n: 9 },
-  { name: "Bruno Fernandes", country: "Portugal", n: 7 },
-  { name: "Lionel Messi", country: "Argentina", n: 6 },
-  { name: "Jude Bellingham", country: "England", n: 5 },
-];
-
-const goldenBoot = [
-  { name: "Kylian Mbappé", country: "France", code: "FRA", year: 2022, goals: 8 },
-  { name: "Harry Kane", country: "England", code: "ENG", year: 2018, goals: 6 },
-  { name: "James Rodríguez", country: "Colombia", code: "COL", year: 2014, goals: 6 },
-  { name: "Thomas Müller", country: "Germany", code: "GER", year: 2010, goals: 5 },
-];
-
-const champs = [
-  { year: 2022, winner: "Argentina", wCode: "ARG", runner: "France", rCode: "FRA" },
-  { year: 2018, winner: "France", wCode: "FRA", runner: "Croatia", rCode: "CRO" },
-  { year: 2014, winner: "Germany", wCode: "GER", runner: "Argentina", rCode: "ARG" },
-  { year: 2010, winner: "Spain", wCode: "ESP", runner: "Netherlands", rCode: "NED" },
-  { year: 2006, winner: "Italy", wCode: "ITA", runner: "France", rCode: "FRA" },
-];
+const competitions = [
+  { code: "PL", label: "Premier League" },
+  { code: "PD", label: "La Liga" },
+  { code: "SA", label: "Serie A" },
+  { code: "BL1", label: "Bundesliga" },
+  { code: "FL1", label: "Ligue 1" },
+  { code: "CL", label: "Champions League" },
+] as const;
 
 function StatsPage() {
+  const [comp, setComp] = useState<(typeof competitions)[number]["code"]>("PL");
+
+  const scorersFn = useServerFn(getScorers);
+  const standingsFn = useServerFn(getStandings);
+
+  const scorersQ = useQuery({
+    queryKey: ["stats", "scorers", comp],
+    queryFn: () => scorersFn({ data: { competition: comp, limit: 10 } }),
+    staleTime: 10 * 60_000,
+  });
+
+  const standingsQ = useQuery({
+    queryKey: ["stats", "standings", comp],
+    queryFn: () => standingsFn({ data: { competition: comp } }),
+    staleTime: 10 * 60_000,
+  });
+
   return (
     <PageShell>
-      <PageHeader title="Stats" subtitle="Tournament insights & leaderboards" />
+      <PageHeader title="Stats" subtitle="Live leaderboards & insights" />
 
-      <Section icon={<Trophy />} title="FIFA World Ranking">
+      <div className="no-scrollbar mb-5 -mx-1 flex gap-2 overflow-x-auto px-1">
+        {competitions.map((c) => {
+          const isActive = c.code === comp;
+          return (
+            <button
+              key={c.code}
+              onClick={() => setComp(c.code)}
+              className={
+                "shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors " +
+                (isActive
+                  ? "bg-[var(--gold)] text-[var(--primary-foreground)]"
+                  : "bg-[var(--card-2)] text-muted-foreground")
+              }
+            >
+              {c.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <Section icon={<Footprints />} title="Top Scorers">
+        {scorersQ.isLoading && <LoadingBlock label="Loading scorers…" />}
+        {scorersQ.error && <ErrorBlock message={(scorersQ.error as Error).message} />}
         <div className="space-y-2.5">
-          {rankings.map((r) => (
-            <div key={r.name} className="flex items-center gap-3 rounded-xl bg-black/20 px-3 py-3">
+          {scorersQ.data?.scorers.map((s, i) => (
+            <div key={s.player.id} className="flex items-center gap-3 rounded-xl bg-black/20 p-3">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--gold)]/15 text-xs font-bold text-[var(--gold)]">
+                {i + 1}
+              </span>
+              <Flag code={s.team.tla} crest={s.team.crest} className="!h-10 !w-10" />
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-sm font-bold">{s.player.name}</div>
+                <div className="text-xs text-muted-foreground">
+                  {s.team.name}
+                  {s.player.nationality ? ` · ${s.player.nationality}` : ""}
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-sm font-bold text-[var(--gold)]">{s.goals}</div>
+                <div className="text-[10px] text-muted-foreground">GOALS</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section icon={<TrendingUp />} title="Assists Leaderboard">
+        <div className="space-y-2.5">
+          {[...(scorersQ.data?.scorers ?? [])]
+            .filter((s) => (s.assists ?? 0) > 0)
+            .sort((a, b) => (b.assists ?? 0) - (a.assists ?? 0))
+            .slice(0, 8)
+            .map((s, i) => (
+              <div key={s.player.id} className="flex items-center gap-3 rounded-xl bg-black/20 p-3">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--gold)]/15 text-xs font-bold text-[var(--gold)]">
+                  {i + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-bold">{s.player.name}</div>
+                  <div className="text-xs text-muted-foreground">{s.team.name}</div>
+                </div>
+                <div className="text-sm font-bold text-[var(--gold)]">{s.assists} assists</div>
+              </div>
+            ))}
+          {scorersQ.data && scorersQ.data.scorers.every((s) => !s.assists) && (
+            <div className="rounded-xl bg-black/20 p-3 text-xs text-muted-foreground">
+              Assist data not provided for this competition.
+            </div>
+          )}
+        </div>
+      </Section>
+
+      <Section icon={<Trophy />} title="League Standings">
+        {standingsQ.isLoading && <LoadingBlock label="Loading standings…" />}
+        {standingsQ.error && <ErrorBlock message={(standingsQ.error as Error).message} />}
+        <div className="space-y-2">
+          {standingsQ.data?.table.slice(0, 8).map((r) => (
+            <div key={r.team.id} className="flex items-center gap-3 rounded-xl bg-black/20 px-3 py-2.5">
               <span
                 className={
                   "flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold " +
-                  (r.rank === 1
+                  (r.position === 1
                     ? "bg-[var(--gold)] text-[var(--primary-foreground)]"
                     : "bg-[var(--gold)]/15 text-[var(--gold)]")
                 }
               >
-                {r.rank}
+                {r.position}
               </span>
-              <Flag code={r.code} className="!h-8 !w-8 text-[10px]" />
-              <span className="flex-1 font-bold">{r.name}</span>
+              <Flag code={r.team.tla} crest={r.team.crest} className="!h-8 !w-8" />
+              <span className="flex-1 truncate text-sm font-bold">{r.team.shortName}</span>
               <div className="text-right">
-                <div className="text-sm font-bold text-[var(--gold)]">{r.pts}</div>
-                <div className="text-[10px] text-muted-foreground">{r.diff}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section icon={<Footprints />} title="Top Scorers · Qualifiers">
-        <Leaderboard
-          items={scorers.map((s) => ({
-            name: s.name,
-            country: s.country,
-            value: `${s.goals} goals`,
-          }))}
-        />
-      </Section>
-
-      <Section icon={<TrendingUp />} title="Assists Leaderboard">
-        <Leaderboard
-          items={assists.map((a) => ({
-            name: a.name,
-            country: a.country,
-            value: `${a.n} assists`,
-          }))}
-        />
-      </Section>
-
-      <Section icon={<Award />} title="Golden Boot Winners">
-        <div className="space-y-2.5">
-          {goldenBoot.map((g) => (
-            <div key={g.year} className="flex items-center gap-3 rounded-xl bg-black/20 p-3">
-              <Flag code={g.code} className="!h-10 !w-10 text-[10px]" />
-              <div className="flex-1">
-                <div className="text-sm font-bold">{g.name}</div>
-                <div className="text-xs text-muted-foreground">{g.country}</div>
-              </div>
-              <div className="text-right">
-                <div className="rounded-md border border-[var(--gold)]/40 px-2 py-0.5 text-xs font-bold text-[var(--gold)]">
-                  {g.year}
-                </div>
-                <div className="mt-1 text-[10px] font-semibold text-[var(--gold)]">
-                  {g.goals} goals
+                <div className="text-sm font-bold text-[var(--gold)]">{r.points}</div>
+                <div className="text-[10px] text-muted-foreground">
+                  {r.goalDifference > 0 ? "+" : ""}
+                  {r.goalDifference} GD
                 </div>
               </div>
             </div>
@@ -115,59 +141,37 @@ function StatsPage() {
         </div>
       </Section>
 
-      <Section icon={<Trophy />} title="Previous Champions">
-        <div className="space-y-2.5">
-          {champs.map((c) => (
-            <div
-              key={c.year}
-              className="grid grid-cols-[auto_1fr_auto_1fr] items-center gap-3 rounded-xl bg-black/20 p-3"
-            >
-              <span className="rounded-md border border-[var(--gold)]/40 px-2 py-0.5 text-xs font-bold text-[var(--gold)]">
-                {c.year}
+      <Section icon={<TrendingUp />} title="Season Info">
+        {standingsQ.data?.season && (
+          <ul className="space-y-2 text-sm text-muted-foreground">
+            <li className="flex justify-between">
+              <span>Competition</span>
+              <span className="font-semibold text-foreground">{standingsQ.data.competition.name}</span>
+            </li>
+            <li className="flex justify-between">
+              <span>Season starts</span>
+              <span className="font-semibold text-foreground">
+                {new Date(standingsQ.data.season.startDate).toLocaleDateString()}
               </span>
-              <div className="flex items-center gap-2">
-                <Flag code={c.wCode} className="!h-7 !w-7 text-[10px]" />
-                <div>
-                  <div className="text-xs font-bold leading-tight">{c.winner}</div>
-                  <div className="text-[10px] text-muted-foreground">Champion</div>
-                </div>
-              </div>
-              <Trophy className="h-4 w-4 text-[var(--gold)]" />
-              <div className="flex items-center gap-2">
-                <Flag code={c.rCode} className="!h-7 !w-7 text-[10px]" />
-                <div>
-                  <div className="text-xs font-bold leading-tight">{c.runner}</div>
-                  <div className="text-[10px] text-muted-foreground">Runner-up</div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section icon={<TrendingUp />} title="Tournament Format">
-        <ul className="space-y-2 text-sm text-muted-foreground">
-          <li className="flex justify-between">
-            <span>Teams</span>
-            <span className="font-semibold text-foreground">48</span>
-          </li>
-          <li className="flex justify-between">
-            <span>Groups</span>
-            <span className="font-semibold text-foreground">12 × 4</span>
-          </li>
-          <li className="flex justify-between">
-            <span>Total matches</span>
-            <span className="font-semibold text-foreground">104</span>
-          </li>
-          <li className="flex justify-between">
-            <span>Host cities</span>
-            <span className="font-semibold text-foreground">16 · 3 nations</span>
-          </li>
-          <li className="flex justify-between">
-            <span>Final</span>
-            <span className="font-semibold text-foreground">19 Jul · MetLife</span>
-          </li>
-        </ul>
+            </li>
+            <li className="flex justify-between">
+              <span>Season ends</span>
+              <span className="font-semibold text-foreground">
+                {new Date(standingsQ.data.season.endDate).toLocaleDateString()}
+              </span>
+            </li>
+            <li className="flex justify-between">
+              <span>Current matchday</span>
+              <span className="font-semibold text-foreground">
+                {standingsQ.data.season.currentMatchday}
+              </span>
+            </li>
+            <li className="flex justify-between">
+              <span>Teams</span>
+              <span className="font-semibold text-foreground">{standingsQ.data.table.length}</span>
+            </li>
+          </ul>
+        )}
       </Section>
     </PageShell>
   );
@@ -190,28 +194,5 @@ function Section({
       </div>
       {children}
     </section>
-  );
-}
-
-function Leaderboard({
-  items,
-}: {
-  items: { name: string; country: string; value: string }[];
-}) {
-  return (
-    <div className="space-y-2.5">
-      {items.map((it, i) => (
-        <div key={it.name} className="flex items-center gap-3 rounded-xl bg-black/20 p-3">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--gold)]/15 text-xs font-bold text-[var(--gold)]">
-            {i + 1}
-          </span>
-          <div className="flex-1">
-            <div className="text-sm font-bold">{it.name}</div>
-            <div className="text-xs text-muted-foreground">{it.country}</div>
-          </div>
-          <div className="text-sm font-bold text-[var(--gold)]">{it.value}</div>
-        </div>
-      ))}
-    </div>
   );
 }
