@@ -1,111 +1,64 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useQuery } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
 import { Search, Star } from "lucide-react";
-import { PageShell, PageHeader, Flag } from "@/components/PageShell";
+import { PageShell, PageHeader, Flag, LoadingBlock, ErrorBlock } from "@/components/PageShell";
+import { getStandings } from "@/lib/football.functions";
 
 export const Route = createFileRoute("/teams")({ component: TeamsPage });
 
-type Team = {
-  name: string;
-  code: string;
-  rank: number;
-  group: string;
-  coach: string;
-  keyPlayer: { num: number; name: string };
-  value: string;
-  form: ("W" | "D" | "L")[];
-};
-
-// FIFA ranking style ordering (realistic late-2025 / 2026 cycle)
-const teams: Team[] = [
-  {
-    name: "Argentina",
-    code: "ARG",
-    rank: 1,
-    group: "D",
-    coach: "Lionel Scaloni",
-    keyPlayer: { num: 10, name: "L. Messi" },
-    value: "€615M",
-    form: ["W", "W", "D", "W", "W"],
-  },
-  {
-    name: "France",
-    code: "FRA",
-    rank: 2,
-    group: "F",
-    coach: "Didier Deschamps",
-    keyPlayer: { num: 10, name: "K. Mbappé" },
-    value: "€1.05B",
-    form: ["W", "W", "W", "D", "W"],
-  },
-  {
-    name: "Spain",
-    code: "ESP",
-    rank: 3,
-    group: "C",
-    coach: "Luis de la Fuente",
-    keyPlayer: { num: 19, name: "L. Yamal" },
-    value: "€1.20B",
-    form: ["W", "W", "W", "W", "D"],
-  },
-  {
-    name: "England",
-    code: "ENG",
-    rank: 4,
-    group: "B",
-    coach: "Thomas Tuchel",
-    keyPlayer: { num: 9, name: "H. Kane" },
-    value: "€1.35B",
-    form: ["W", "D", "W", "W", "L"],
-  },
-  {
-    name: "Brazil",
-    code: "BRA",
-    rank: 5,
-    group: "D",
-    coach: "Carlo Ancelotti",
-    keyPlayer: { num: 7, name: "Vinícius Jr." },
-    value: "€990M",
-    form: ["W", "W", "L", "W", "W"],
-  },
-  {
-    name: "Portugal",
-    code: "POR",
-    rank: 6,
-    group: "H",
-    coach: "Roberto Martínez",
-    keyPlayer: { num: 7, name: "C. Ronaldo" },
-    value: "€870M",
-    form: ["W", "W", "W", "L", "W"],
-  },
-  {
-    name: "Netherlands",
-    code: "NED",
-    rank: 7,
-    group: "C",
-    coach: "Ronald Koeman",
-    keyPlayer: { num: 4, name: "V. van Dijk" },
-    value: "€720M",
-    form: ["D", "W", "W", "W", "D"],
-  },
-  {
-    name: "Germany",
-    code: "GER",
-    rank: 9,
-    group: "F",
-    coach: "Julian Nagelsmann",
-    keyPlayer: { num: 10, name: "J. Musiala" },
-    value: "€865M",
-    form: ["W", "L", "W", "W", "D"],
-  },
-];
+const competitions = [
+  { code: "PL", label: "Premier League" },
+  { code: "PD", label: "La Liga" },
+  { code: "SA", label: "Serie A" },
+  { code: "BL1", label: "Bundesliga" },
+  { code: "FL1", label: "Ligue 1" },
+] as const;
 
 function TeamsPage() {
+  const [comp, setComp] = useState<(typeof competitions)[number]["code"]>("PL");
   const [q, setQ] = useState("");
-  const filtered = teams.filter((t) => t.name.toLowerCase().includes(q.toLowerCase()));
+  const fn = useServerFn(getStandings);
+  const query = useQuery({
+    queryKey: ["standings", comp],
+    queryFn: () => fn({ data: { competition: comp } }),
+    staleTime: 10 * 60_000,
+  });
+
+  const filtered = useMemo(() => {
+    const tbl = query.data?.table ?? [];
+    if (!q) return tbl;
+    const ql = q.toLowerCase();
+    return tbl.filter((t) => t.team.name.toLowerCase().includes(ql));
+  }, [query.data, q]);
+
   return (
     <PageShell>
-      <PageHeader title="Teams" subtitle="48 nations · 12 groups" />
+      <PageHeader
+        title="Teams"
+        subtitle={query.data?.competition.name ?? "League standings"}
+      />
+
+      <div className="no-scrollbar mb-4 -mx-1 flex gap-2 overflow-x-auto px-1">
+        {competitions.map((c) => {
+          const isActive = c.code === comp;
+          return (
+            <button
+              key={c.code}
+              onClick={() => setComp(c.code)}
+              className={
+                "shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors " +
+                (isActive
+                  ? "bg-[var(--gold)] text-[var(--primary-foreground)]"
+                  : "bg-[var(--card-2)] text-muted-foreground")
+              }
+            >
+              {c.label}
+            </button>
+          );
+        })}
+      </div>
 
       <div className="mb-5 flex items-center gap-2 rounded-2xl bg-[var(--card-2)] px-4 py-3">
         <Search className="h-4 w-4 text-muted-foreground" />
@@ -119,76 +72,87 @@ function TeamsPage() {
 
       <div className="mb-3 flex items-center gap-2">
         <Star className="h-4 w-4 text-[var(--gold)]" />
-        <h2 className="text-lg font-bold">Top Ranked</h2>
+        <h2 className="text-lg font-bold">League Table</h2>
       </div>
 
-      <div className="space-y-4">
-        {filtered.map((t) => (
-          <TeamCard key={t.name} t={t} />
+      {query.isLoading && <LoadingBlock label="Loading teams…" />}
+      {query.error && <ErrorBlock message={(query.error as Error).message} />}
+
+      <div className="space-y-3">
+        {filtered.map((row) => (
+          <article key={row.team.id} className="glass-card rounded-2xl p-4">
+            <div className="flex items-center gap-3">
+              <div
+                className={
+                  "flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold " +
+                  (row.position <= 4
+                    ? "bg-[var(--gold)] text-[var(--primary-foreground)]"
+                    : row.position <= 6
+                      ? "bg-[var(--gold)]/15 text-[var(--gold)]"
+                      : "bg-black/30 text-muted-foreground")
+                }
+              >
+                {row.position}
+              </div>
+              <Flag code={row.team.tla} crest={row.team.crest} className="!h-12 !w-12" />
+              <div className="min-w-0 flex-1">
+                <h3 className="truncate text-base font-bold">{row.team.shortName}</h3>
+                <p className="text-[11px] text-muted-foreground">
+                  P {row.playedGames} · W {row.won} · D {row.draw} · L {row.lost}
+                </p>
+              </div>
+              <div className="text-right">
+                <div className="text-lg font-bold text-[var(--gold)]">{row.points}</div>
+                <div className="text-[10px] text-muted-foreground">PTS</div>
+              </div>
+            </div>
+
+            <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/5 pt-3">
+              <Stat label="GF" value={row.goalsFor} />
+              <Stat label="GA" value={row.goalsAgainst} />
+              <Stat
+                label="GD"
+                value={(row.goalDifference > 0 ? "+" : "") + row.goalDifference}
+              />
+            </div>
+
+            {row.form && (
+              <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-3">
+                <span className="text-xs text-muted-foreground">Last 5</span>
+                <div className="flex gap-1.5">
+                  {row.form.split(",").slice(-5).map((f, i) => {
+                    const t = f.trim();
+                    return (
+                      <span
+                        key={i}
+                        className={
+                          "flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold " +
+                          (t === "W"
+                            ? "bg-[var(--gold)]/20 text-[var(--gold)]"
+                            : t === "D"
+                              ? "bg-white/10 text-muted-foreground"
+                              : "bg-red-500/20 text-red-400")
+                        }
+                      >
+                        {t}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </article>
         ))}
       </div>
     </PageShell>
   );
 }
 
-function TeamCard({ t }: { t: Team }) {
+function Stat({ label, value }: { label: string; value: number | string }) {
   return (
-    <article className="glass-card rounded-2xl p-4">
-      <div className="flex items-start gap-3">
-        <div className="relative">
-          <Flag code={t.code} className="!h-14 !w-14 text-sm" />
-          <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[var(--gold)] text-[10px] text-[var(--primary-foreground)]">
-            <Star className="h-3 w-3 fill-current" />
-          </span>
-        </div>
-        <div className="flex-1">
-          <h3 className="text-lg font-bold">{t.name}</h3>
-          <p className="text-xs text-muted-foreground">
-            FIFA Rank #{t.rank} · Group {t.group}
-          </p>
-          <p className="text-[11px] text-muted-foreground">Manager: {t.coach}</p>
-        </div>
-        <div className="rounded-xl bg-black/30 px-3 py-2 text-base font-bold text-[var(--gold)]">
-          #{t.rank}
-        </div>
-      </div>
-
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-xl bg-black/20 p-3">
-          <div className="text-[11px] text-muted-foreground">Key Player</div>
-          <div className="mt-1.5 flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--gold)] text-[11px] font-bold text-[var(--primary-foreground)]">
-              {t.keyPlayer.num}
-            </span>
-            <span className="text-sm font-bold">{t.keyPlayer.name}</span>
-          </div>
-        </div>
-        <div className="rounded-xl bg-black/20 p-3">
-          <div className="text-[11px] text-muted-foreground">Squad Value</div>
-          <div className="mt-1.5 text-base font-bold text-[var(--gold)]">{t.value}</div>
-        </div>
-      </div>
-
-      <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-3">
-        <span className="text-xs text-muted-foreground">Last 5</span>
-        <div className="flex gap-1.5">
-          {t.form.map((f, i) => (
-            <span
-              key={i}
-              className={
-                "flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold " +
-                (f === "W"
-                  ? "bg-[var(--gold)]/20 text-[var(--gold)]"
-                  : f === "D"
-                    ? "bg-white/10 text-muted-foreground"
-                    : "bg-red-500/20 text-red-400")
-              }
-            >
-              {f}
-            </span>
-          ))}
-        </div>
-      </div>
-    </article>
+    <div className="rounded-xl bg-black/20 p-2 text-center">
+      <div className="text-sm font-bold text-[var(--gold)]">{value}</div>
+      <div className="text-[10px] text-muted-foreground">{label}</div>
+    </div>
   );
 }

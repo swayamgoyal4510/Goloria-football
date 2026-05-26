@@ -1,80 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { Star, MapPin, Clock, TrendingUp } from "lucide-react";
-import { PageShell, PageHeader, Flag } from "@/components/PageShell";
+import { useServerFn } from "@tanstack/react-start";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
+import { Star, Clock, Trophy } from "lucide-react";
+import { PageShell, PageHeader, Flag, LoadingBlock, ErrorBlock } from "@/components/PageShell";
+import { getUpcomingMatches, type ApiMatch } from "@/lib/football.functions";
 
 export const Route = createFileRoute("/matches")({ component: MatchesPage });
 
-const tabs = ["All", "Group Stage", "Round of 32", "Knockout"] as const;
-
-const matches = [
-  {
-    group: "Group A · Matchday 1",
-    home: "Mexico",
-    homeCode: "MEX",
-    away: "Morocco",
-    awayCode: "MAR",
-    date: "Thu 11 Jun · 20:00 CT",
-    venue: "Estadio Azteca, Mexico City",
-    kickoff: "2026-06-12T01:00:00Z",
-    pred: { home: 46, draw: 30, away: 24 },
-  },
-  {
-    group: "Group D · Matchday 1",
-    home: "Argentina",
-    homeCode: "ARG",
-    away: "Brazil",
-    awayCode: "BRA",
-    date: "Fri 19 Jun · 20:00 ET",
-    venue: "MetLife Stadium, New Jersey",
-    kickoff: "2026-06-20T00:00:00Z",
-    pred: { home: 38, draw: 28, away: 34 },
-  },
-  {
-    group: "Group F · Matchday 1",
-    home: "France",
-    homeCode: "FRA",
-    away: "Germany",
-    awayCode: "GER",
-    date: "Sat 20 Jun · 21:00 PT",
-    venue: "SoFi Stadium, Los Angeles",
-    kickoff: "2026-06-21T04:00:00Z",
-    pred: { home: 44, draw: 27, away: 29 },
-  },
-  {
-    group: "Group B · Matchday 1",
-    home: "England",
-    homeCode: "ENG",
-    away: "Serbia",
-    awayCode: "SRB",
-    date: "Sun 21 Jun · 15:00 ET",
-    venue: "Mercedes-Benz Stadium, Atlanta",
-    kickoff: "2026-06-21T19:00:00Z",
-    pred: { home: 62, draw: 24, away: 14 },
-  },
-  {
-    group: "Group C · Matchday 1",
-    home: "Spain",
-    homeCode: "ESP",
-    away: "Netherlands",
-    awayCode: "NED",
-    date: "Mon 22 Jun · 18:00 ET",
-    venue: "BMO Field, Toronto",
-    kickoff: "2026-06-22T22:00:00Z",
-    pred: { home: 49, draw: 28, away: 23 },
-  },
-  {
-    group: "Group H · Matchday 1",
-    home: "Portugal",
-    homeCode: "POR",
-    away: "Uruguay",
-    awayCode: "URU",
-    date: "Wed 24 Jun · 21:00 ET",
-    venue: "AT&T Stadium, Arlington",
-    kickoff: "2026-06-25T01:00:00Z",
-    pred: { home: 51, draw: 26, away: 23 },
-  },
-];
+const competitions = [
+  { code: "CL", label: "Champions League" },
+  { code: "PL", label: "Premier League" },
+  { code: "PD", label: "La Liga" },
+  { code: "SA", label: "Serie A" },
+  { code: "BL1", label: "Bundesliga" },
+  { code: "FL1", label: "Ligue 1" },
+] as const;
 
 function useCountdown(target: string) {
   const [now, setNow] = useState(() => Date.now());
@@ -90,26 +31,34 @@ function useCountdown(target: string) {
 }
 
 function MatchesPage() {
-  const [tab, setTab] = useState<(typeof tabs)[number]>("Group Stage");
+  const [comp, setComp] = useState<(typeof competitions)[number]["code"]>("CL");
+  const fn = useServerFn(getUpcomingMatches);
+  const q = useQuery({
+    queryKey: ["matches", comp],
+    queryFn: () => fn({ data: { competition: comp, limit: 20 } }),
+    staleTime: 5 * 60_000,
+  });
+  const active = useMemo(() => competitions.find((c) => c.code === comp)!, [comp]);
+
   return (
     <PageShell>
-      <PageHeader title="Matches" subtitle="104 matches · 16 host cities" />
+      <PageHeader title="Matches" subtitle={active.label + " · upcoming fixtures"} />
 
       <div className="no-scrollbar mb-5 -mx-1 flex gap-2 overflow-x-auto px-1">
-        {tabs.map((t) => {
-          const active = t === tab;
+        {competitions.map((c) => {
+          const isActive = c.code === comp;
           return (
             <button
-              key={t}
-              onClick={() => setTab(t)}
+              key={c.code}
+              onClick={() => setComp(c.code)}
               className={
                 "shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors " +
-                (active
+                (isActive
                   ? "bg-[var(--gold)] text-[var(--primary-foreground)]"
                   : "bg-[var(--card-2)] text-muted-foreground")
               }
             >
-              {t}
+              {c.label}
             </button>
           );
         })}
@@ -119,76 +68,69 @@ function MatchesPage() {
         UPCOMING FIXTURES
       </h2>
 
-      <div className="space-y-4">
-        {matches.map((m) => (
-          <MatchCard key={m.group} m={m} />
-        ))}
-      </div>
+      {q.isLoading && <LoadingBlock label="Loading fixtures…" />}
+      {q.error && <ErrorBlock message={(q.error as Error).message} />}
 
-      <button className="mt-6 w-full rounded-2xl border border-[var(--gold)]/30 py-3 text-center text-sm font-semibold text-[var(--gold)]">
-        View Full Schedule
-      </button>
+      <div className="space-y-4">
+        {q.data?.matches.map((m) => <MatchCard key={m.id} m={m} />)}
+        {q.data && q.data.matches.length === 0 && (
+          <div className="glass-card rounded-2xl p-5 text-sm text-muted-foreground">
+            No upcoming fixtures scheduled.
+          </div>
+        )}
+      </div>
     </PageShell>
   );
 }
 
-function MatchCard({ m }: { m: (typeof matches)[number] }) {
-  const c = useCountdown(m.kickoff);
+function MatchCard({ m }: { m: ApiMatch }) {
+  const c = useCountdown(m.utcDate);
+  const date = new Date(m.utcDate).toLocaleString(undefined, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
   return (
     <article className="glass-card rounded-2xl p-4">
       <div className="mb-3 flex items-center justify-between">
         <div className="rounded-md bg-black/30 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-muted-foreground">
-          {m.group}
+          <Trophy className="mr-1 inline h-3 w-3 text-[var(--gold)]" />
+          {m.stage.replaceAll("_", " ")}
+          {m.matchday ? ` · MD ${m.matchday}` : ""}
+          {m.group ? ` · ${m.group.replaceAll("_", " ")}` : ""}
         </div>
         <Star className="h-4 w-4 text-muted-foreground" />
       </div>
       <div className="grid grid-cols-3 items-center">
         <div className="flex flex-col items-center gap-2">
-          <Flag code={m.homeCode} />
-          <span className="text-xs font-bold">{m.home.toUpperCase()}</span>
+          <Flag code={m.homeTeam.tla} crest={m.homeTeam.crest} className="!h-12 !w-12" />
+          <span className="text-center text-xs font-bold leading-tight">
+            {m.homeTeam.shortName}
+          </span>
         </div>
         <div className="text-center">
           <div className="text-xs font-bold text-muted-foreground">VS</div>
           <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-black/30 px-2 py-0.5 text-[10px] font-semibold text-[var(--gold)]">
             <Clock className="h-3 w-3" />
-            {c.d}d {c.h}h {c.m}m
+            {c.d > 0 ? `${c.d}d ` : ""}
+            {c.h}h {c.m}m
           </div>
         </div>
         <div className="flex flex-col items-center gap-2">
-          <Flag code={m.awayCode} />
-          <span className="text-xs font-bold">{m.away.toUpperCase()}</span>
+          <Flag code={m.awayTeam.tla} crest={m.awayTeam.crest} className="!h-12 !w-12" />
+          <span className="text-center text-xs font-bold leading-tight">
+            {m.awayTeam.shortName}
+          </span>
         </div>
       </div>
       <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/5 pt-3 text-[11px] text-muted-foreground">
         <span className="flex items-center gap-1">
           <Clock className="h-3 w-3" />
-          {m.date}
+          {date}
         </span>
-        <span className="flex items-center gap-1 truncate">
-          <MapPin className="h-3 w-3 shrink-0" />
-          <span className="truncate">{m.venue}</span>
-        </span>
-      </div>
-
-      <div className="mt-4">
-        <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
-          <TrendingUp className="h-3 w-3 text-[var(--gold)]" />
-          MATCH PREDICTION
-        </div>
-        <div className="flex h-2 overflow-hidden rounded-full bg-[var(--card-2)]">
-          <div className="bg-[var(--gold)]" style={{ width: `${m.pred.home}%` }} />
-          <div className="bg-muted-foreground/40" style={{ width: `${m.pred.draw}%` }} />
-          <div className="bg-white/15" style={{ width: `${m.pred.away}%` }} />
-        </div>
-        <div className="mt-1.5 flex justify-between text-[10px] text-muted-foreground">
-          <span>
-            {m.pred.home}% {m.homeCode}
-          </span>
-          <span>{m.pred.draw}% Draw</span>
-          <span>
-            {m.pred.away}% {m.awayCode}
-          </span>
-        </div>
+        <span className="truncate">{m.competition.name}</span>
       </div>
     </article>
   );
