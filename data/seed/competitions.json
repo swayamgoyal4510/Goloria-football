@@ -1,0 +1,12 @@
+[
+  {
+    "id": "world-cup",
+    "name": "FIFA World Cup",
+    "shortName": "World Cup",
+    "code": "WC",
+    "type": "TOURNAMENT",
+    "region": "World",
+    "accentHsl": "45 90% 55%",
+    "emblemUrl": null
+  }
+]

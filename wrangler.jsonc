@@ -1,0 +1,51 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "tanstack-start-app",
+	"compatibility_date": "2025-09-24",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"main": "src/server.ts",
+
+	// ── D1 Database ──────────────────────────────────────────────────────────
+	// Football Intelligence Platform — curated World Cup archive data.
+	//
+	// Setup (one-time, per developer):
+	//   1. npx wrangler d1 create football-intelligence
+	//   2. Replace database_id below with the returned value.
+	//   3. npx wrangler d1 migrations apply football-intelligence --local
+	//
+	// Production deploy:
+	//   npx wrangler d1 migrations apply football-intelligence --remote
+	"d1_databases": [
+		{
+			"binding": "FOOTBALL_DB",
+			"database_name": "football-intelligence",
+			// Replace with your actual database_id from `wrangler d1 create`.
+			// For local-only dev, any UUID works — wrangler ignores it with --local.
+			"database_id": "00000000-0000-0000-0000-000000000002",
+			"migrations_dir": "data/migrations"
+		}
+	],
+
+	// ── KV Cache ─────────────────────────────────────────────────────────────
+	// Retained for API-FOOTBALL live-score reintroduction before WC 2026.
+	// Not actively used in MVP.
+	"kv_namespaces": [
+		{
+			"binding": "WC_CACHE",
+			"id": "00000000000000000000000000000001"
+		},
+		{
+			"binding": "npx_wrangler_kv_namespace_create_WC_CACHE_preview",
+			"id": "831d3b5481024a0bae030456ce00d077",
+			"remote": true
+		}
+	],
+
+	// ── Secrets ───────────────────────────────────────────────────────────────
+	// API_FOOTBALL_KEY is OPTIONAL in MVP — D1 is the primary data source.
+	// To add it back as required when live scores are reintroduced:
+	//   "secrets": { "required": ["API_FOOTBALL_KEY"] }
+
+}

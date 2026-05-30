@@ -1,0 +1,1490 @@
+{
+  "_meta": {
+    "sourceUrl": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+    "verificationLevel": "partial",
+    "notes": "Knockout scores verified. Group scores set to null where unverified to prioritize accuracy."
+  },
+  "edition": {
+    "year": 2010,
+    "host": "South Africa",
+    "startDate": "2010-06-11",
+    "endDate": "2010-07-11",
+    "winner": "spain",
+    "runnerUp": "netherlands",
+    "thirdPlace": "germany",
+    "goldenBoot": "Thomas Müller",
+    "goldenBall": "Diego Forlán",
+    "goldenGlove": "Iker Casillas",
+    "totalGoals": 145,
+    "totalAttendance": 3178856
+  },
+  "teams": [
+    {
+      "id": "south-africa",
+      "name": "South Africa",
+      "shortName": "South Africa",
+      "tla": "RSA",
+      "confederation": "CAF"
+    },
+    {
+      "id": "mexico",
+      "name": "Mexico",
+      "shortName": "Mexico",
+      "tla": "MEX",
+      "confederation": "CONCACAF"
+    },
+    {
+      "id": "uruguay",
+      "name": "Uruguay",
+      "shortName": "Uruguay",
+      "tla": "URU",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "france",
+      "name": "France",
+      "shortName": "France",
+      "tla": "FRA",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "argentina",
+      "name": "Argentina",
+      "shortName": "Argentina",
+      "tla": "ARG",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "nigeria",
+      "name": "Nigeria",
+      "shortName": "Nigeria",
+      "tla": "NGA",
+      "confederation": "CAF"
+    },
+    {
+      "id": "south-korea",
+      "name": "South Korea",
+      "shortName": "South Korea",
+      "tla": "KOR",
+      "confederation": "AFC"
+    },
+    {
+      "id": "greece",
+      "name": "Greece",
+      "shortName": "Greece",
+      "tla": "GRE",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "england",
+      "name": "England",
+      "shortName": "England",
+      "tla": "ENG",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "usa",
+      "name": "United States",
+      "shortName": "USA",
+      "tla": "USA",
+      "confederation": "CONCACAF"
+    },
+    {
+      "id": "algeria",
+      "name": "Algeria",
+      "shortName": "Algeria",
+      "tla": "ALG",
+      "confederation": "CAF"
+    },
+    {
+      "id": "slovenia",
+      "name": "Slovenia",
+      "shortName": "Slovenia",
+      "tla": "SVN",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "germany",
+      "name": "Germany",
+      "shortName": "Germany",
+      "tla": "GER",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "australia",
+      "name": "Australia",
+      "shortName": "Australia",
+      "tla": "AUS",
+      "confederation": "AFC"
+    },
+    {
+      "id": "serbia",
+      "name": "Serbia",
+      "shortName": "Serbia",
+      "tla": "SRB",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "ghana",
+      "name": "Ghana",
+      "shortName": "Ghana",
+      "tla": "GHA",
+      "confederation": "CAF"
+    },
+    {
+      "id": "netherlands",
+      "name": "Netherlands",
+      "shortName": "Netherlands",
+      "tla": "NED",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "denmark",
+      "name": "Denmark",
+      "shortName": "Denmark",
+      "tla": "DEN",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "japan",
+      "name": "Japan",
+      "shortName": "Japan",
+      "tla": "JPN",
+      "confederation": "AFC"
+    },
+    {
+      "id": "cameroon",
+      "name": "Cameroon",
+      "shortName": "Cameroon",
+      "tla": "CMR",
+      "confederation": "CAF"
+    },
+    {
+      "id": "italy",
+      "name": "Italy",
+      "shortName": "Italy",
+      "tla": "ITA",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "paraguay",
+      "name": "Paraguay",
+      "shortName": "Paraguay",
+      "tla": "PAR",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "new-zealand",
+      "name": "New Zealand",
+      "shortName": "New Zealand",
+      "tla": "NZL",
+      "confederation": "OFC"
+    },
+    {
+      "id": "slovakia",
+      "name": "Slovakia",
+      "shortName": "Slovakia",
+      "tla": "SVK",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "shortName": "Brazil",
+      "tla": "BRA",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "north-korea",
+      "name": "North Korea",
+      "shortName": "North Korea",
+      "tla": "PRK",
+      "confederation": "AFC"
+    },
+    {
+      "id": "ivory-coast",
+      "name": "Ivory Coast",
+      "shortName": "Ivory Coast",
+      "tla": "CIV",
+      "confederation": "CAF"
+    },
+    {
+      "id": "portugal",
+      "name": "Portugal",
+      "shortName": "Portugal",
+      "tla": "POR",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "spain",
+      "name": "Spain",
+      "shortName": "Spain",
+      "tla": "ESP",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "switzerland",
+      "name": "Switzerland",
+      "shortName": "Switzerland",
+      "tla": "SUI",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "honduras",
+      "name": "Honduras",
+      "shortName": "Honduras",
+      "tla": "HON",
+      "confederation": "CONCACAF"
+    },
+    {
+      "id": "chile",
+      "name": "Chile",
+      "shortName": "Chile",
+      "tla": "CHI",
+      "confederation": "CONMEBOL"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Group A",
+      "standings": [
+        {
+          "teamId": "uruguay",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 4,
+          "goalsAgainst": 0,
+          "goalDifference": 4,
+          "points": 7
+        },
+        {
+          "teamId": "mexico",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 3,
+          "goalsAgainst": 2,
+          "goalDifference": 1,
+          "points": 4
+        },
+        {
+          "teamId": "south-africa",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 3,
+          "goalsAgainst": 5,
+          "goalDifference": -2,
+          "points": 4
+        },
+        {
+          "teamId": "france",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 1,
+          "goalsAgainst": 4,
+          "goalDifference": -3,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "name": "Group B",
+      "standings": [
+        {
+          "teamId": "argentina",
+          "position": 1,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goalsFor": 7,
+          "goalsAgainst": 1,
+          "goalDifference": 6,
+          "points": 9
+        },
+        {
+          "teamId": "south-korea",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 5,
+          "goalsAgainst": 6,
+          "goalDifference": -1,
+          "points": 4
+        },
+        {
+          "teamId": "greece",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 2,
+          "goalsAgainst": 5,
+          "goalDifference": -3,
+          "points": 3
+        },
+        {
+          "teamId": "nigeria",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 3,
+          "goalsAgainst": 5,
+          "goalDifference": -2,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "name": "Group C",
+      "standings": [
+        {
+          "teamId": "usa",
+          "position": 1,
+          "played": 3,
+          "won": 1,
+          "drawn": 2,
+          "lost": 0,
+          "goalsFor": 4,
+          "goalsAgainst": 3,
+          "goalDifference": 1,
+          "points": 5
+        },
+        {
+          "teamId": "england",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 2,
+          "lost": 0,
+          "goalsFor": 2,
+          "goalsAgainst": 1,
+          "goalDifference": 1,
+          "points": 5
+        },
+        {
+          "teamId": "slovenia",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 3,
+          "goalsAgainst": 3,
+          "goalDifference": 0,
+          "points": 4
+        },
+        {
+          "teamId": "algeria",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 0,
+          "goalsAgainst": 2,
+          "goalDifference": -2,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "name": "Group D",
+      "standings": [
+        {
+          "teamId": "germany",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goalsFor": 5,
+          "goalsAgainst": 1,
+          "goalDifference": 4,
+          "points": 6
+        },
+        {
+          "teamId": "ghana",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 2,
+          "goalsAgainst": 2,
+          "goalDifference": 0,
+          "points": 4
+        },
+        {
+          "teamId": "australia",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 3,
+          "goalsAgainst": 6,
+          "goalDifference": -3,
+          "points": 4
+        },
+        {
+          "teamId": "serbia",
+          "position": 4,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 2,
+          "goalsAgainst": 3,
+          "goalDifference": -1,
+          "points": 3
+        }
+      ]
+    },
+    {
+      "name": "Group E",
+      "standings": [
+        {
+          "teamId": "netherlands",
+          "position": 1,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goalsFor": 5,
+          "goalsAgainst": 1,
+          "goalDifference": 4,
+          "points": 9
+        },
+        {
+          "teamId": "japan",
+          "position": 2,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goalsFor": 4,
+          "goalsAgainst": 2,
+          "goalDifference": 2,
+          "points": 6
+        },
+        {
+          "teamId": "denmark",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 3,
+          "goalsAgainst": 6,
+          "goalDifference": -3,
+          "points": 3
+        },
+        {
+          "teamId": "cameroon",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goalsFor": 2,
+          "goalsAgainst": 5,
+          "goalDifference": -3,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "Group F",
+      "standings": [
+        {
+          "teamId": "paraguay",
+          "position": 1,
+          "played": 3,
+          "won": 1,
+          "drawn": 2,
+          "lost": 0,
+          "goalsFor": 3,
+          "goalsAgainst": 1,
+          "goalDifference": 2,
+          "points": 5
+        },
+        {
+          "teamId": "slovakia",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 4,
+          "goalsAgainst": 5,
+          "goalDifference": -1,
+          "points": 4
+        },
+        {
+          "teamId": "new-zealand",
+          "position": 3,
+          "played": 3,
+          "won": 0,
+          "drawn": 3,
+          "lost": 0,
+          "goalsFor": 2,
+          "goalsAgainst": 2,
+          "goalDifference": 0,
+          "points": 3
+        },
+        {
+          "teamId": "italy",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 2,
+          "lost": 1,
+          "goalsFor": 4,
+          "goalsAgainst": 5,
+          "goalDifference": -1,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "name": "Group G",
+      "standings": [
+        {
+          "teamId": "brazil",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 5,
+          "goalsAgainst": 2,
+          "goalDifference": 3,
+          "points": 7
+        },
+        {
+          "teamId": "portugal",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 2,
+          "lost": 0,
+          "goalsFor": 7,
+          "goalsAgainst": 0,
+          "goalDifference": 7,
+          "points": 5
+        },
+        {
+          "teamId": "ivory-coast",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 4,
+          "goalsAgainst": 3,
+          "goalDifference": 1,
+          "points": 4
+        },
+        {
+          "teamId": "north-korea",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goalsFor": 1,
+          "goalsAgainst": 12,
+          "goalDifference": -11,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "Group H",
+      "standings": [
+        {
+          "teamId": "spain",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goalsFor": 4,
+          "goalsAgainst": 2,
+          "goalDifference": 2,
+          "points": 6
+        },
+        {
+          "teamId": "chile",
+          "position": 2,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goalsFor": 3,
+          "goalsAgainst": 2,
+          "goalDifference": 1,
+          "points": 6
+        },
+        {
+          "teamId": "switzerland",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 1,
+          "goalsAgainst": 1,
+          "goalDifference": 0,
+          "points": 4
+        },
+        {
+          "teamId": "honduras",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 0,
+          "goalsAgainst": 3,
+          "goalDifference": -3,
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 1,
+      "homeTeamId": "south-africa",
+      "awayTeamId": "mexico",
+      "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2010-06-11T16:00:00Z",
+      "venue": "Soccer City",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 1,
+      "homeTeamId": "uruguay",
+      "awayTeamId": "france",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2010-06-11T20:30:00Z",
+      "venue": "Cape Town Stadium",
+      "city": "Cape Town",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 2,
+      "homeTeamId": "south-africa",
+      "awayTeamId": "uruguay",
+      "homeScore": 0,
+      "awayScore": 3,
+      "utcDate": "2010-06-16T20:30:00Z",
+      "venue": "Loftus Versfeld Stadium",
+      "city": "Pretoria",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 2,
+      "homeTeamId": "france",
+      "awayTeamId": "mexico",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2010-06-17T20:30:00Z",
+      "venue": "Peter Mokaba Stadium",
+      "city": "Polokwane",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 3,
+      "homeTeamId": "mexico",
+      "awayTeamId": "uruguay",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2010-06-22T16:00:00Z",
+      "venue": "Royal Bafokeng Stadium",
+      "city": "Rustenburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 3,
+      "homeTeamId": "france",
+      "awayTeamId": "south-africa",
+      "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2010-06-22T16:00:00Z",
+      "venue": "Free State Stadium",
+      "city": "Bloemfontein",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 1,
+      "homeTeamId": "south-korea",
+      "awayTeamId": "greece",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2010-06-12T13:30:00Z",
+      "venue": "Nelson Mandela Bay Stadium",
+      "city": "Port Elizabeth",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 1,
+      "homeTeamId": "argentina",
+      "awayTeamId": "nigeria",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2010-06-12T16:00:00Z",
+      "venue": "Ellis Park Stadium",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 2,
+      "homeTeamId": "argentina",
+      "awayTeamId": "south-korea",
+      "homeScore": 4,
+      "awayScore": 1,
+      "utcDate": "2010-06-17T13:30:00Z",
+      "venue": "Soccer City",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 2,
+      "homeTeamId": "greece",
+      "awayTeamId": "nigeria",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2010-06-17T16:00:00Z",
+      "venue": "Free State Stadium",
+      "city": "Bloemfontein",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 3,
+      "homeTeamId": "nigeria",
+      "awayTeamId": "south-korea",
+      "homeScore": 2,
+      "awayScore": 2,
+      "utcDate": "2010-06-22T20:30:00Z",
+      "venue": "Moses Mabhida Stadium",
+      "city": "Durban",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 3,
+      "homeTeamId": "greece",
+      "awayTeamId": "argentina",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2010-06-22T20:30:00Z",
+      "venue": "Peter Mokaba Stadium",
+      "city": "Polokwane",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 1,
+      "homeTeamId": "england",
+      "awayTeamId": "usa",
+      "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2010-06-12T20:30:00Z",
+      "venue": "Royal Bafokeng Stadium",
+      "city": "Rustenburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 1,
+      "homeTeamId": "algeria",
+      "awayTeamId": "slovenia",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2010-06-13T13:30:00Z",
+      "venue": "Peter Mokaba Stadium",
+      "city": "Polokwane",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 2,
+      "homeTeamId": "slovenia",
+      "awayTeamId": "usa",
+      "homeScore": 2,
+      "awayScore": 2,
+      "utcDate": "2010-06-18T16:00:00Z",
+      "venue": "Ellis Park Stadium",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 2,
+      "homeTeamId": "england",
+      "awayTeamId": "algeria",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2010-06-18T20:30:00Z",
+      "venue": "Cape Town Stadium",
+      "city": "Cape Town",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 3,
+      "homeTeamId": "slovenia",
+      "awayTeamId": "england",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2010-06-23T16:00:00Z",
+      "venue": "Nelson Mandela Bay Stadium",
+      "city": "Port Elizabeth",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 3,
+      "homeTeamId": "usa",
+      "awayTeamId": "algeria",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2010-06-23T16:00:00Z",
+      "venue": "Loftus Versfeld Stadium",
+      "city": "Pretoria",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 1,
+      "homeTeamId": "serbia",
+      "awayTeamId": "ghana",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2010-06-13T16:00:00Z",
+      "venue": "Loftus Versfeld Stadium",
+      "city": "Pretoria",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 1,
+      "homeTeamId": "germany",
+      "awayTeamId": "australia",
+      "homeScore": 4,
+      "awayScore": 0,
+      "utcDate": "2010-06-13T20:30:00Z",
+      "venue": "Moses Mabhida Stadium",
+      "city": "Durban",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 2,
+      "homeTeamId": "germany",
+      "awayTeamId": "serbia",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2010-06-18T13:30:00Z",
+      "venue": "Nelson Mandela Bay Stadium",
+      "city": "Port Elizabeth",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 2,
+      "homeTeamId": "ghana",
+      "awayTeamId": "australia",
+      "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2010-06-19T16:00:00Z",
+      "venue": "Royal Bafokeng Stadium",
+      "city": "Rustenburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 3,
+      "homeTeamId": "ghana",
+      "awayTeamId": "germany",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2010-06-23T20:30:00Z",
+      "venue": "Soccer City",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 3,
+      "homeTeamId": "australia",
+      "awayTeamId": "serbia",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2010-06-23T20:30:00Z",
+      "venue": "Mbombela Stadium",
+      "city": "Nelspruit",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 1,
+      "homeTeamId": "netherlands",
+      "awayTeamId": "denmark",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2010-06-14T13:30:00Z",
+      "venue": "Soccer City",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 1,
+      "homeTeamId": "japan",
+      "awayTeamId": "cameroon",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2010-06-14T16:00:00Z",
+      "venue": "Free State Stadium",
+      "city": "Bloemfontein",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 2,
+      "homeTeamId": "netherlands",
+      "awayTeamId": "japan",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2010-06-19T13:30:00Z",
+      "venue": "Moses Mabhida Stadium",
+      "city": "Durban",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 2,
+      "homeTeamId": "cameroon",
+      "awayTeamId": "denmark",
+      "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2010-06-19T20:30:00Z",
+      "venue": "Loftus Versfeld Stadium",
+      "city": "Pretoria",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 3,
+      "homeTeamId": "denmark",
+      "awayTeamId": "japan",
+      "homeScore": 1,
+      "awayScore": 3,
+      "utcDate": "2010-06-24T20:30:00Z",
+      "venue": "Royal Bafokeng Stadium",
+      "city": "Rustenburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 3,
+      "homeTeamId": "cameroon",
+      "awayTeamId": "netherlands",
+      "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2010-06-24T20:30:00Z",
+      "venue": "Cape Town Stadium",
+      "city": "Cape Town",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 1,
+      "homeTeamId": "italy",
+      "awayTeamId": "paraguay",
+      "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2010-06-14T20:30:00Z",
+      "venue": "Cape Town Stadium",
+      "city": "Cape Town",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 1,
+      "homeTeamId": "new-zealand",
+      "awayTeamId": "slovakia",
+      "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2010-06-15T13:30:00Z",
+      "venue": "Royal Bafokeng Stadium",
+      "city": "Rustenburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 2,
+      "homeTeamId": "slovakia",
+      "awayTeamId": "paraguay",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2010-06-20T13:30:00Z",
+      "venue": "Free State Stadium",
+      "city": "Bloemfontein",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 2,
+      "homeTeamId": "italy",
+      "awayTeamId": "new-zealand",
+      "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2010-06-20T16:00:00Z",
+      "venue": "Mbombela Stadium",
+      "city": "Nelspruit",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 3,
+      "homeTeamId": "slovakia",
+      "awayTeamId": "italy",
+      "homeScore": 3,
+      "awayScore": 2,
+      "utcDate": "2010-06-24T16:00:00Z",
+      "venue": "Ellis Park Stadium",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 3,
+      "homeTeamId": "paraguay",
+      "awayTeamId": "new-zealand",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2010-06-24T16:00:00Z",
+      "venue": "Peter Mokaba Stadium",
+      "city": "Polokwane",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 1,
+      "homeTeamId": "ivory-coast",
+      "awayTeamId": "portugal",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2010-06-15T16:00:00Z",
+      "venue": "Nelson Mandela Bay Stadium",
+      "city": "Port Elizabeth",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 1,
+      "homeTeamId": "brazil",
+      "awayTeamId": "north-korea",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2010-06-15T20:30:00Z",
+      "venue": "Ellis Park Stadium",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 2,
+      "homeTeamId": "brazil",
+      "awayTeamId": "ivory-coast",
+      "homeScore": 3,
+      "awayScore": 1,
+      "utcDate": "2010-06-20T20:30:00Z",
+      "venue": "Soccer City",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 2,
+      "homeTeamId": "portugal",
+      "awayTeamId": "north-korea",
+      "homeScore": 7,
+      "awayScore": 0,
+      "utcDate": "2010-06-21T13:30:00Z",
+      "venue": "Cape Town Stadium",
+      "city": "Cape Town",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 3,
+      "homeTeamId": "portugal",
+      "awayTeamId": "brazil",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2010-06-25T16:00:00Z",
+      "venue": "Moses Mabhida Stadium",
+      "city": "Durban",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 3,
+      "homeTeamId": "north-korea",
+      "awayTeamId": "ivory-coast",
+      "homeScore": 0,
+      "awayScore": 3,
+      "utcDate": "2010-06-25T16:00:00Z",
+      "venue": "Mbombela Stadium",
+      "city": "Nelspruit",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 1,
+      "homeTeamId": "honduras",
+      "awayTeamId": "chile",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2010-06-16T13:30:00Z",
+      "venue": "Mbombela Stadium",
+      "city": "Nelspruit",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 1,
+      "homeTeamId": "spain",
+      "awayTeamId": "switzerland",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2010-06-16T16:00:00Z",
+      "venue": "Moses Mabhida Stadium",
+      "city": "Durban",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 2,
+      "homeTeamId": "chile",
+      "awayTeamId": "switzerland",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2010-06-21T16:00:00Z",
+      "venue": "Nelson Mandela Bay Stadium",
+      "city": "Port Elizabeth",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 2,
+      "homeTeamId": "spain",
+      "awayTeamId": "honduras",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2010-06-21T20:30:00Z",
+      "venue": "Ellis Park Stadium",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 3,
+      "homeTeamId": "chile",
+      "awayTeamId": "spain",
+      "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2010-06-25T20:30:00Z",
+      "venue": "Loftus Versfeld Stadium",
+      "city": "Pretoria",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 3,
+      "homeTeamId": "switzerland",
+      "awayTeamId": "honduras",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2010-06-25T20:30:00Z",
+      "venue": "Free State Stadium",
+      "city": "Bloemfontein",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "uruguay",
+      "awayTeamId": "south-korea",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2010-06-26T16:00:00Z",
+      "venue": "Nelson Mandela Bay Stadium",
+      "city": "Port Elizabeth",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "usa",
+      "awayTeamId": "ghana",
+      "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2010-06-26T20:30:00Z",
+      "venue": "Royal Bafokeng Stadium",
+      "city": "Rustenburg",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "germany",
+      "awayTeamId": "england",
+      "homeScore": 4,
+      "awayScore": 1,
+      "utcDate": "2010-06-27T16:00:00Z",
+      "venue": "Free State Stadium",
+      "city": "Bloemfontein",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "argentina",
+      "awayTeamId": "mexico",
+      "homeScore": 3,
+      "awayScore": 1,
+      "utcDate": "2010-06-27T20:30:00Z",
+      "venue": "Soccer City",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "netherlands",
+      "awayTeamId": "slovakia",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2010-06-28T16:00:00Z",
+      "venue": "Moses Mabhida Stadium",
+      "city": "Durban",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "brazil",
+      "awayTeamId": "chile",
+      "homeScore": 3,
+      "awayScore": 0,
+      "utcDate": "2010-06-28T20:30:00Z",
+      "venue": "Ellis Park Stadium",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "paraguay",
+      "awayTeamId": "japan",
+      "homeScore": 0,
+      "awayScore": 0,
+      "homePen": 5,
+      "awayPen": 3,
+      "utcDate": "2010-06-29T16:00:00Z",
+      "venue": "Loftus Versfeld Stadium",
+      "city": "Pretoria",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "spain",
+      "awayTeamId": "portugal",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2010-06-29T20:30:00Z",
+      "venue": "Cape Town Stadium",
+      "city": "Cape Town",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "netherlands",
+      "awayTeamId": "brazil",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2010-07-02T16:00:00Z",
+      "venue": "Nelson Mandela Bay Stadium",
+      "city": "Port Elizabeth",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "uruguay",
+      "awayTeamId": "ghana",
+      "homeScore": 1,
+      "awayScore": 1,
+      "homePen": 4,
+      "awayPen": 2,
+      "utcDate": "2010-07-02T20:30:00Z",
+      "venue": "Soccer City",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "argentina",
+      "awayTeamId": "germany",
+      "homeScore": 0,
+      "awayScore": 4,
+      "utcDate": "2010-07-03T16:00:00Z",
+      "venue": "Cape Town Stadium",
+      "city": "Cape Town",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "paraguay",
+      "awayTeamId": "spain",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2010-07-03T20:30:00Z",
+      "venue": "Ellis Park Stadium",
+      "city": "Johannesburg",
+      "attendance": null
+    },
+    {
+      "stage": "SEMI_FINAL",
+      "homeTeamId": "uruguay",
+      "awayTeamId": "netherlands",
+      "homeScore": 2,
+      "awayScore": 3,
+      "utcDate": "2010-07-06T20:30:00Z",
+      "venue": "Cape Town Stadium",
+      "city": "Cape Town",
+      "attendance": null
+    },
+    {
+      "stage": "SEMI_FINAL",
+      "homeTeamId": "germany",
+      "awayTeamId": "spain",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2010-07-07T20:30:00Z",
+      "venue": "Moses Mabhida Stadium",
+      "city": "Durban",
+      "attendance": null
+    },
+    {
+      "stage": "THIRD_PLACE",
+      "homeTeamId": "uruguay",
+      "awayTeamId": "germany",
+      "homeScore": 2,
+      "awayScore": 3,
+      "utcDate": "2010-07-10T20:30:00Z",
+      "venue": "Nelson Mandela Bay Stadium",
+      "city": "Port Elizabeth",
+      "attendance": null
+    },
+    {
+      "stage": "FINAL",
+      "homeTeamId": "netherlands",
+      "awayTeamId": "spain",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2010-07-11T20:30:00Z",
+      "venue": "Soccer City",
+      "city": "Johannesburg",
+      "attendance": null
+    }
+  ],
+  "topScorers": [
+    {
+      "playerId": "thomas-muller",
+      "playerName": "Thomas Müller",
+      "nationality": "German",
+      "teamId": "germany",
+      "goals": 5,
+      "assists": 3,
+      "appearances": 6
+    }
+  ]
+}

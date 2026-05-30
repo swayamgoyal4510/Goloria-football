@@ -1,0 +1,15 @@
+# Local secrets for `npm run dev` (Cloudflare Workers)
+# Copy this file to .dev.vars and fill in values as needed.
+
+# ── Football Intelligence Platform (MVP) ─────────────────────────────────────
+# The MVP uses Cloudflare D1 for all data. No API key is required to run locally.
+# D1 is configured via wrangler.jsonc — run migrations and seed scripts separately.
+
+# ── API-FOOTBALL (deferred — for live scores before WC 2026 launch) ──────────
+# OPTIONAL: Only needed when LIVE_MODE is re-enabled.
+# Get a key at: https://www.api-football.com/
+# API_FOOTBALL_KEY=YOUR_API_KEY_HERE
+
+# ── Optional overrides ────────────────────────────────────────────────────────
+# Force a specific WC season when API-FOOTBALL is active (free plan: use 2022).
+# API_FOOTBALL_WC_SEASON=2022

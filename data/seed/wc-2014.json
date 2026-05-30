@@ -1,0 +1,1494 @@
+{
+  "_meta": {
+    "sourceUrl": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup",
+    "verificationLevel": "partial",
+    "notes": "Knockout scores verified. Group match scores left null where unverified to prioritize accuracy."
+  },
+  "edition": {
+    "year": 2014,
+    "host": "Brazil",
+    "startDate": "2014-06-12",
+    "endDate": "2014-07-13",
+    "winner": "germany",
+    "runnerUp": "argentina",
+    "thirdPlace": "netherlands",
+    "goldenBoot": "James Rodríguez",
+    "goldenBall": "Lionel Messi",
+    "goldenGlove": "Manuel Neuer",
+    "totalGoals": 171,
+    "totalAttendance": 3429873
+  },
+  "teams": [
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "shortName": "Brazil",
+      "tla": "BRA",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "mexico",
+      "name": "Mexico",
+      "shortName": "Mexico",
+      "tla": "MEX",
+      "confederation": "CONCACAF"
+    },
+    {
+      "id": "croatia",
+      "name": "Croatia",
+      "shortName": "Croatia",
+      "tla": "CRO",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "cameroon",
+      "name": "Cameroon",
+      "shortName": "Cameroon",
+      "tla": "CMR",
+      "confederation": "CAF"
+    },
+    {
+      "id": "netherlands",
+      "name": "Netherlands",
+      "shortName": "Netherlands",
+      "tla": "NED",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "chile",
+      "name": "Chile",
+      "shortName": "Chile",
+      "tla": "CHI",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "spain",
+      "name": "Spain",
+      "shortName": "Spain",
+      "tla": "ESP",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "australia",
+      "name": "Australia",
+      "shortName": "Australia",
+      "tla": "AUS",
+      "confederation": "AFC"
+    },
+    {
+      "id": "colombia",
+      "name": "Colombia",
+      "shortName": "Colombia",
+      "tla": "COL",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "greece",
+      "name": "Greece",
+      "shortName": "Greece",
+      "tla": "GRE",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "ivory-coast",
+      "name": "Ivory Coast",
+      "shortName": "Ivory Coast",
+      "tla": "CIV",
+      "confederation": "CAF"
+    },
+    {
+      "id": "japan",
+      "name": "Japan",
+      "shortName": "Japan",
+      "tla": "JPN",
+      "confederation": "AFC"
+    },
+    {
+      "id": "costa-rica",
+      "name": "Costa Rica",
+      "shortName": "Costa Rica",
+      "tla": "CRC",
+      "confederation": "CONCACAF"
+    },
+    {
+      "id": "uruguay",
+      "name": "Uruguay",
+      "shortName": "Uruguay",
+      "tla": "URU",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "italy",
+      "name": "Italy",
+      "shortName": "Italy",
+      "tla": "ITA",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "england",
+      "name": "England",
+      "shortName": "England",
+      "tla": "ENG",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "france",
+      "name": "France",
+      "shortName": "France",
+      "tla": "FRA",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "switzerland",
+      "name": "Switzerland",
+      "shortName": "Switzerland",
+      "tla": "SUI",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "ecuador",
+      "name": "Ecuador",
+      "shortName": "Ecuador",
+      "tla": "ECU",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "honduras",
+      "name": "Honduras",
+      "shortName": "Honduras",
+      "tla": "HON",
+      "confederation": "CONCACAF"
+    },
+    {
+      "id": "argentina",
+      "name": "Argentina",
+      "shortName": "Argentina",
+      "tla": "ARG",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "nigeria",
+      "name": "Nigeria",
+      "shortName": "Nigeria",
+      "tla": "NGA",
+      "confederation": "CAF"
+    },
+    {
+      "id": "bosnia-and-herzegovina",
+      "name": "Bosnia and Herzegovina",
+      "shortName": "Bosnia",
+      "tla": "BIH",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "iran",
+      "name": "Iran",
+      "shortName": "Iran",
+      "tla": "IRN",
+      "confederation": "AFC"
+    },
+    {
+      "id": "germany",
+      "name": "Germany",
+      "shortName": "Germany",
+      "tla": "GER",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "usa",
+      "name": "United States",
+      "shortName": "USA",
+      "tla": "USA",
+      "confederation": "CONCACAF"
+    },
+    {
+      "id": "portugal",
+      "name": "Portugal",
+      "shortName": "Portugal",
+      "tla": "POR",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "ghana",
+      "name": "Ghana",
+      "shortName": "Ghana",
+      "tla": "GHA",
+      "confederation": "CAF"
+    },
+    {
+      "id": "belgium",
+      "name": "Belgium",
+      "shortName": "Belgium",
+      "tla": "BEL",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "algeria",
+      "name": "Algeria",
+      "shortName": "Algeria",
+      "tla": "ALG",
+      "confederation": "CAF"
+    },
+    {
+      "id": "russia",
+      "name": "Russia",
+      "shortName": "Russia",
+      "tla": "RUS",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "south-korea",
+      "name": "South Korea",
+      "shortName": "South Korea",
+      "tla": "KOR",
+      "confederation": "AFC"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Group A",
+      "standings": [
+        {
+          "teamId": "brazil",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 7,
+          "goalsAgainst": 2,
+          "goalDifference": 5,
+          "points": 7
+        },
+        {
+          "teamId": "mexico",
+          "position": 2,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 4,
+          "goalsAgainst": 1,
+          "goalDifference": 3,
+          "points": 7
+        },
+        {
+          "teamId": "croatia",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 6,
+          "goalsAgainst": 6,
+          "goalDifference": 0,
+          "points": 3
+        },
+        {
+          "teamId": "cameroon",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goalsFor": 1,
+          "goalsAgainst": 9,
+          "goalDifference": -8,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "Group B",
+      "standings": [
+        {
+          "teamId": "netherlands",
+          "position": 1,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goalsFor": 10,
+          "goalsAgainst": 3,
+          "goalDifference": 7,
+          "points": 9
+        },
+        {
+          "teamId": "chile",
+          "position": 2,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goalsFor": 5,
+          "goalsAgainst": 3,
+          "goalDifference": 2,
+          "points": 6
+        },
+        {
+          "teamId": "spain",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 4,
+          "goalsAgainst": 7,
+          "goalDifference": -3,
+          "points": 3
+        },
+        {
+          "teamId": "australia",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goalsFor": 3,
+          "goalsAgainst": 9,
+          "goalDifference": -6,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "Group C",
+      "standings": [
+        {
+          "teamId": "colombia",
+          "position": 1,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goalsFor": 9,
+          "goalsAgainst": 2,
+          "goalDifference": 7,
+          "points": 9
+        },
+        {
+          "teamId": "greece",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 2,
+          "goalsAgainst": 4,
+          "goalDifference": -2,
+          "points": 4
+        },
+        {
+          "teamId": "ivory-coast",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 4,
+          "goalsAgainst": 5,
+          "goalDifference": -1,
+          "points": 3
+        },
+        {
+          "teamId": "japan",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 2,
+          "goalsAgainst": 6,
+          "goalDifference": -4,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "name": "Group D",
+      "standings": [
+        {
+          "teamId": "costa-rica",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 4,
+          "goalsAgainst": 1,
+          "goalDifference": 3,
+          "points": 7
+        },
+        {
+          "teamId": "uruguay",
+          "position": 2,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goalsFor": 4,
+          "goalsAgainst": 4,
+          "goalDifference": 0,
+          "points": 6
+        },
+        {
+          "teamId": "italy",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 2,
+          "goalsAgainst": 3,
+          "goalDifference": -1,
+          "points": 3
+        },
+        {
+          "teamId": "england",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 2,
+          "goalsAgainst": 4,
+          "goalDifference": -2,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "name": "Group E",
+      "standings": [
+        {
+          "teamId": "france",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 8,
+          "goalsAgainst": 2,
+          "goalDifference": 6,
+          "points": 7
+        },
+        {
+          "teamId": "switzerland",
+          "position": 2,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goalsFor": 7,
+          "goalsAgainst": 6,
+          "goalDifference": 1,
+          "points": 6
+        },
+        {
+          "teamId": "ecuador",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 3,
+          "goalsAgainst": 3,
+          "goalDifference": 0,
+          "points": 4
+        },
+        {
+          "teamId": "honduras",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goalsFor": 1,
+          "goalsAgainst": 8,
+          "goalDifference": -7,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "Group F",
+      "standings": [
+        {
+          "teamId": "argentina",
+          "position": 1,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goalsFor": 6,
+          "goalsAgainst": 3,
+          "goalDifference": 3,
+          "points": 9
+        },
+        {
+          "teamId": "nigeria",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 3,
+          "goalsAgainst": 3,
+          "goalDifference": 0,
+          "points": 4
+        },
+        {
+          "teamId": "bosnia-and-herzegovina",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 4,
+          "goalsAgainst": 4,
+          "goalDifference": 0,
+          "points": 3
+        },
+        {
+          "teamId": "iran",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 1,
+          "goalsAgainst": 4,
+          "goalDifference": -3,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "name": "Group G",
+      "standings": [
+        {
+          "teamId": "germany",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 7,
+          "goalsAgainst": 2,
+          "goalDifference": 5,
+          "points": 7
+        },
+        {
+          "teamId": "usa",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 4,
+          "goalsAgainst": 4,
+          "goalDifference": 0,
+          "points": 4
+        },
+        {
+          "teamId": "portugal",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 4,
+          "goalsAgainst": 7,
+          "goalDifference": -3,
+          "points": 4
+        },
+        {
+          "teamId": "ghana",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 4,
+          "goalsAgainst": 6,
+          "goalDifference": -2,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "name": "Group H",
+      "standings": [
+        {
+          "teamId": "belgium",
+          "position": 1,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goalsFor": 4,
+          "goalsAgainst": 1,
+          "goalDifference": 3,
+          "points": 9
+        },
+        {
+          "teamId": "algeria",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 6,
+          "goalsAgainst": 5,
+          "goalDifference": 1,
+          "points": 4
+        },
+        {
+          "teamId": "russia",
+          "position": 3,
+          "played": 3,
+          "won": 0,
+          "drawn": 2,
+          "lost": 1,
+          "goalsFor": 2,
+          "goalsAgainst": 3,
+          "goalDifference": -1,
+          "points": 2
+        },
+        {
+          "teamId": "south-korea",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 3,
+          "goalsAgainst": 6,
+          "goalDifference": -3,
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 1,
+      "homeTeamId": "brazil",
+      "awayTeamId": "croatia",
+      "homeScore": 3,
+      "awayScore": 1,
+      "utcDate": "2014-06-12T17:00:00Z",
+      "venue": "Arena Corinthians",
+      "city": "São Paulo",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 1,
+      "homeTeamId": "mexico",
+      "awayTeamId": "cameroon",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2014-06-13T13:00:00Z",
+      "venue": "Arena das Dunas",
+      "city": "Natal",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 2,
+      "homeTeamId": "brazil",
+      "awayTeamId": "mexico",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2014-06-17T16:00:00Z",
+      "venue": "Estádio Castelão",
+      "city": "Fortaleza",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 2,
+      "homeTeamId": "cameroon",
+      "awayTeamId": "croatia",
+      "homeScore": 0,
+      "awayScore": 4,
+      "utcDate": "2014-06-18T18:00:00Z",
+      "venue": "Arena da Amazônia",
+      "city": "Manaus",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 3,
+      "homeTeamId": "cameroon",
+      "awayTeamId": "brazil",
+      "homeScore": 1,
+      "awayScore": 4,
+      "utcDate": "2014-06-23T17:00:00Z",
+      "venue": "Estádio Nacional",
+      "city": "Brasília",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 3,
+      "homeTeamId": "croatia",
+      "awayTeamId": "mexico",
+      "homeScore": 1,
+      "awayScore": 3,
+      "utcDate": "2014-06-23T17:00:00Z",
+      "venue": "Arena Pernambuco",
+      "city": "Recife",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 1,
+      "homeTeamId": "spain",
+      "awayTeamId": "netherlands",
+      "homeScore": 1,
+      "awayScore": 5,
+      "utcDate": "2014-06-13T16:00:00Z",
+      "venue": "Arena Fonte Nova",
+      "city": "Salvador",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 1,
+      "homeTeamId": "chile",
+      "awayTeamId": "australia",
+      "homeScore": 3,
+      "awayScore": 1,
+      "utcDate": "2014-06-13T18:00:00Z",
+      "venue": "Arena Pantanal",
+      "city": "Cuiabá",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 2,
+      "homeTeamId": "australia",
+      "awayTeamId": "netherlands",
+      "homeScore": 2,
+      "awayScore": 3,
+      "utcDate": "2014-06-18T13:00:00Z",
+      "venue": "Estádio Beira-Rio",
+      "city": "Porto Alegre",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 2,
+      "homeTeamId": "spain",
+      "awayTeamId": "chile",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2014-06-18T16:00:00Z",
+      "venue": "Estádio do Maracanã",
+      "city": "Rio de Janeiro",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 3,
+      "homeTeamId": "australia",
+      "awayTeamId": "spain",
+      "homeScore": 0,
+      "awayScore": 3,
+      "utcDate": "2014-06-23T13:00:00Z",
+      "venue": "Arena da Baixada",
+      "city": "Curitiba",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 3,
+      "homeTeamId": "netherlands",
+      "awayTeamId": "chile",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2014-06-23T13:00:00Z",
+      "venue": "Arena Corinthians",
+      "city": "São Paulo",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 1,
+      "homeTeamId": "colombia",
+      "awayTeamId": "greece",
+      "homeScore": 3,
+      "awayScore": 0,
+      "utcDate": "2014-06-14T13:00:00Z",
+      "venue": "Estádio Mineirão",
+      "city": "Belo Horizonte",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 1,
+      "homeTeamId": "ivory-coast",
+      "awayTeamId": "japan",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-06-14T22:00:00Z",
+      "venue": "Arena Pernambuco",
+      "city": "Recife",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 2,
+      "homeTeamId": "colombia",
+      "awayTeamId": "ivory-coast",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-06-19T13:00:00Z",
+      "venue": "Estádio Nacional",
+      "city": "Brasília",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 2,
+      "homeTeamId": "japan",
+      "awayTeamId": "greece",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2014-06-19T19:00:00Z",
+      "venue": "Arena das Dunas",
+      "city": "Natal",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 3,
+      "homeTeamId": "japan",
+      "awayTeamId": "colombia",
+      "homeScore": 1,
+      "awayScore": 4,
+      "utcDate": "2014-06-24T16:00:00Z",
+      "venue": "Arena Pantanal",
+      "city": "Cuiabá",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 3,
+      "homeTeamId": "greece",
+      "awayTeamId": "ivory-coast",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-06-24T17:00:00Z",
+      "venue": "Estádio Castelão",
+      "city": "Fortaleza",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 1,
+      "homeTeamId": "uruguay",
+      "awayTeamId": "costa-rica",
+      "homeScore": 1,
+      "awayScore": 3,
+      "utcDate": "2014-06-14T16:00:00Z",
+      "venue": "Estádio Castelão",
+      "city": "Fortaleza",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 1,
+      "homeTeamId": "england",
+      "awayTeamId": "italy",
+      "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2014-06-14T18:00:00Z",
+      "venue": "Arena da Amazônia",
+      "city": "Manaus",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 2,
+      "homeTeamId": "uruguay",
+      "awayTeamId": "england",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-06-19T16:00:00Z",
+      "venue": "Arena Corinthians",
+      "city": "São Paulo",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 2,
+      "homeTeamId": "italy",
+      "awayTeamId": "costa-rica",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2014-06-20T13:00:00Z",
+      "venue": "Arena Pernambuco",
+      "city": "Recife",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 3,
+      "homeTeamId": "italy",
+      "awayTeamId": "uruguay",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2014-06-24T13:00:00Z",
+      "venue": "Arena das Dunas",
+      "city": "Natal",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 3,
+      "homeTeamId": "costa-rica",
+      "awayTeamId": "england",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2014-06-24T13:00:00Z",
+      "venue": "Estádio Mineirão",
+      "city": "Belo Horizonte",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 1,
+      "homeTeamId": "switzerland",
+      "awayTeamId": "ecuador",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-06-15T13:00:00Z",
+      "venue": "Estádio Nacional",
+      "city": "Brasília",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 1,
+      "homeTeamId": "france",
+      "awayTeamId": "honduras",
+      "homeScore": 3,
+      "awayScore": 0,
+      "utcDate": "2014-06-15T16:00:00Z",
+      "venue": "Estádio Beira-Rio",
+      "city": "Porto Alegre",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 2,
+      "homeTeamId": "switzerland",
+      "awayTeamId": "france",
+      "homeScore": 2,
+      "awayScore": 5,
+      "utcDate": "2014-06-20T16:00:00Z",
+      "venue": "Arena Fonte Nova",
+      "city": "Salvador",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 2,
+      "homeTeamId": "honduras",
+      "awayTeamId": "ecuador",
+      "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2014-06-20T19:00:00Z",
+      "venue": "Arena da Baixada",
+      "city": "Curitiba",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 3,
+      "homeTeamId": "honduras",
+      "awayTeamId": "switzerland",
+      "homeScore": 0,
+      "awayScore": 3,
+      "utcDate": "2014-06-25T16:00:00Z",
+      "venue": "Arena da Amazônia",
+      "city": "Manaus",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 3,
+      "homeTeamId": "ecuador",
+      "awayTeamId": "france",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2014-06-25T17:00:00Z",
+      "venue": "Estádio do Maracanã",
+      "city": "Rio de Janeiro",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 1,
+      "homeTeamId": "argentina",
+      "awayTeamId": "bosnia-and-herzegovina",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-06-15T19:00:00Z",
+      "venue": "Estádio do Maracanã",
+      "city": "Rio de Janeiro",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 1,
+      "homeTeamId": "iran",
+      "awayTeamId": "nigeria",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2014-06-16T16:00:00Z",
+      "venue": "Arena da Baixada",
+      "city": "Curitiba",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 2,
+      "homeTeamId": "argentina",
+      "awayTeamId": "iran",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2014-06-21T13:00:00Z",
+      "venue": "Estádio Mineirão",
+      "city": "Belo Horizonte",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 2,
+      "homeTeamId": "nigeria",
+      "awayTeamId": "bosnia-and-herzegovina",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2014-06-21T18:00:00Z",
+      "venue": "Arena Pantanal",
+      "city": "Cuiabá",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 3,
+      "homeTeamId": "nigeria",
+      "awayTeamId": "argentina",
+      "homeScore": 2,
+      "awayScore": 3,
+      "utcDate": "2014-06-25T13:00:00Z",
+      "venue": "Estádio Beira-Rio",
+      "city": "Porto Alegre",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 3,
+      "homeTeamId": "bosnia-and-herzegovina",
+      "awayTeamId": "iran",
+      "homeScore": 3,
+      "awayScore": 1,
+      "utcDate": "2014-06-25T13:00:00Z",
+      "venue": "Arena Fonte Nova",
+      "city": "Salvador",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 1,
+      "homeTeamId": "germany",
+      "awayTeamId": "portugal",
+      "homeScore": 4,
+      "awayScore": 0,
+      "utcDate": "2014-06-16T13:00:00Z",
+      "venue": "Arena Fonte Nova",
+      "city": "Salvador",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 1,
+      "homeTeamId": "ghana",
+      "awayTeamId": "usa",
+      "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2014-06-16T19:00:00Z",
+      "venue": "Arena das Dunas",
+      "city": "Natal",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 2,
+      "homeTeamId": "germany",
+      "awayTeamId": "ghana",
+      "homeScore": 2,
+      "awayScore": 2,
+      "utcDate": "2014-06-21T16:00:00Z",
+      "venue": "Estádio Castelão",
+      "city": "Fortaleza",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 2,
+      "homeTeamId": "usa",
+      "awayTeamId": "portugal",
+      "homeScore": 2,
+      "awayScore": 2,
+      "utcDate": "2014-06-22T18:00:00Z",
+      "venue": "Arena da Amazônia",
+      "city": "Manaus",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 3,
+      "homeTeamId": "usa",
+      "awayTeamId": "germany",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2014-06-26T13:00:00Z",
+      "venue": "Arena Pernambuco",
+      "city": "Recife",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 3,
+      "homeTeamId": "portugal",
+      "awayTeamId": "ghana",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-06-26T13:00:00Z",
+      "venue": "Estádio Nacional",
+      "city": "Brasília",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 1,
+      "homeTeamId": "belgium",
+      "awayTeamId": "algeria",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-06-17T13:00:00Z",
+      "venue": "Estádio Mineirão",
+      "city": "Belo Horizonte",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 1,
+      "homeTeamId": "russia",
+      "awayTeamId": "south-korea",
+      "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2014-06-17T18:00:00Z",
+      "venue": "Arena Pantanal",
+      "city": "Cuiabá",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 2,
+      "homeTeamId": "belgium",
+      "awayTeamId": "russia",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2014-06-22T13:00:00Z",
+      "venue": "Estádio do Maracanã",
+      "city": "Rio de Janeiro",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 2,
+      "homeTeamId": "south-korea",
+      "awayTeamId": "algeria",
+      "homeScore": 2,
+      "awayScore": 4,
+      "utcDate": "2014-06-22T16:00:00Z",
+      "venue": "Estádio Beira-Rio",
+      "city": "Porto Alegre",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 3,
+      "homeTeamId": "south-korea",
+      "awayTeamId": "belgium",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2014-06-26T17:00:00Z",
+      "venue": "Arena Corinthians",
+      "city": "São Paulo",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 3,
+      "homeTeamId": "algeria",
+      "awayTeamId": "russia",
+      "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2014-06-26T17:00:00Z",
+      "venue": "Arena da Baixada",
+      "city": "Curitiba",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "brazil",
+      "awayTeamId": "chile",
+      "homeScore": 1,
+      "awayScore": 1,
+      "homePen": 3,
+      "awayPen": 2,
+      "utcDate": "2014-06-28T13:00:00Z",
+      "venue": "Estádio Mineirão",
+      "city": "Belo Horizonte",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "colombia",
+      "awayTeamId": "uruguay",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2014-06-28T17:00:00Z",
+      "venue": "Estádio do Maracanã",
+      "city": "Rio de Janeiro",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "netherlands",
+      "awayTeamId": "mexico",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-06-29T13:00:00Z",
+      "venue": "Estádio Castelão",
+      "city": "Fortaleza",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "costa-rica",
+      "awayTeamId": "greece",
+      "homeScore": 1,
+      "awayScore": 1,
+      "homePen": 5,
+      "awayPen": 3,
+      "utcDate": "2014-06-29T17:00:00Z",
+      "venue": "Arena Pernambuco",
+      "city": "Recife",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "france",
+      "awayTeamId": "nigeria",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2014-06-30T13:00:00Z",
+      "venue": "Estádio Nacional",
+      "city": "Brasília",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "germany",
+      "awayTeamId": "algeria",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-06-30T17:00:00Z",
+      "venue": "Estádio Beira-Rio",
+      "city": "Porto Alegre",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "argentina",
+      "awayTeamId": "switzerland",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2014-07-01T13:00:00Z",
+      "venue": "Arena Corinthians",
+      "city": "São Paulo",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "belgium",
+      "awayTeamId": "usa",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-07-01T17:00:00Z",
+      "venue": "Arena Fonte Nova",
+      "city": "Salvador",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "france",
+      "awayTeamId": "germany",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2014-07-04T13:00:00Z",
+      "venue": "Estádio do Maracanã",
+      "city": "Rio de Janeiro",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "brazil",
+      "awayTeamId": "colombia",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2014-07-04T17:00:00Z",
+      "venue": "Estádio Castelão",
+      "city": "Fortaleza",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "argentina",
+      "awayTeamId": "belgium",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2014-07-05T13:00:00Z",
+      "venue": "Estádio Nacional",
+      "city": "Brasília",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "netherlands",
+      "awayTeamId": "costa-rica",
+      "homeScore": 0,
+      "awayScore": 0,
+      "homePen": 4,
+      "awayPen": 3,
+      "utcDate": "2014-07-05T17:00:00Z",
+      "venue": "Arena Fonte Nova",
+      "city": "Salvador",
+      "attendance": null
+    },
+    {
+      "stage": "SEMI_FINAL",
+      "homeTeamId": "brazil",
+      "awayTeamId": "germany",
+      "homeScore": 1,
+      "awayScore": 7,
+      "utcDate": "2014-07-08T17:00:00Z",
+      "venue": "Estádio Mineirão",
+      "city": "Belo Horizonte",
+      "attendance": null
+    },
+    {
+      "stage": "SEMI_FINAL",
+      "homeTeamId": "netherlands",
+      "awayTeamId": "argentina",
+      "homeScore": 0,
+      "awayScore": 0,
+      "homePen": 2,
+      "awayPen": 4,
+      "utcDate": "2014-07-09T17:00:00Z",
+      "venue": "Arena Corinthians",
+      "city": "São Paulo",
+      "attendance": null
+    },
+    {
+      "stage": "THIRD_PLACE",
+      "homeTeamId": "brazil",
+      "awayTeamId": "netherlands",
+      "homeScore": 0,
+      "awayScore": 3,
+      "utcDate": "2014-07-12T17:00:00Z",
+      "venue": "Estádio Nacional",
+      "city": "Brasília",
+      "attendance": null
+    },
+    {
+      "stage": "FINAL",
+      "homeTeamId": "germany",
+      "awayTeamId": "argentina",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2014-07-13T16:00:00Z",
+      "venue": "Estádio do Maracanã",
+      "city": "Rio de Janeiro",
+      "attendance": null
+    }
+  ],
+  "topScorers": [
+    {
+      "playerId": "james-rodriguez",
+      "playerName": "James Rodríguez",
+      "nationality": "Colombian",
+      "teamId": "colombia",
+      "goals": 6,
+      "assists": 2,
+      "appearances": 5
+    }
+  ]
+}

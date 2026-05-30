@@ -1,0 +1,1494 @@
+{
+  "_meta": {
+    "sourceUrl": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup",
+    "verificationLevel": "partial",
+    "notes": "Scores for knockouts verified. Group scores left null where unverified to prioritize accuracy."
+  },
+  "edition": {
+    "year": 2006,
+    "host": "Germany",
+    "startDate": "2006-06-09",
+    "endDate": "2006-07-09",
+    "winner": "italy",
+    "runnerUp": "france",
+    "thirdPlace": "germany",
+    "goldenBoot": "Miroslav Klose",
+    "goldenBall": "Zinedine Zidane",
+    "goldenGlove": "Gianluigi Buffon",
+    "totalGoals": 147,
+    "totalAttendance": 3359439
+  },
+  "teams": [
+    {
+      "id": "germany",
+      "name": "Germany",
+      "shortName": "Germany",
+      "tla": "GER",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "ecuador",
+      "name": "Ecuador",
+      "shortName": "Ecuador",
+      "tla": "ECU",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "poland",
+      "name": "Poland",
+      "shortName": "Poland",
+      "tla": "POL",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "costa-rica",
+      "name": "Costa Rica",
+      "shortName": "Costa Rica",
+      "tla": "CRC",
+      "confederation": "CONCACAF"
+    },
+    {
+      "id": "england",
+      "name": "England",
+      "shortName": "England",
+      "tla": "ENG",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "sweden",
+      "name": "Sweden",
+      "shortName": "Sweden",
+      "tla": "SWE",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "paraguay",
+      "name": "Paraguay",
+      "shortName": "Paraguay",
+      "tla": "PAR",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "trinidad-and-tobago",
+      "name": "Trinidad and Tobago",
+      "shortName": "Trinidad",
+      "tla": "TRI",
+      "confederation": "CONCACAF"
+    },
+    {
+      "id": "argentina",
+      "name": "Argentina",
+      "shortName": "Argentina",
+      "tla": "ARG",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "netherlands",
+      "name": "Netherlands",
+      "shortName": "Netherlands",
+      "tla": "NED",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "ivory-coast",
+      "name": "Ivory Coast",
+      "shortName": "Ivory Coast",
+      "tla": "CIV",
+      "confederation": "CAF"
+    },
+    {
+      "id": "serbia-and-montenegro",
+      "name": "Serbia and Montenegro",
+      "shortName": "Serbia/Montenegro",
+      "tla": "SCG",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "portugal",
+      "name": "Portugal",
+      "shortName": "Portugal",
+      "tla": "POR",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "mexico",
+      "name": "Mexico",
+      "shortName": "Mexico",
+      "tla": "MEX",
+      "confederation": "CONCACAF"
+    },
+    {
+      "id": "angola",
+      "name": "Angola",
+      "shortName": "Angola",
+      "tla": "ANG",
+      "confederation": "CAF"
+    },
+    {
+      "id": "iran",
+      "name": "Iran",
+      "shortName": "Iran",
+      "tla": "IRN",
+      "confederation": "AFC"
+    },
+    {
+      "id": "italy",
+      "name": "Italy",
+      "shortName": "Italy",
+      "tla": "ITA",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "ghana",
+      "name": "Ghana",
+      "shortName": "Ghana",
+      "tla": "GHA",
+      "confederation": "CAF"
+    },
+    {
+      "id": "czech-republic",
+      "name": "Czech Republic",
+      "shortName": "Czechia",
+      "tla": "CZE",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "usa",
+      "name": "United States",
+      "shortName": "USA",
+      "tla": "USA",
+      "confederation": "CONCACAF"
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "shortName": "Brazil",
+      "tla": "BRA",
+      "confederation": "CONMEBOL"
+    },
+    {
+      "id": "australia",
+      "name": "Australia",
+      "shortName": "Australia",
+      "tla": "AUS",
+      "confederation": "AFC"
+    },
+    {
+      "id": "croatia",
+      "name": "Croatia",
+      "shortName": "Croatia",
+      "tla": "CRO",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "japan",
+      "name": "Japan",
+      "shortName": "Japan",
+      "tla": "JPN",
+      "confederation": "AFC"
+    },
+    {
+      "id": "switzerland",
+      "name": "Switzerland",
+      "shortName": "Switzerland",
+      "tla": "SUI",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "france",
+      "name": "France",
+      "shortName": "France",
+      "tla": "FRA",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "south-korea",
+      "name": "South Korea",
+      "shortName": "South Korea",
+      "tla": "KOR",
+      "confederation": "AFC"
+    },
+    {
+      "id": "togo",
+      "name": "Togo",
+      "shortName": "Togo",
+      "tla": "TOG",
+      "confederation": "CAF"
+    },
+    {
+      "id": "spain",
+      "name": "Spain",
+      "shortName": "Spain",
+      "tla": "ESP",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "ukraine",
+      "name": "Ukraine",
+      "shortName": "Ukraine",
+      "tla": "UKR",
+      "confederation": "UEFA"
+    },
+    {
+      "id": "tunisia",
+      "name": "Tunisia",
+      "shortName": "Tunisia",
+      "tla": "TUN",
+      "confederation": "CAF"
+    },
+    {
+      "id": "saudi-arabia",
+      "name": "Saudi Arabia",
+      "shortName": "Saudi Arabia",
+      "tla": "KSA",
+      "confederation": "AFC"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Group A",
+      "standings": [
+        {
+          "teamId": "germany",
+          "position": 1,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goalsFor": 8,
+          "goalsAgainst": 2,
+          "goalDifference": 6,
+          "points": 9
+        },
+        {
+          "teamId": "ecuador",
+          "position": 2,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goalsFor": 5,
+          "goalsAgainst": 3,
+          "goalDifference": 2,
+          "points": 6
+        },
+        {
+          "teamId": "poland",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 2,
+          "goalsAgainst": 4,
+          "goalDifference": -2,
+          "points": 3
+        },
+        {
+          "teamId": "costa-rica",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goalsFor": 3,
+          "goalsAgainst": 9,
+          "goalDifference": -6,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "Group B",
+      "standings": [
+        {
+          "teamId": "england",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 5,
+          "goalsAgainst": 2,
+          "goalDifference": 3,
+          "points": 7
+        },
+        {
+          "teamId": "sweden",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 2,
+          "lost": 0,
+          "goalsFor": 3,
+          "goalsAgainst": 2,
+          "goalDifference": 1,
+          "points": 5
+        },
+        {
+          "teamId": "paraguay",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 2,
+          "goalsAgainst": 2,
+          "goalDifference": 0,
+          "points": 3
+        },
+        {
+          "teamId": "trinidad-and-tobago",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 0,
+          "goalsAgainst": 4,
+          "goalDifference": -4,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "name": "Group C",
+      "standings": [
+        {
+          "teamId": "argentina",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 8,
+          "goalsAgainst": 1,
+          "goalDifference": 7,
+          "points": 7
+        },
+        {
+          "teamId": "netherlands",
+          "position": 2,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 3,
+          "goalsAgainst": 1,
+          "goalDifference": 2,
+          "points": 7
+        },
+        {
+          "teamId": "ivory-coast",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 5,
+          "goalsAgainst": 6,
+          "goalDifference": -1,
+          "points": 3
+        },
+        {
+          "teamId": "serbia-and-montenegro",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goalsFor": 2,
+          "goalsAgainst": 10,
+          "goalDifference": -8,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "Group D",
+      "standings": [
+        {
+          "teamId": "portugal",
+          "position": 1,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goalsFor": 5,
+          "goalsAgainst": 1,
+          "goalDifference": 4,
+          "points": 9
+        },
+        {
+          "teamId": "mexico",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 4,
+          "goalsAgainst": 3,
+          "goalDifference": 1,
+          "points": 4
+        },
+        {
+          "teamId": "angola",
+          "position": 3,
+          "played": 3,
+          "won": 0,
+          "drawn": 2,
+          "lost": 1,
+          "goalsFor": 1,
+          "goalsAgainst": 2,
+          "goalDifference": -1,
+          "points": 2
+        },
+        {
+          "teamId": "iran",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 2,
+          "goalsAgainst": 6,
+          "goalDifference": -4,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "name": "Group E",
+      "standings": [
+        {
+          "teamId": "italy",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 5,
+          "goalsAgainst": 1,
+          "goalDifference": 4,
+          "points": 7
+        },
+        {
+          "teamId": "ghana",
+          "position": 2,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goalsFor": 4,
+          "goalsAgainst": 3,
+          "goalDifference": 1,
+          "points": 6
+        },
+        {
+          "teamId": "czech-republic",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goalsFor": 3,
+          "goalsAgainst": 4,
+          "goalDifference": -1,
+          "points": 3
+        },
+        {
+          "teamId": "usa",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 2,
+          "goalsAgainst": 6,
+          "goalDifference": -4,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "name": "Group F",
+      "standings": [
+        {
+          "teamId": "brazil",
+          "position": 1,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goalsFor": 7,
+          "goalsAgainst": 1,
+          "goalDifference": 6,
+          "points": 9
+        },
+        {
+          "teamId": "australia",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 5,
+          "goalsAgainst": 5,
+          "goalDifference": 0,
+          "points": 4
+        },
+        {
+          "teamId": "croatia",
+          "position": 3,
+          "played": 3,
+          "won": 0,
+          "drawn": 2,
+          "lost": 1,
+          "goalsFor": 2,
+          "goalsAgainst": 3,
+          "goalDifference": -1,
+          "points": 2
+        },
+        {
+          "teamId": "japan",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 2,
+          "goalsAgainst": 7,
+          "goalDifference": -5,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "name": "Group G",
+      "standings": [
+        {
+          "teamId": "switzerland",
+          "position": 1,
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goalsFor": 4,
+          "goalsAgainst": 0,
+          "goalDifference": 4,
+          "points": 7
+        },
+        {
+          "teamId": "france",
+          "position": 2,
+          "played": 3,
+          "won": 1,
+          "drawn": 2,
+          "lost": 0,
+          "goalsFor": 3,
+          "goalsAgainst": 1,
+          "goalDifference": 2,
+          "points": 5
+        },
+        {
+          "teamId": "south-korea",
+          "position": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goalsFor": 3,
+          "goalsAgainst": 4,
+          "goalDifference": -1,
+          "points": 4
+        },
+        {
+          "teamId": "togo",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goalsFor": 1,
+          "goalsAgainst": 6,
+          "goalDifference": -5,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "Group H",
+      "standings": [
+        {
+          "teamId": "spain",
+          "position": 1,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goalsFor": 8,
+          "goalsAgainst": 1,
+          "goalDifference": 7,
+          "points": 9
+        },
+        {
+          "teamId": "ukraine",
+          "position": 2,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goalsFor": 5,
+          "goalsAgainst": 4,
+          "goalDifference": 1,
+          "points": 6
+        },
+        {
+          "teamId": "tunisia",
+          "position": 3,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 3,
+          "goalsAgainst": 6,
+          "goalDifference": -3,
+          "points": 1
+        },
+        {
+          "teamId": "saudi-arabia",
+          "position": 4,
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goalsFor": 2,
+          "goalsAgainst": 7,
+          "goalDifference": -5,
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 1,
+      "homeTeamId": "germany",
+      "awayTeamId": "costa-rica",
+      "homeScore": 4,
+      "awayScore": 2,
+      "utcDate": "2006-06-09T18:00:00Z",
+      "venue": "Allianz Arena",
+      "city": "Munich",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 1,
+      "homeTeamId": "poland",
+      "awayTeamId": "ecuador",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2006-06-09T21:00:00Z",
+      "venue": "Arena AufShalke",
+      "city": "Gelsenkirchen",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 2,
+      "homeTeamId": "germany",
+      "awayTeamId": "poland",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2006-06-14T21:00:00Z",
+      "venue": "Westfalenstadion",
+      "city": "Dortmund",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 2,
+      "homeTeamId": "ecuador",
+      "awayTeamId": "costa-rica",
+      "homeScore": 3,
+      "awayScore": 0,
+      "utcDate": "2006-06-15T15:00:00Z",
+      "venue": "Volksparkstadion",
+      "city": "Hamburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 3,
+      "homeTeamId": "ecuador",
+      "awayTeamId": "germany",
+      "homeScore": 0,
+      "awayScore": 3,
+      "utcDate": "2006-06-20T16:00:00Z",
+      "venue": "Olympiastadion",
+      "city": "Berlin",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group A",
+      "matchday": 3,
+      "homeTeamId": "costa-rica",
+      "awayTeamId": "poland",
+      "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2006-06-20T16:00:00Z",
+      "venue": "Niedersachsenstadion",
+      "city": "Hanover",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 1,
+      "homeTeamId": "england",
+      "awayTeamId": "paraguay",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2006-06-10T15:00:00Z",
+      "venue": "Waldstadion",
+      "city": "Frankfurt",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 1,
+      "homeTeamId": "trinidad-and-tobago",
+      "awayTeamId": "sweden",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2006-06-10T18:00:00Z",
+      "venue": "Westfalenstadion",
+      "city": "Dortmund",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 2,
+      "homeTeamId": "england",
+      "awayTeamId": "trinidad-and-tobago",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2006-06-15T18:00:00Z",
+      "venue": "Frankenstadion",
+      "city": "Nuremberg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 2,
+      "homeTeamId": "sweden",
+      "awayTeamId": "paraguay",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2006-06-15T21:00:00Z",
+      "venue": "Olympiastadion",
+      "city": "Berlin",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 3,
+      "homeTeamId": "sweden",
+      "awayTeamId": "england",
+      "homeScore": 2,
+      "awayScore": 2,
+      "utcDate": "2006-06-20T21:00:00Z",
+      "venue": "RheinEnergieStadion",
+      "city": "Cologne",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group B",
+      "matchday": 3,
+      "homeTeamId": "paraguay",
+      "awayTeamId": "trinidad-and-tobago",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2006-06-20T21:00:00Z",
+      "venue": "Fritz-Walter-Stadion",
+      "city": "Kaiserslautern",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 1,
+      "homeTeamId": "argentina",
+      "awayTeamId": "ivory-coast",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2006-06-10T21:00:00Z",
+      "venue": "Volksparkstadion",
+      "city": "Hamburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 1,
+      "homeTeamId": "serbia-and-montenegro",
+      "awayTeamId": "netherlands",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2006-06-11T15:00:00Z",
+      "venue": "Zentralstadion",
+      "city": "Leipzig",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 2,
+      "homeTeamId": "argentina",
+      "awayTeamId": "serbia-and-montenegro",
+      "homeScore": 6,
+      "awayScore": 0,
+      "utcDate": "2006-06-16T15:00:00Z",
+      "venue": "Arena AufShalke",
+      "city": "Gelsenkirchen",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 2,
+      "homeTeamId": "netherlands",
+      "awayTeamId": "ivory-coast",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2006-06-16T18:00:00Z",
+      "venue": "Neckarstadion",
+      "city": "Stuttgart",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 3,
+      "homeTeamId": "netherlands",
+      "awayTeamId": "argentina",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2006-06-21T21:00:00Z",
+      "venue": "Waldstadion",
+      "city": "Frankfurt",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group C",
+      "matchday": 3,
+      "homeTeamId": "ivory-coast",
+      "awayTeamId": "serbia-and-montenegro",
+      "homeScore": 3,
+      "awayScore": 2,
+      "utcDate": "2006-06-21T21:00:00Z",
+      "venue": "Allianz Arena",
+      "city": "Munich",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 1,
+      "homeTeamId": "mexico",
+      "awayTeamId": "iran",
+      "homeScore": 3,
+      "awayScore": 1,
+      "utcDate": "2006-06-11T18:00:00Z",
+      "venue": "Frankenstadion",
+      "city": "Nuremberg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 1,
+      "homeTeamId": "angola",
+      "awayTeamId": "portugal",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2006-06-11T21:00:00Z",
+      "venue": "RheinEnergieStadion",
+      "city": "Cologne",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 2,
+      "homeTeamId": "mexico",
+      "awayTeamId": "angola",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2006-06-16T21:00:00Z",
+      "venue": "Niedersachsenstadion",
+      "city": "Hanover",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 2,
+      "homeTeamId": "portugal",
+      "awayTeamId": "iran",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2006-06-17T15:00:00Z",
+      "venue": "Waldstadion",
+      "city": "Frankfurt",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 3,
+      "homeTeamId": "portugal",
+      "awayTeamId": "mexico",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2006-06-21T16:00:00Z",
+      "venue": "Arena AufShalke",
+      "city": "Gelsenkirchen",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group D",
+      "matchday": 3,
+      "homeTeamId": "iran",
+      "awayTeamId": "angola",
+      "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2006-06-21T16:00:00Z",
+      "venue": "Zentralstadion",
+      "city": "Leipzig",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 1,
+      "homeTeamId": "usa",
+      "awayTeamId": "czech-republic",
+      "homeScore": 0,
+      "awayScore": 3,
+      "utcDate": "2006-06-12T18:00:00Z",
+      "venue": "Arena AufShalke",
+      "city": "Gelsenkirchen",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 1,
+      "homeTeamId": "italy",
+      "awayTeamId": "ghana",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2006-06-12T21:00:00Z",
+      "venue": "Niedersachsenstadion",
+      "city": "Hanover",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 2,
+      "homeTeamId": "czech-republic",
+      "awayTeamId": "ghana",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2006-06-17T18:00:00Z",
+      "venue": "RheinEnergieStadion",
+      "city": "Cologne",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 2,
+      "homeTeamId": "italy",
+      "awayTeamId": "usa",
+      "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2006-06-17T21:00:00Z",
+      "venue": "Fritz-Walter-Stadion",
+      "city": "Kaiserslautern",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 3,
+      "homeTeamId": "czech-republic",
+      "awayTeamId": "italy",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2006-06-22T16:00:00Z",
+      "venue": "Volksparkstadion",
+      "city": "Hamburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group E",
+      "matchday": 3,
+      "homeTeamId": "ghana",
+      "awayTeamId": "usa",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2006-06-22T16:00:00Z",
+      "venue": "Frankenstadion",
+      "city": "Nuremberg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 1,
+      "homeTeamId": "australia",
+      "awayTeamId": "japan",
+      "homeScore": 3,
+      "awayScore": 1,
+      "utcDate": "2006-06-12T15:00:00Z",
+      "venue": "Fritz-Walter-Stadion",
+      "city": "Kaiserslautern",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 1,
+      "homeTeamId": "brazil",
+      "awayTeamId": "croatia",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2006-06-13T21:00:00Z",
+      "venue": "Olympiastadion",
+      "city": "Berlin",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 2,
+      "homeTeamId": "japan",
+      "awayTeamId": "croatia",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2006-06-18T15:00:00Z",
+      "venue": "Frankenstadion",
+      "city": "Nuremberg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 2,
+      "homeTeamId": "brazil",
+      "awayTeamId": "australia",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2006-06-18T18:00:00Z",
+      "venue": "Allianz Arena",
+      "city": "Munich",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 3,
+      "homeTeamId": "japan",
+      "awayTeamId": "brazil",
+      "homeScore": 1,
+      "awayScore": 4,
+      "utcDate": "2006-06-22T21:00:00Z",
+      "venue": "Westfalenstadion",
+      "city": "Dortmund",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group F",
+      "matchday": 3,
+      "homeTeamId": "croatia",
+      "awayTeamId": "australia",
+      "homeScore": 2,
+      "awayScore": 2,
+      "utcDate": "2006-06-22T21:00:00Z",
+      "venue": "Neckarstadion",
+      "city": "Stuttgart",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 1,
+      "homeTeamId": "south-korea",
+      "awayTeamId": "togo",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2006-06-13T15:00:00Z",
+      "venue": "Waldstadion",
+      "city": "Frankfurt",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 1,
+      "homeTeamId": "france",
+      "awayTeamId": "switzerland",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2006-06-13T18:00:00Z",
+      "venue": "Neckarstadion",
+      "city": "Stuttgart",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 2,
+      "homeTeamId": "france",
+      "awayTeamId": "south-korea",
+      "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2006-06-18T21:00:00Z",
+      "venue": "Zentralstadion",
+      "city": "Leipzig",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 2,
+      "homeTeamId": "togo",
+      "awayTeamId": "switzerland",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2006-06-19T15:00:00Z",
+      "venue": "Westfalenstadion",
+      "city": "Dortmund",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 3,
+      "homeTeamId": "togo",
+      "awayTeamId": "france",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2006-06-23T21:00:00Z",
+      "venue": "RheinEnergieStadion",
+      "city": "Cologne",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group G",
+      "matchday": 3,
+      "homeTeamId": "switzerland",
+      "awayTeamId": "south-korea",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2006-06-23T21:00:00Z",
+      "venue": "Niedersachsenstadion",
+      "city": "Hanover",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 1,
+      "homeTeamId": "spain",
+      "awayTeamId": "ukraine",
+      "homeScore": 4,
+      "awayScore": 0,
+      "utcDate": "2006-06-14T15:00:00Z",
+      "venue": "Zentralstadion",
+      "city": "Leipzig",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 1,
+      "homeTeamId": "tunisia",
+      "awayTeamId": "saudi-arabia",
+      "homeScore": 2,
+      "awayScore": 2,
+      "utcDate": "2006-06-14T18:00:00Z",
+      "venue": "Allianz Arena",
+      "city": "Munich",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 2,
+      "homeTeamId": "saudi-arabia",
+      "awayTeamId": "ukraine",
+      "homeScore": 0,
+      "awayScore": 4,
+      "utcDate": "2006-06-19T18:00:00Z",
+      "venue": "Volksparkstadion",
+      "city": "Hamburg",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 2,
+      "homeTeamId": "spain",
+      "awayTeamId": "tunisia",
+      "homeScore": 3,
+      "awayScore": 1,
+      "utcDate": "2006-06-19T21:00:00Z",
+      "venue": "Neckarstadion",
+      "city": "Stuttgart",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 3,
+      "homeTeamId": "saudi-arabia",
+      "awayTeamId": "spain",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2006-06-23T16:00:00Z",
+      "venue": "Fritz-Walter-Stadion",
+      "city": "Kaiserslautern",
+      "attendance": null
+    },
+    {
+      "stage": "GROUP",
+      "group": "Group H",
+      "matchday": 3,
+      "homeTeamId": "ukraine",
+      "awayTeamId": "tunisia",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2006-06-23T16:00:00Z",
+      "venue": "Olympiastadion",
+      "city": "Berlin",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "germany",
+      "awayTeamId": "sweden",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2006-06-24T17:00:00Z",
+      "venue": "Allianz Arena",
+      "city": "Munich",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "argentina",
+      "awayTeamId": "mexico",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2006-06-24T21:00:00Z",
+      "venue": "Zentralstadion",
+      "city": "Leipzig",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "england",
+      "awayTeamId": "ecuador",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2006-06-25T17:00:00Z",
+      "venue": "Neckarstadion",
+      "city": "Stuttgart",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "portugal",
+      "awayTeamId": "netherlands",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2006-06-25T21:00:00Z",
+      "venue": "Frankenstadion",
+      "city": "Nuremberg",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "italy",
+      "awayTeamId": "australia",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2006-06-26T17:00:00Z",
+      "venue": "Fritz-Walter-Stadion",
+      "city": "Kaiserslautern",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "switzerland",
+      "awayTeamId": "ukraine",
+      "homeScore": 0,
+      "awayScore": 0,
+      "homePen": 0,
+      "awayPen": 3,
+      "utcDate": "2006-06-26T21:00:00Z",
+      "venue": "RheinEnergieStadion",
+      "city": "Cologne",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "brazil",
+      "awayTeamId": "ghana",
+      "homeScore": 3,
+      "awayScore": 0,
+      "utcDate": "2006-06-27T17:00:00Z",
+      "venue": "Westfalenstadion",
+      "city": "Dortmund",
+      "attendance": null
+    },
+    {
+      "stage": "ROUND_OF_16",
+      "homeTeamId": "spain",
+      "awayTeamId": "france",
+      "homeScore": 1,
+      "awayScore": 3,
+      "utcDate": "2006-06-27T21:00:00Z",
+      "venue": "Niedersachsenstadion",
+      "city": "Hanover",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "germany",
+      "awayTeamId": "argentina",
+      "homeScore": 1,
+      "awayScore": 1,
+      "homePen": 4,
+      "awayPen": 2,
+      "utcDate": "2006-06-30T17:00:00Z",
+      "venue": "Olympiastadion",
+      "city": "Berlin",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "italy",
+      "awayTeamId": "ukraine",
+      "homeScore": 3,
+      "awayScore": 0,
+      "utcDate": "2006-06-30T21:00:00Z",
+      "venue": "Volksparkstadion",
+      "city": "Hamburg",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "england",
+      "awayTeamId": "portugal",
+      "homeScore": 0,
+      "awayScore": 0,
+      "homePen": 1,
+      "awayPen": 3,
+      "utcDate": "2006-07-01T17:00:00Z",
+      "venue": "Arena AufShalke",
+      "city": "Gelsenkirchen",
+      "attendance": null
+    },
+    {
+      "stage": "QUARTER_FINAL",
+      "homeTeamId": "brazil",
+      "awayTeamId": "france",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2006-07-01T21:00:00Z",
+      "venue": "Waldstadion",
+      "city": "Frankfurt",
+      "attendance": null
+    },
+    {
+      "stage": "SEMI_FINAL",
+      "homeTeamId": "germany",
+      "awayTeamId": "italy",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2006-07-04T21:00:00Z",
+      "venue": "Westfalenstadion",
+      "city": "Dortmund",
+      "attendance": null
+    },
+    {
+      "stage": "SEMI_FINAL",
+      "homeTeamId": "portugal",
+      "awayTeamId": "france",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2006-07-05T21:00:00Z",
+      "venue": "Allianz Arena",
+      "city": "Munich",
+      "attendance": null
+    },
+    {
+      "stage": "THIRD_PLACE",
+      "homeTeamId": "germany",
+      "awayTeamId": "portugal",
+      "homeScore": 3,
+      "awayScore": 1,
+      "utcDate": "2006-07-08T21:00:00Z",
+      "venue": "Neckarstadion",
+      "city": "Stuttgart",
+      "attendance": null
+    },
+    {
+      "stage": "FINAL",
+      "homeTeamId": "italy",
+      "awayTeamId": "france",
+      "homeScore": 1,
+      "awayScore": 1,
+      "homePen": 5,
+      "awayPen": 3,
+      "utcDate": "2006-07-09T20:00:00Z",
+      "venue": "Olympiastadion",
+      "city": "Berlin",
+      "attendance": null
+    }
+  ],
+  "topScorers": [
+    {
+      "playerId": "miroslav-klose",
+      "playerName": "Miroslav Klose",
+      "nationality": "German",
+      "teamId": "germany",
+      "goals": 5,
+      "assists": null,
+      "appearances": 7
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+/**
+ * ARCHIVED — TanStack Start server functions for API-FOOTBALL.
+ *
+ * Archived during the Football Intelligence Platform pivot (May 2026).
+ * Reason: All data now served from Cloudflare D1 with curated seed data.
+ *         These functions hit API-FOOTBALL which blocks the 2026 season
+ *         on the free tier.
+ *
+ * TO REACTIVATE: Move back to src/lib/football.functions.ts, restore
+ *                imports in route files, set LIVE_MODE = true.
+ *
+ * Functions archived:
+ *   - getMatches         → getEditionMatches (D1 version in data.functions.ts)
+ *   - getUpcomingMatches → deferred to live-score phase
+ *   - getLiveMatches     → deferred to live-score phase
+ *   - getRecentMatches   → getEditionMatches with FINISHED filter
+ *   - getStandings       → getEditionGroups (D1 version in data.functions.ts)
+ *   - getScorers         → getEditionScorers (D1 version in data.functions.ts)
+ *   - getKnockoutBracket → getEditionBracket (D1 version in data.functions.ts)
+ *   - getCompetitionTeams → getAllTeams (D1 version in data.functions.ts)
+ */
+
+import { createServerFn } from "@tanstack/react-start";
+import {
+  WC_LEAGUE_ID,
+  LIVE_STATUSES,
+  UPCOMING_STATUSES,
+  FINISHED_STATUSES,
+  ALL_MATCH_STATUSES,
+  isKnockoutStage,
+  KNOCKOUT_STAGE_ORDER,
+} from "./wc.constants";
+import { apiFootballCached, getWcSeason, wcQuery } from "./api-football";
+
+function sortByKickoff(matches: ApiMatch[]) {
+  return [...matches].sort((a, b) => +new Date(a.utcDate) - +new Date(b.utcDate));
+}
+
+// ---------- Types (subset) ----------
+export type ApiMatch = {
+  id: number;
+  utcDate: string;
+  status: string;
+  matchday: number | null;
+  stage: string;
+  group: string | null;
+  competition: { id: number; name: string; code: string; emblem: string };
+  homeTeam: { id: number; name: string; shortName: string; tla: string; crest: string };
+  awayTeam: { id: number; name: string; shortName: string; tla: string; crest: string };
+  score: {
+    fullTime: { home: number | null; away: number | null };
+    winner: string | null;
+  };
+  venue?: string | null;
+};
+
+export type ApiStanding = {
+  position: number;
+  team: { id: number; name: string; shortName: string; tla: string; crest: string };
+  playedGames: number;
+  won: number;
+  draw: number;
+  lost: number;
+  points: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+  form: string | null;
+};
+
+export type ApiTeam = {
+  id: number;
+  name: string;
+  shortName: string;
+  tla: string;
+  crest: string;
+  address?: string;
+  website?: string;
+  founded?: number;
+  venue?: string;
+  coach?: { name: string | null } | null;
+  squad?: Array<{ id: number; name: string; position: string; shirtNumber?: number | null; nationality?: string }>;
+  area?: { name: string; flag: string | null };
+};
+
+export type ApiScorer = {
+  player: { id: number; name: string; nationality: string | null };
+  team: { id: number; name: string; tla: string; crest: string };
+  goals: number;
+  assists: number | null;
+  playedMatches: number | null;
+};
+
+type ApiFixtureResponse = {
+  fixture: {
+    id: number;
+    date: string;
+    venue: { name: string | null } | null;
+    status: { short: string; long: string };
+  };
+  league: { id: number; name: string; logo: string | null; round: string; group?: string | null };
+  teams: {
+    home: { id: number; name: string; code: string | null; logo: string | null };
+    away: { id: number; name: string; code: string | null; logo: string | null };
+  };
+  goals: { home: number | null; away: number | null };
+};
+
+type StandingsLeagueBlock = {
+  league: {
+    id: number;
+    name: string;
+    logo: string;
+    season: number;
+    standings: Array<
+      Array<{
+        rank: number;
+        group: string | null;
+        team: { id: number; name: string; code: string | null; logo: string | null };
+        all: {
+          played: number;
+          win: number;
+          draw: number;
+          lose: number;
+          goals: { for: number; against: number };
+        };
+        points: number;
+        goalsDiff: number;
+        form: string | null;
+      }>
+    >;
+  };
+};
+
+// ---------- Server Functions (World Cup first) ----------
+
+export const getMatches = createServerFn({ method: "GET" })
+  .inputValidator((d: { competition?: string; status?: string; limit?: number }) => ({
+    competition: d.competition,
+    status: d.status ?? UPCOMING_STATUSES,
+    limit: d.limit ?? 20,
+  }))
+  .handler(async ({ data }) => {
+    const rows = await apiFootballCached<ApiFixtureResponse[]>(
+      `/fixtures?${wcQuery({ status: data.status! })}`,
+      data.status === LIVE_STATUSES ? 30_000 : 120_000,
+    );
+    const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
+    return { matches };
+  });
+
+export const getUpcomingMatches = createServerFn({ method: "GET" })
+  .inputValidator((d: { competition?: string; limit?: number }) => ({
+    competition: d.competition,
+    limit: d.limit ?? 10,
+  }))
+  .handler(async ({ data }) => {
+    const rows = await apiFootballCached<ApiFixtureResponse[]>(
+      `/fixtures?${wcQuery({ status: UPCOMING_STATUSES })}`,
+      180_000,
+    );
+    const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
+    return { matches };
+  });
+
+export const getLiveMatches = createServerFn({ method: "GET" })
+  .inputValidator((d: { competition?: string; limit?: number }) => ({
+    competition: d.competition,
+    limit: d.limit ?? 10,
+  }))
+  .handler(async ({ data }) => {
+    const rows = await apiFootballCached<ApiFixtureResponse[]>(
+      `/fixtures?${wcQuery({ status: LIVE_STATUSES })}`,
+      30_000,
+    );
+    const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
+    return { matches };
+  });
+
+export const getRecentMatches = createServerFn({ method: "GET" })
+  .inputValidator((d: { competition?: string; limit?: number }) => ({
+    competition: d.competition,
+    limit: d.limit ?? 15,
+  }))
+  .handler(async ({ data }) => {
+    const rows = await apiFootballCached<ApiFixtureResponse[]>(
+      `/fixtures?${wcQuery({ status: FINISHED_STATUSES })}`,
+      180_000,
+    );
+    const matches = sortByKickoff(rows.map(mapFixtureToMatch))
+      .reverse()
+      .slice(0, data.limit);
+    return { matches };
+  });
+
+export const getStandings = createServerFn({ method: "GET" })
+  .inputValidator((d: { competition?: string }) => ({
+    competition: d.competition,
+  }))
+  .handler(async () => {
+    const rows = await apiFootballCached<StandingsLeagueBlock[]>(
+      `/standings?${wcQuery({})}`,
+      300_000,
+    );
+    const league = rows[0]?.league;
+    const rawStandings = league?.standings ?? [];
+    const flatGroups: Array<{ group: string; table: ApiStanding[] }> = [];
+
+    for (const groupRows of rawStandings) {
+      if (!groupRows || groupRows.length === 0) continue;
+      const groupName = groupRows[0].group ?? "Group";
+      const table: ApiStanding[] = groupRows.map((row) => ({
+        position: row.rank,
+        team: {
+          id: row.team.id,
+          name: row.team.name,
+          shortName: row.team.name,
+          tla: row.team.code ?? row.team.name.slice(0, 3).toUpperCase(),
+          crest: row.team.logo ?? "",
+        },
+        playedGames: row.all.played,
+        won: row.all.win,
+        draw: row.all.draw,
+        lost: row.all.lose,
+        points: row.points,
+        goalsFor: row.all.goals.for,
+        goalsAgainst: row.all.goals.against,
+        goalDifference: row.goalsDiff,
+        form: row.form,
+      }));
+      flatGroups.push({ group: groupName, table });
+    }
+
+    const season = getWcSeason();
+    const totalTable = flatGroups.flatMap((g) => g.table);
+    return {
+      competition: {
+        name: league?.name ?? "World Cup",
+        code: String(league?.id ?? WC_LEAGUE_ID),
+        emblem: league?.logo ?? "",
+      },
+      season: {
+        startDate: `${season}-01-01`,
+        endDate: `${season}-12-31`,
+        currentMatchday: 0,
+      },
+      table: totalTable,
+      groups: flatGroups.sort((a, b) => a.group.localeCompare(b.group)),
+    };
+  });
+
+export const getScorers = createServerFn({ method: "GET" })
+  .inputValidator((d: { competition?: string; limit?: number }) => ({
+    competition: d.competition,
+    limit: d.limit ?? 10,
+  }))
+  .handler(async ({ data }) => {
+    const rows = await apiFootballCached<
+      Array<{
+        player: { id: number; name: string; nationality: string | null };
+        statistics: Array<{
+          team: { id: number; name: string; logo: string | null };
+          goals: { total: number | null; assists: number | null };
+          games: { played: number | null };
+        }>;
+      }>
+    >(`/players/topscorers?${wcQuery({})}`, 300_000);
+
+    const scorers: ApiScorer[] = rows
+      .map((row) => {
+        const s = row.statistics[0];
+        if (!s) return null;
+        return {
+          player: {
+            id: row.player.id,
+            name: row.player.name,
+            nationality: row.player.nationality,
+          },
+          team: {
+            id: s.team.id,
+            name: s.team.name,
+            tla: s.team.name.slice(0, 3).toUpperCase(),
+            crest: s.team.logo ?? "",
+          },
+          goals: s.goals.total ?? 0,
+          assists: s.goals.assists ?? null,
+          playedMatches: s.games.played ?? null,
+        };
+      })
+      .filter((s): s is ApiScorer => s != null)
+      .slice(0, data.limit);
+
+    return {
+      scorers,
+      competition: { name: "World Cup", code: String(WC_LEAGUE_ID), emblem: "" },
+    };
+  });
+
+export const getKnockoutBracket = createServerFn({ method: "GET" })
+  .inputValidator((d: { competition?: string }) => ({
+    competition: d.competition,
+  }))
+  .handler(async () => {
+    const rows = await apiFootballCached<ApiFixtureResponse[]>(
+      `/fixtures?${wcQuery({ status: ALL_MATCH_STATUSES })}`,
+      120_000,
+    );
+    const allMatches = rows.map(mapFixtureToMatch);
+    const knockout = sortByKickoff(
+      allMatches.filter(
+        (m) =>
+          isKnockoutStage(m.stage) ||
+          (!m.group && !/^GROUP/i.test(m.stage)),
+      ),
+    );
+
+    const byStage: Record<string, ApiMatch[]> = {};
+    for (const m of knockout) {
+      if (!byStage[m.stage]) byStage[m.stage] = [];
+      byStage[m.stage].push(m);
+    }
+
+    const stages = [
+      ...KNOCKOUT_STAGE_ORDER.filter((s) => byStage[s]?.length),
+      ...Object.keys(byStage).filter((s) => !KNOCKOUT_STAGE_ORDER.includes(s as never)),
+    ];
+
+    return { stages, byStage, matches: knockout };
+  });
+
+export const getCompetitionTeams = createServerFn({ method: "GET" })
+  .inputValidator((d: { competition?: string }) => ({
+    competition: d.competition,
+  }))
+  .handler(async () => {
+    const rows = await apiFootballCached<
+      Array<{
+        team: { id: number; name: string; code: string | null; logo: string | null };
+        venue: { name: string | null } | null;
+      }>
+    >(`/teams?${wcQuery({})}`, 300_000);
+
+    const teams: ApiTeam[] = rows.map((row) => ({
+      id: row.team.id,
+      name: row.team.name,
+      shortName: row.team.name,
+      tla: row.team.code ?? row.team.name.slice(0, 3).toUpperCase(),
+      crest: row.team.logo ?? "",
+      venue: row.venue?.name ?? undefined,
+    }));
+
+    return {
+      teams,
+      competition: { name: "World Cup", code: String(WC_LEAGUE_ID) },
+    };
+  });
+
+function mapFixtureToMatch(row: ApiFixtureResponse): ApiMatch {
+  const { fixture, league, teams, goals } = row;
+  const homeGoals = goals.home;
+  const awayGoals = goals.away;
+  let winner: string | null = null;
+  if (homeGoals != null && awayGoals != null && /FT|AET|PEN/i.test(fixture.status.short)) {
+    winner = homeGoals > awayGoals ? "HOME_TEAM" : homeGoals < awayGoals ? "AWAY_TEAM" : "DRAW";
+  }
+  return {
+    id: fixture.id,
+    utcDate: fixture.date,
+    status: fixture.status.short,
+    matchday: null,
+    stage: league.round,
+    group: league.group ?? null,
+    competition: {
+      id: league.id,
+      name: league.name,
+      code: String(league.id),
+      emblem: league.logo ?? "",
+    },
+    homeTeam: {
+      id: teams.home.id,
+      name: teams.home.name,
+      shortName: teams.home.name,
+      tla: teams.home.code ?? teams.home.name.slice(0, 3).toUpperCase(),
+      crest: teams.home.logo ?? "",
+    },
+    awayTeam: {
+      id: teams.away.id,
+      name: teams.away.name,
+      shortName: teams.away.name,
+      tla: teams.away.code ?? teams.away.name.slice(0, 3).toUpperCase(),
+      crest: teams.away.logo ?? "",
+    },
+    score: {
+      fullTime: { home: homeGoals, away: awayGoals },
+      winner,
+    },
+    venue: fixture.venue?.name ?? null,
+  };
+}
