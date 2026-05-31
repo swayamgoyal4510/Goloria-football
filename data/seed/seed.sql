@@ -190,17 +190,25 @@ INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, awa
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-1998-third-place-1', 'wc-1998', 'THIRD_PLACE', NULL, NULL, 'netherlands', 'croatia', 1, 2, NULL, NULL, 'AWAY', 'FINISHED', '1998-07-11T00:00:00Z', 'Parc des Princes', 'Paris', 45500);
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-1998-final-1', 'wc-1998', 'FINAL', NULL, NULL, 'brazil', 'france', 0, 3, NULL, NULL, 'AWAY', 'FINISHED', '1998-07-12T00:00:00Z', 'Stade de France', 'Saint-Denis', 80000);
 INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('davor-suker', 'Davor Šuker', 'Croatian');
-INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-davor-suker', 'wc-1998', 'davor-suker', 'croatia', 7, 6, 1);
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-davor-suker', 'wc-1998', 'davor-suker', 'croatia', 7, 6, 0);
 INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('gabriel-batistuta', 'Gabriel Batistuta', 'Argentine');
 INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-gabriel-batistuta', 'wc-1998', 'gabriel-batistuta', 'argentina', 5, 5, 0);
-INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('christian-vieri', 'Christian Vieri', 'Italian');
-INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-christian-vieri', 'wc-1998', 'christian-vieri', 'italy', 5, 5, 0);
-INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('ronaldo', 'Ronaldo', 'Brazilian');
-INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-ronaldo', 'wc-1998', 'ronaldo', 'brazil', 7, 4, 3);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('christian-vieri-1998', 'Christian Vieri', 'Italian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-christian-vieri-1998', 'wc-1998', 'christian-vieri-1998', 'italy', 5, 5, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('ronaldo-1998', 'Ronaldo', 'Brazilian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-ronaldo-1998', 'wc-1998', 'ronaldo-1998', 'brazil', 7, 4, 3);
 INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('marcelo-salas', 'Marcelo Salas', 'Chilean');
 INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-marcelo-salas', 'wc-1998', 'marcelo-salas', 'chile', 4, 4, 0);
 INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('luis-hernandez', 'Luis Hernández', 'Mexican');
 INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-luis-hernandez', 'wc-1998', 'luis-hernandez', 'mexico', 4, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('bebeto', 'Bebeto', 'Brazilian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-bebeto', 'wc-1998', 'bebeto', 'brazil', 7, 3, 2);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('dennis-bergkamp', 'Dennis Bergkamp', 'Dutch');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-dennis-bergkamp', 'wc-1998', 'dennis-bergkamp', 'netherlands', 7, 3, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('oliver-bierhoff', 'Oliver Bierhoff', 'German');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-oliver-bierhoff', 'wc-1998', 'oliver-bierhoff', 'germany', 5, 3, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('thierry-henry-1998', 'Thierry Henry', 'French');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-1998-thierry-henry-1998', 'wc-1998', 'thierry-henry-1998', 'france', 6, 3, 0);
 
 -- ═══ 2002 FIFA WORLD CUP ═══
 INSERT INTO seasons (id, competition_id, label, year, start_date, end_date, host_country, winner_team_id, runner_up_id, third_place_id, golden_boot, golden_ball, golden_glove, total_goals, total_matches, total_attendance, is_current) VALUES ('wc-2002', 'world-cup', '2002', 2002, '2002-05-31', '2002-06-30', 'South Korea / Japan', 'brazil', 'germany', 'turkey', 'Ronaldo', 'Oliver Kahn', 'Oliver Kahn', 161, 64, 2705197, 0);
@@ -308,16 +316,26 @@ INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, awa
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2002-semi-final-2', 'wc-2002', 'SEMI_FINAL', NULL, NULL, 'brazil', 'turkey', 1, 0, NULL, NULL, 'HOME', 'FINISHED', '2002-06-26T00:00:00Z', 'Saitama Stadium', 'Saitama', 61058);
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2002-third-place-1', 'wc-2002', 'THIRD_PLACE', NULL, NULL, 'south-korea', 'turkey', 2, 3, NULL, NULL, 'AWAY', 'FINISHED', '2002-06-29T00:00:00Z', 'Daegu World Cup Stadium', 'Daegu', 63483);
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2002-final-1', 'wc-2002', 'FINAL', NULL, NULL, 'germany', 'brazil', 0, 2, NULL, NULL, 'AWAY', 'FINISHED', '2002-06-30T00:00:00Z', 'International Stadium Yokohama', 'Yokohama', 69029);
-INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('ronaldo', 'Ronaldo', 'Brazilian');
-INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-ronaldo', 'wc-2002', 'ronaldo', 'brazil', 7, 8, 1);
-INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('miroslav-klose', 'Miroslav Klose', 'German');
-INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-miroslav-klose', 'wc-2002', 'miroslav-klose', 'germany', 7, 5, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('ronaldo-2002', 'Ronaldo', 'Brazilian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-ronaldo-2002', 'wc-2002', 'ronaldo-2002', 'brazil', 7, 8, 0);
 INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('rivaldo', 'Rivaldo', 'Brazilian');
-INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-rivaldo', 'wc-2002', 'rivaldo', 'brazil', 7, 5, 0);
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-rivaldo', 'wc-2002', 'rivaldo', 'brazil', 7, 5, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('miroslav-klose-2002', 'Miroslav Klose', 'German');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-miroslav-klose-2002', 'wc-2002', 'miroslav-klose-2002', 'germany', 7, 5, 0);
 INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('jon-dahl-tomasson', 'Jon Dahl Tomasson', 'Danish');
 INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-jon-dahl-tomasson', 'wc-2002', 'jon-dahl-tomasson', 'denmark', 4, 4, 0);
-INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('christian-vieri', 'Christian Vieri', 'Italian');
-INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-christian-vieri', 'wc-2002', 'christian-vieri', 'italy', 4, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('christian-vieri-2002', 'Christian Vieri', 'Italian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-christian-vieri-2002', 'wc-2002', 'christian-vieri-2002', 'italy', 4, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('marc-wilmots', 'Marc Wilmots', 'Belgian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-marc-wilmots', 'wc-2002', 'marc-wilmots', 'belgium', 4, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('michael-ballack', 'Michael Ballack', 'German');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-michael-ballack', 'wc-2002', 'michael-ballack', 'germany', 6, 3, 4);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('robbie-keane', 'Robbie Keane', 'Irish');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-robbie-keane', 'wc-2002', 'robbie-keane', 'ireland', 4, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('pauleta', 'Pauleta', 'Portuguese');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-pauleta', 'wc-2002', 'pauleta', 'portugal', 3, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('papa-bouba-diop', 'Papa Bouba Diop', 'Senegalese');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2002-papa-bouba-diop', 'wc-2002', 'papa-bouba-diop', 'senegal', 5, 3, 0);
 
 -- ═══ 2006 FIFA WORLD CUP ═══
 INSERT INTO seasons (id, competition_id, label, year, start_date, end_date, host_country, winner_team_id, runner_up_id, third_place_id, golden_boot, golden_ball, golden_glove, total_goals, total_matches, total_attendance, is_current) VALUES ('wc-2006', 'world-cup', '2006', 2006, '2006-06-09', '2006-07-09', 'Germany', 'italy', 'france', 'germany', 'Miroslav Klose', 'Zinedine Zidane', 'Gianluigi Buffon', 147, 64, 3359439, 0);
@@ -426,7 +444,25 @@ INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, awa
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2006-third-place-1', 'wc-2006', 'THIRD_PLACE', NULL, NULL, 'germany', 'portugal', 3, 1, NULL, NULL, 'HOME', 'FINISHED', '2006-07-08T21:00:00Z', 'Neckarstadion', 'Stuttgart', NULL);
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2006-final-1', 'wc-2006', 'FINAL', NULL, NULL, 'italy', 'france', 1, 1, 5, 3, 'HOME', 'FINISHED', '2006-07-09T20:00:00Z', 'Olympiastadion', 'Berlin', NULL);
 INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('miroslav-klose', 'Miroslav Klose', 'German');
-INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2006-miroslav-klose', 'wc-2006', 'miroslav-klose', 'germany', 7, 5, 0);
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2006-miroslav-klose', 'wc-2006', 'miroslav-klose', 'germany', 7, 5, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('hernan-crespo', 'Hernán Crespo', 'Argentine');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2006-hernan-crespo', 'wc-2006', 'hernan-crespo', 'argentina', 4, 3, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('ronaldo-2006', 'Ronaldo', 'Brazilian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2006-ronaldo-2006', 'wc-2006', 'ronaldo-2006', 'brazil', 5, 3, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('zinedine-zidane', 'Zinedine Zidane', 'French');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2006-zinedine-zidane', 'wc-2006', 'zinedine-zidane', 'france', 6, 3, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('david-villa', 'David Villa', 'Spanish');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2006-david-villa', 'wc-2006', 'david-villa', 'spain', 4, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('fernando-torres', 'Fernando Torres', 'Spanish');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2006-fernando-torres', 'wc-2006', 'fernando-torres', 'spain', 4, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('maxi-rodriguez', 'Maxi Rodríguez', 'Argentine');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2006-maxi-rodriguez', 'wc-2006', 'maxi-rodriguez', 'argentina', 5, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('thierry-henry', 'Thierry Henry', 'French');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2006-thierry-henry', 'wc-2006', 'thierry-henry', 'france', 7, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('lukas-podolski', 'Lukas Podolski', 'German');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2006-lukas-podolski', 'wc-2006', 'lukas-podolski', 'germany', 7, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('bastian-schweinsteiger', 'Bastian Schweinsteiger', 'German');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2006-bastian-schweinsteiger', 'wc-2006', 'bastian-schweinsteiger', 'germany', 7, 2, 3);
 
 -- ═══ 2010 FIFA WORLD CUP ═══
 INSERT INTO seasons (id, competition_id, label, year, start_date, end_date, host_country, winner_team_id, runner_up_id, third_place_id, golden_boot, golden_ball, golden_glove, total_goals, total_matches, total_attendance, is_current) VALUES ('wc-2010', 'world-cup', '2010', 2010, '2010-06-11', '2010-07-11', 'South Africa', 'spain', 'netherlands', 'germany', 'Thomas Müller', 'Diego Forlán', 'Iker Casillas', 145, 64, 3178856, 0);
@@ -534,8 +570,26 @@ INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, awa
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2010-semi-final-2', 'wc-2010', 'SEMI_FINAL', NULL, NULL, 'germany', 'spain', 0, 1, NULL, NULL, 'AWAY', 'FINISHED', '2010-07-07T20:30:00Z', 'Moses Mabhida Stadium', 'Durban', NULL);
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2010-third-place-1', 'wc-2010', 'THIRD_PLACE', NULL, NULL, 'uruguay', 'germany', 2, 3, NULL, NULL, 'AWAY', 'FINISHED', '2010-07-10T20:30:00Z', 'Nelson Mandela Bay Stadium', 'Port Elizabeth', NULL);
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2010-final-1', 'wc-2010', 'FINAL', NULL, NULL, 'netherlands', 'spain', 0, 1, NULL, NULL, 'AWAY', 'FINISHED', '2010-07-11T20:30:00Z', 'Soccer City', 'Johannesburg', NULL);
-INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('thomas-muller', 'Thomas Müller', 'German');
-INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2010-thomas-muller', 'wc-2010', 'thomas-muller', 'germany', 6, 5, 3);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('thomas-muller-2010', 'Thomas Müller', 'German');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2010-thomas-muller-2010', 'wc-2010', 'thomas-muller-2010', 'germany', 6, 5, 3);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('david-villa-2010', 'David Villa', 'Spanish');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2010-david-villa-2010', 'wc-2010', 'david-villa-2010', 'spain', 7, 5, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('wesley-sneijder', 'Wesley Sneijder', 'Dutch');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2010-wesley-sneijder', 'wc-2010', 'wesley-sneijder', 'netherlands', 7, 5, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('diego-forlan', 'Diego Forlán', 'Uruguayan');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2010-diego-forlan', 'wc-2010', 'diego-forlan', 'uruguay', 7, 5, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('gonzalo-higuain', 'Gonzalo Higuaín', 'Argentine');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2010-gonzalo-higuain', 'wc-2010', 'gonzalo-higuain', 'argentina', 4, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('robert-vittek', 'Róbert Vittek', 'Slovak');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2010-robert-vittek', 'wc-2010', 'robert-vittek', 'slovakia', 4, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('miroslav-klose-2010', 'Miroslav Klose', 'German');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2010-miroslav-klose-2010', 'wc-2010', 'miroslav-klose-2010', 'germany', 5, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('luis-suarez', 'Luis Suárez', 'Uruguayan');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2010-luis-suarez', 'wc-2010', 'luis-suarez', 'uruguay', 6, 3, 2);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('landon-donovan', 'Landon Donovan', 'American');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2010-landon-donovan', 'wc-2010', 'landon-donovan', 'usa', 4, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('asamoah-gyan', 'Asamoah Gyan', 'Ghanaian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2010-asamoah-gyan', 'wc-2010', 'asamoah-gyan', 'ghana', 5, 3, 0);
 
 -- ═══ 2014 FIFA WORLD CUP ═══
 INSERT INTO seasons (id, competition_id, label, year, start_date, end_date, host_country, winner_team_id, runner_up_id, third_place_id, golden_boot, golden_ball, golden_glove, total_goals, total_matches, total_attendance, is_current) VALUES ('wc-2014', 'world-cup', '2014', 2014, '2014-06-12', '2014-07-13', 'Brazil', 'germany', 'argentina', 'netherlands', 'James Rodríguez', 'Lionel Messi', 'Manuel Neuer', 171, 64, 3429873, 0);
@@ -645,6 +699,24 @@ INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, awa
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2014-final-1', 'wc-2014', 'FINAL', NULL, NULL, 'germany', 'argentina', 1, 0, NULL, NULL, 'HOME', 'FINISHED', '2014-07-13T16:00:00Z', 'Estádio do Maracanã', 'Rio de Janeiro', NULL);
 INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('james-rodriguez', 'James Rodríguez', 'Colombian');
 INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2014-james-rodriguez', 'wc-2014', 'james-rodriguez', 'colombia', 5, 6, 2);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('thomas-muller-2014', 'Thomas Müller', 'German');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2014-thomas-muller-2014', 'wc-2014', 'thomas-muller-2014', 'germany', 7, 5, 3);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('neymar', 'Neymar', 'Brazilian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2014-neymar', 'wc-2014', 'neymar', 'brazil', 5, 4, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('lionel-messi-2014', 'Lionel Messi', 'Argentine');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2014-lionel-messi-2014', 'wc-2014', 'lionel-messi-2014', 'argentina', 7, 4, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('robin-van-persie', 'Robin van Persie', 'Dutch');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2014-robin-van-persie', 'wc-2014', 'robin-van-persie', 'netherlands', 6, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('karim-benzema', 'Karim Benzema', 'French');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2014-karim-benzema', 'wc-2014', 'karim-benzema', 'france', 5, 3, 2);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('andre-schurrle', 'André Schürrle', 'German');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2014-andre-schurrle', 'wc-2014', 'andre-schurrle', 'germany', 6, 3, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('arjen-robben', 'Arjen Robben', 'Dutch');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2014-arjen-robben', 'wc-2014', 'arjen-robben', 'netherlands', 7, 3, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('enner-valencia-2014', 'Enner Valencia', 'Ecuadorian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2014-enner-valencia-2014', 'wc-2014', 'enner-valencia-2014', 'ecuador', 3, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('xherdan-shaqiri', 'Xherdan Shaqiri', 'Swiss');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2014-xherdan-shaqiri', 'wc-2014', 'xherdan-shaqiri', 'switzerland', 4, 3, 0);
 
 -- ═══ 2018 FIFA WORLD CUP ═══
 INSERT INTO seasons (id, competition_id, label, year, start_date, end_date, host_country, winner_team_id, runner_up_id, third_place_id, golden_boot, golden_ball, golden_glove, total_goals, total_matches, total_attendance, is_current) VALUES ('wc-2018', 'world-cup', '2018', 2018, '2018-06-14', '2018-07-15', 'Russia', 'france', 'croatia', 'belgium', 'Harry Kane', 'Luka Modrić', 'Thibaut Courtois', 169, 64, 3031768, 0);
@@ -754,6 +826,24 @@ INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, awa
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2018-final-1', 'wc-2018', 'FINAL', NULL, NULL, 'france', 'croatia', 4, 2, NULL, NULL, 'HOME', 'FINISHED', '2018-07-15T18:00:00Z', 'Luzhniki Stadium', 'Moscow', NULL);
 INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('harry-kane', 'Harry Kane', 'English');
 INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2018-harry-kane', 'wc-2018', 'harry-kane', 'england', 6, 6, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('antoine-griezmann', 'Antoine Griezmann', 'French');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2018-antoine-griezmann', 'wc-2018', 'antoine-griezmann', 'france', 7, 4, 2);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('romelu-lukaku', 'Romelu Lukaku', 'Belgian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2018-romelu-lukaku', 'wc-2018', 'romelu-lukaku', 'belgium', 6, 4, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('denis-cheryshev', 'Denis Cheryshev', 'Russian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2018-denis-cheryshev', 'wc-2018', 'denis-cheryshev', 'russia', 5, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('cristiano-ronaldo-2018', 'Cristiano Ronaldo', 'Portuguese');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2018-cristiano-ronaldo-2018', 'wc-2018', 'cristiano-ronaldo-2018', 'portugal', 4, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('kylian-mbappe-2018', 'Kylian Mbappé', 'French');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2018-kylian-mbappe-2018', 'wc-2018', 'kylian-mbappe-2018', 'france', 7, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('artem-dzyuba', 'Artem Dzyuba', 'Russian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2018-artem-dzyuba', 'wc-2018', 'artem-dzyuba', 'russia', 5, 3, 2);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('eden-hazard', 'Eden Hazard', 'Belgian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2018-eden-hazard', 'wc-2018', 'eden-hazard', 'belgium', 6, 3, 2);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('mario-mandzukic', 'Mario Mandžukić', 'Croatian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2018-mario-mandzukic', 'wc-2018', 'mario-mandzukic', 'croatia', 6, 3, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('ivan-perisic', 'Ivan Perišić', 'Croatian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2018-ivan-perisic', 'wc-2018', 'ivan-perisic', 'croatia', 7, 3, 1);
 
 -- ═══ 2022 FIFA WORLD CUP ═══
 INSERT INTO seasons (id, competition_id, label, year, start_date, end_date, host_country, winner_team_id, runner_up_id, third_place_id, golden_boot, golden_ball, golden_glove, total_goals, total_matches, total_attendance, is_current) VALUES ('wc-2022', 'world-cup', '2022', 2022, '2022-11-20', '2022-12-18', 'Qatar', 'argentina', 'france', 'croatia', 'Kylian Mbappé', 'Lionel Messi', 'Emiliano Martínez', 172, 64, 3404252, 0);
@@ -861,5 +951,23 @@ INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, awa
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2022-semi-final-2', 'wc-2022', 'SEMI_FINAL', NULL, NULL, 'france', 'morocco', 2, 0, NULL, NULL, 'HOME', 'FINISHED', '2022-12-14T22:00:00Z', 'Al Bayt Stadium', 'Al Khor', NULL);
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2022-third-place-1', 'wc-2022', 'THIRD_PLACE', NULL, NULL, 'croatia', 'morocco', 2, 1, NULL, NULL, 'HOME', 'FINISHED', '2022-11-23T13:00:00Z', 'Al Bayt Stadium', 'Al Khor', NULL);
 INSERT INTO matches (id, season_id, stage, group_id, matchday, home_team_id, away_team_id, home_score, away_score, home_pen, away_pen, winner, status, utc_date, venue, city, attendance) VALUES ('wc-2022-final-1', 'wc-2022', 'FINAL', NULL, NULL, 'argentina', 'france', 3, 3, 4, 2, 'HOME', 'FINISHED', '2022-12-18T18:00:00Z', 'Lusail Stadium', 'Lusail', NULL);
-INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('kylian-mbappe', 'Kylian Mbappé', 'French');
-INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2022-kylian-mbappe', 'wc-2022', 'kylian-mbappe', 'france', 7, 8, 2);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('kylian-mbappe-2022', 'Kylian Mbappé', 'French');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2022-kylian-mbappe-2022', 'wc-2022', 'kylian-mbappe-2022', 'france', 7, 8, 2);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('lionel-messi-2022', 'Lionel Messi', 'Argentine');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2022-lionel-messi-2022', 'wc-2022', 'lionel-messi-2022', 'argentina', 7, 7, 3);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('olivier-giroud', 'Olivier Giroud', 'French');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2022-olivier-giroud', 'wc-2022', 'olivier-giroud', 'france', 6, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('julian-alvarez', 'Julián Álvarez', 'Argentine');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2022-julian-alvarez', 'wc-2022', 'julian-alvarez', 'argentina', 7, 4, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('goncalo-ramos', 'Gonçalo Ramos', 'Portuguese');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2022-goncalo-ramos', 'wc-2022', 'goncalo-ramos', 'portugal', 4, 3, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('alvaro-morata', 'Álvaro Morata', 'Spanish');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2022-alvaro-morata', 'wc-2022', 'alvaro-morata', 'spain', 4, 3, 1);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('marcus-rashford', 'Marcus Rashford', 'English');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2022-marcus-rashford', 'wc-2022', 'marcus-rashford', 'england', 5, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('enner-valencia-2022', 'Enner Valencia', 'Ecuadorian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2022-enner-valencia-2022', 'wc-2022', 'enner-valencia-2022', 'ecuador', 3, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('bukayo-saka', 'Bukayo Saka', 'English');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2022-bukayo-saka', 'wc-2022', 'bukayo-saka', 'england', 4, 3, 0);
+INSERT OR IGNORE INTO players (id, name, nationality) VALUES ('richarlison', 'Richarlison', 'Brazilian');
+INSERT INTO player_stats (id, season_id, player_id, team_id, appearances, goals, assists) VALUES ('wc-2022-richarlison', 'wc-2022', 'richarlison', 'brazil', 4, 3, 0);

@@ -36,7 +36,6 @@ export const TLA_TO_ISO: Record<string, string> = {
   USA: "us",
   WAL: "gb-wls",
   CIV: "ci",
-  CMR: "cm",
   ALG: "dz",
   NGA: "ng",
   RSA: "za",
