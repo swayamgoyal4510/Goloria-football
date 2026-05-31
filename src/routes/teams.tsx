@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -10,12 +10,14 @@ import { formatGroup } from "@/lib/wc.constants";
 export const Route = createFileRoute("/teams")({ component: GroupsPage });
 
 function GroupsPage() {
+  const search = useSearch({ strict: false });
+  const seasonId = (search as any).season || "wc-2022";
   const [group, setGroup] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const fn = useServerFn(getStandings);
   const query = useQuery({
-    queryKey: ["wc", "standings"],
-    queryFn: () => fn({ data: {} }),
+    queryKey: ["wc", "standings", seasonId],
+    queryFn: () => fn({ data: { seasonId } }),
     staleTime: 10 * 60_000,
   });
 

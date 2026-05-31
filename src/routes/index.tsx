@@ -1,8 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { Clock, MapPin, ChevronRight, TrendingUp, Trophy, Radio } from "lucide-react";
-import { PageShell, Flag, LoadingBlock, ErrorBlock } from "@/components/PageShell";
+import { PageShell, Flag, LoadingBlock, ErrorBlock, SeasonSelector } from "@/components/PageShell";
 import {
   getLiveMatches,
   getUpcomingMatches,
@@ -15,27 +15,30 @@ import { LIVE_MODE } from "@/lib/feature-flags";
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
+  const search = useSearch({ strict: false });
+  const seasonId = (search as any).season || "wc-2022";
+
   const liveFn = useServerFn(getLiveMatches);
   const upcomingFn = useServerFn(getUpcomingMatches);
   const scorersFn = useServerFn(getScorers);
 
   const liveQ = useQuery({
-    queryKey: ["wc", "live"],
-    queryFn: () => liveFn({ data: { limit: 20 } }),
+    queryKey: ["wc", "live", seasonId],
+    queryFn: () => liveFn({ data: { limit: 20, seasonId } }),
     staleTime: 60_000,
     refetchInterval: LIVE_MODE ? 60_000 : false,
     enabled: LIVE_MODE,
   });
 
   const matchesQ = useQuery({
-    queryKey: ["wc", "upcoming"],
-    queryFn: () => upcomingFn({ data: { limit: 25 } }),
+    queryKey: ["wc", "upcoming", seasonId],
+    queryFn: () => upcomingFn({ data: { limit: 25, seasonId } }),
     staleTime: 5 * 60_000,
   });
 
   const scorersQ = useQuery({
-    queryKey: ["wc", "scorers"],
-    queryFn: () => scorersFn({ data: { limit: 10 } }),
+    queryKey: ["wc", "scorers", seasonId],
+    queryFn: () => scorersFn({ data: { limit: 10, seasonId } }),
     staleTime: 10 * 60_000,
   });
 
@@ -44,14 +47,17 @@ function Home() {
   const upcoming = matchesQ.data?.matches.slice(featured && !live[0] ? 1 : 0, 4) ?? [];
   return (
     <PageShell>
-      <div className="mb-6 flex items-start gap-3">
-        <span className="mt-1 block h-9 w-1 rounded-full bg-[var(--gold)]" />
-        <div>
-          <h1 className="text-[28px] leading-tight font-bold">World Cup 2026</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Live scores · Groups · Knockout
-          </p>
+      <div className="mb-6 flex items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <span className="mt-1 block h-9 w-1 rounded-full bg-[var(--gold)]" />
+          <div>
+            <h1 className="text-[28px] leading-tight font-bold">World Cup</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Live scores · Groups · Knockout
+            </p>
+          </div>
         </div>
+        <SeasonSelector />
       </div>
 
       {live.length > 0 && (

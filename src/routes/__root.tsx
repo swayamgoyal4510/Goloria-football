@@ -10,6 +10,10 @@ import {
 
 import appCss from "../styles.css?url";
 
+type GlobalSearch = {
+  season?: string;
+};
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -68,6 +72,11 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  validateSearch: (search: Record<string, unknown>): GlobalSearch => {
+    return {
+      season: typeof search.season === "string" ? search.season : undefined,
+    };
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },

@@ -1,5 +1,42 @@
 import { memo, type ReactNode } from "react";
 import { BottomNav } from "./BottomNav";
+import { useSearch, useNavigate } from "@tanstack/react-router";
+
+export function SeasonSelector() {
+  const search = useSearch({ strict: false });
+  const navigate = useNavigate();
+  const currentSeason = (search as any).season || "wc-2022";
+
+  const seasons = [
+    { id: "wc-2022", label: "2022" },
+    { id: "wc-2018", label: "2018" },
+    { id: "wc-2014", label: "2014" },
+    { id: "wc-2010", label: "2010" },
+    { id: "wc-2006", label: "2006" },
+    { id: "wc-2002", label: "2002" },
+    { id: "wc-1998", label: "1998" },
+  ];
+
+  return (
+    <select
+      value={currentSeason}
+      onChange={(e) => {
+        navigate({
+          to: ".",
+          search: { season: e.target.value } as any,
+          replace: true,
+        });
+      }}
+      className="ml-auto rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-sm font-semibold text-foreground outline-none focus:ring-1 focus:ring-[var(--gold)]"
+    >
+      {seasons.map((s) => (
+        <option key={s.id} value={s.id}>
+          {s.label}
+        </option>
+      ))}
+    </select>
+  );
+}
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
@@ -19,9 +56,12 @@ export function PageHeader({
 }) {
   return (
     <header className="mb-6">
-      <div className="flex items-center gap-3">
-        <span className="block h-7 w-1 rounded-full bg-[var(--gold)]" />
-        <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <span className="block h-7 w-1 rounded-full bg-[var(--gold)]" />
+          <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
+        </div>
+        <SeasonSelector />
       </div>
       {subtitle && <p className="mt-2 ml-4 text-sm text-muted-foreground">{subtitle}</p>}
     </header>

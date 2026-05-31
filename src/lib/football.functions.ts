@@ -140,15 +140,16 @@ type StandingsLeagueBlock = {
 //   • LIVE_MODE = true            → call API-Football for live WC 2026 data
 
 export const getMatches = createServerFn({ method: "GET" })
-  .inputValidator((d: { competition?: string; status?: string; limit?: number }) => ({
+  .inputValidator((d: { competition?: string; status?: string; limit?: number; seasonId?: string }) => ({
     competition: d.competition,
     status: d.status ?? UPCOMING_STATUSES,
     limit: d.limit ?? 20,
+    seasonId: d.seasonId,
   }))
   .handler(async ({ data }) => {
     if (!LIVE_MODE) {
       resetD1Cache();
-      return getMatchesFromD1({ limit: data.limit });
+      return getMatchesFromD1({ limit: data.limit, seasonId: data.seasonId });
     }
 
     const api = await getApiFootball();
@@ -161,9 +162,10 @@ export const getMatches = createServerFn({ method: "GET" })
   });
 
 export const getUpcomingMatches = createServerFn({ method: "GET" })
-  .inputValidator((d: { competition?: string; limit?: number }) => ({
+  .inputValidator((d: { competition?: string; limit?: number; seasonId?: string }) => ({
     competition: d.competition,
     limit: d.limit ?? 10,
+    seasonId: d.seasonId,
   }))
   .handler(async ({ data }) => {
     if (!LIVE_MODE) {
@@ -182,9 +184,10 @@ export const getUpcomingMatches = createServerFn({ method: "GET" })
   });
 
 export const getLiveMatches = createServerFn({ method: "GET" })
-  .inputValidator((d: { competition?: string; limit?: number }) => ({
+  .inputValidator((d: { competition?: string; limit?: number; seasonId?: string }) => ({
     competition: d.competition,
     limit: d.limit ?? 10,
+    seasonId: d.seasonId,
   }))
   .handler(async ({ data }) => {
     if (!LIVE_MODE) {
@@ -202,14 +205,15 @@ export const getLiveMatches = createServerFn({ method: "GET" })
   });
 
 export const getRecentMatches = createServerFn({ method: "GET" })
-  .inputValidator((d: { competition?: string; limit?: number }) => ({
+  .inputValidator((d: { competition?: string; limit?: number; seasonId?: string }) => ({
     competition: d.competition,
     limit: d.limit ?? 15,
+    seasonId: d.seasonId,
   }))
   .handler(async ({ data }) => {
     if (!LIVE_MODE) {
       resetD1Cache();
-      return getRecentMatchesFromD1({ limit: data.limit });
+      return getRecentMatchesFromD1({ limit: data.limit, seasonId: data.seasonId });
     }
 
     const api = await getApiFootball();
@@ -224,13 +228,14 @@ export const getRecentMatches = createServerFn({ method: "GET" })
   });
 
 export const getStandings = createServerFn({ method: "GET" })
-  .inputValidator((d: { competition?: string }) => ({
+  .inputValidator((d: { competition?: string; seasonId?: string }) => ({
     competition: d.competition,
+    seasonId: d.seasonId,
   }))
-  .handler(async () => {
+  .handler(async ({ data }) => {
     if (!LIVE_MODE) {
       resetD1Cache();
-      return getStandingsFromD1({});
+      return getStandingsFromD1({ seasonId: data.seasonId });
     }
 
     const api = await getApiFootball();
@@ -286,14 +291,15 @@ export const getStandings = createServerFn({ method: "GET" })
   });
 
 export const getScorers = createServerFn({ method: "GET" })
-  .inputValidator((d: { competition?: string; limit?: number }) => ({
+  .inputValidator((d: { competition?: string; limit?: number; seasonId?: string }) => ({
     competition: d.competition,
     limit: d.limit ?? 10,
+    seasonId: d.seasonId,
   }))
   .handler(async ({ data }) => {
     if (!LIVE_MODE) {
       resetD1Cache();
-      return getScorersFromD1({ limit: data.limit });
+      return getScorersFromD1({ limit: data.limit, seasonId: data.seasonId });
     }
 
     const api = await getApiFootball();
@@ -339,13 +345,14 @@ export const getScorers = createServerFn({ method: "GET" })
   });
 
 export const getKnockoutBracket = createServerFn({ method: "GET" })
-  .inputValidator((d: { competition?: string }) => ({
+  .inputValidator((d: { competition?: string; seasonId?: string }) => ({
     competition: d.competition,
+    seasonId: d.seasonId,
   }))
-  .handler(async () => {
+  .handler(async ({ data }) => {
     if (!LIVE_MODE) {
       resetD1Cache();
-      return getKnockoutBracketFromD1({});
+      return getKnockoutBracketFromD1({ seasonId: data.seasonId });
     }
 
     const api = await getApiFootball();
@@ -377,13 +384,14 @@ export const getKnockoutBracket = createServerFn({ method: "GET" })
   });
 
 export const getCompetitionTeams = createServerFn({ method: "GET" })
-  .inputValidator((d: { competition?: string }) => ({
+  .inputValidator((d: { competition?: string; seasonId?: string }) => ({
     competition: d.competition,
+    seasonId: d.seasonId,
   }))
-  .handler(async () => {
+  .handler(async ({ data }) => {
     if (!LIVE_MODE) {
       resetD1Cache();
-      return getCompetitionTeamsFromD1({});
+      return getCompetitionTeamsFromD1({ seasonId: data.seasonId });
     }
 
     const api = await getApiFootball();

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { Clock, Trophy } from "lucide-react";
@@ -10,16 +10,18 @@ import { formatStage } from "@/lib/wc.constants";
 export const Route = createFileRoute("/bracket")({ component: BracketPage });
 
 function BracketPage() {
+  const search = useSearch({ strict: false });
+  const seasonId = (search as any).season || "wc-2022";
   const fn = useServerFn(getKnockoutBracket);
   const q = useQuery({
-    queryKey: ["wc", "knockout"],
-    queryFn: () => fn({ data: {} }),
+    queryKey: ["wc", "knockout", seasonId],
+    queryFn: () => fn({ data: { seasonId } }),
     staleTime: 5 * 60_000,
   });
 
   return (
     <PageShell>
-      <PageHeader title="Knockout" subtitle="World Cup 2026 · Bracket" />
+      <PageHeader title="Knockout" subtitle="World Cup · Bracket" />
 
       {q.isLoading && <LoadingBlock label="Loading bracket…" />}
       {q.error && <ErrorBlock message={(q.error as Error).message} />}

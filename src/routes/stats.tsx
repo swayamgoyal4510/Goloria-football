@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
@@ -9,18 +9,21 @@ import { getScorers, getStandings } from "@/lib/football.functions";
 export const Route = createFileRoute("/stats")({ component: StatsPage });
 
 function StatsPage() {
+  const search = useSearch({ strict: false });
+  const seasonId = (search as any).season || "wc-2022";
+
   const scorersFn = useServerFn(getScorers);
   const standingsFn = useServerFn(getStandings);
 
   const scorersQ = useQuery({
-    queryKey: ["wc", "scorers"],
-    queryFn: () => scorersFn({ data: { limit: 10 } }),
+    queryKey: ["wc", "scorers", seasonId],
+    queryFn: () => scorersFn({ data: { limit: 10, seasonId } }),
     staleTime: 10 * 60_000,
   });
 
   const standingsQ = useQuery({
-    queryKey: ["wc", "standings"],
-    queryFn: () => standingsFn({ data: {} }),
+    queryKey: ["wc", "standings", seasonId],
+    queryFn: () => standingsFn({ data: { seasonId } }),
     staleTime: 10 * 60_000,
   });
 
@@ -40,7 +43,7 @@ function StatsPage() {
 
   return (
     <PageShell>
-      <PageHeader title="Stats" subtitle="World Cup 2026 · Golden Boot race" />
+      <PageHeader title="Stats" subtitle="World Cup · Golden Boot race" />
 
       <Link
         to="/bracket"

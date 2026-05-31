@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { memo, useState } from "react";
@@ -24,6 +24,8 @@ const tabs: { id: MatchTab; label: string }[] = [
 ];
 
 function MatchesPage() {
+  const search = useSearch({ strict: false });
+  const seasonId = (search as any).season || "wc-2022";
   const [tab, setTab] = useState<MatchTab>(LIVE_MODE ? "live" : "upcoming");
 
   const liveFn = useServerFn(getLiveMatches);
@@ -31,23 +33,23 @@ function MatchesPage() {
   const recentFn = useServerFn(getRecentMatches);
 
   const liveQ = useQuery({
-    queryKey: ["wc", "live"],
-    queryFn: () => liveFn({ data: { limit: 20 } }),
+    queryKey: ["wc", "live", seasonId],
+    queryFn: () => liveFn({ data: { limit: 20, seasonId } }),
     staleTime: 60_000,
     enabled: tab === "live" && LIVE_MODE,
     refetchInterval: LIVE_MODE ? 60_000 : false,
   });
 
   const upcomingQ = useQuery({
-    queryKey: ["wc", "upcoming"],
-    queryFn: () => upcomingFn({ data: { limit: 25 } }),
+    queryKey: ["wc", "upcoming", seasonId],
+    queryFn: () => upcomingFn({ data: { limit: 25, seasonId } }),
     staleTime: 5 * 60_000,
     enabled: tab === "upcoming",
   });
 
   const recentQ = useQuery({
-    queryKey: ["wc", "results"],
-    queryFn: () => recentFn({ data: { limit: 20 } }),
+    queryKey: ["wc", "results", seasonId],
+    queryFn: () => recentFn({ data: { limit: 20, seasonId } }),
     staleTime: 5 * 60_000,
     enabled: tab === "results",
   });
@@ -57,7 +59,7 @@ function MatchesPage() {
 
   return (
     <PageShell>
-      <PageHeader title="Matches" subtitle="FIFA World Cup 2026" />
+      <PageHeader title="Matches" subtitle="World Cup Matches" />
 
       <div className="no-scrollbar mb-5 -mx-1 flex gap-2 overflow-x-auto px-1">
         {tabs.map((t) => {
