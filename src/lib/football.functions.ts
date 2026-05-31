@@ -8,7 +8,31 @@ import {
   isKnockoutStage,
   KNOCKOUT_STAGE_ORDER,
 } from "./wc.constants";
-import { apiFootballCached, getWcSeason, wcQuery } from "./api-football";
+import { LIVE_MODE } from "./feature-flags";
+import {
+  getRecentMatchesFromD1,
+  getMatchesFromD1,
+  getStandingsFromD1,
+  getScorersFromD1,
+  getKnockoutBracketFromD1,
+  getCompetitionTeamsFromD1,
+  resetD1Cache,
+} from "./d1.functions";
+
+// ─────────────────────────────────────────────
+// API-Football imports — loaded only when LIVE_MODE is on.
+// ─────────────────────────────────────────────
+// In archive mode (LIVE_MODE = false), all data comes from D1.
+// When WC 2026 goes live, set LIVE_MODE = true in feature-flags.ts
+// to re-enable the API-Football data path below.
+let apiFootballModule: typeof import("./api-football") | null = null;
+
+async function getApiFootball() {
+  if (!apiFootballModule) {
+    apiFootballModule = await import("./api-football");
+  }
+  return apiFootballModule;
+}
 
 function sortByKickoff(matches: ApiMatch[]) {
   return [...matches].sort((a, b) => +new Date(a.utcDate) - +new Date(b.utcDate));
@@ -110,7 +134,10 @@ type StandingsLeagueBlock = {
   };
 };
 
-// ---------- Server Functions (World Cup first) ----------
+// ---------- Server Functions ----------
+// Each function checks LIVE_MODE:
+//   • LIVE_MODE = false (default) → read historical data from D1
+//   • LIVE_MODE = true            → call API-Football for live WC 2026 data
 
 export const getMatches = createServerFn({ method: "GET" })
   .inputValidator((d: { competition?: string; status?: string; limit?: number }) => ({
@@ -119,8 +146,14 @@ export const getMatches = createServerFn({ method: "GET" })
     limit: d.limit ?? 20,
   }))
   .handler(async ({ data }) => {
-    const rows = await apiFootballCached<ApiFixtureResponse[]>(
-      `/fixtures?${wcQuery({ status: data.status! })}`,
+    if (!LIVE_MODE) {
+      resetD1Cache();
+      return getMatchesFromD1({ limit: data.limit });
+    }
+
+    const api = await getApiFootball();
+    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+      `/fixtures?${api.wcQuery({ status: data.status! })}`,
       data.status === LIVE_STATUSES ? 30_000 : 120_000,
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
@@ -133,8 +166,15 @@ export const getUpcomingMatches = createServerFn({ method: "GET" })
     limit: d.limit ?? 10,
   }))
   .handler(async ({ data }) => {
-    const rows = await apiFootballCached<ApiFixtureResponse[]>(
-      `/fixtures?${wcQuery({ status: UPCOMING_STATUSES })}`,
+    if (!LIVE_MODE) {
+      // In archive mode there are no upcoming matches — return empty.
+      // This prevents the UI from erroring and shows the "no fixtures" message.
+      return { matches: [] as ApiMatch[] };
+    }
+
+    const api = await getApiFootball();
+    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+      `/fixtures?${api.wcQuery({ status: UPCOMING_STATUSES })}`,
       180_000,
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
@@ -147,8 +187,14 @@ export const getLiveMatches = createServerFn({ method: "GET" })
     limit: d.limit ?? 10,
   }))
   .handler(async ({ data }) => {
-    const rows = await apiFootballCached<ApiFixtureResponse[]>(
-      `/fixtures?${wcQuery({ status: LIVE_STATUSES })}`,
+    if (!LIVE_MODE) {
+      // Archive mode: no live matches.
+      return { matches: [] as ApiMatch[] };
+    }
+
+    const api = await getApiFootball();
+    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+      `/fixtures?${api.wcQuery({ status: LIVE_STATUSES })}`,
       30_000,
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
@@ -161,8 +207,14 @@ export const getRecentMatches = createServerFn({ method: "GET" })
     limit: d.limit ?? 15,
   }))
   .handler(async ({ data }) => {
-    const rows = await apiFootballCached<ApiFixtureResponse[]>(
-      `/fixtures?${wcQuery({ status: FINISHED_STATUSES })}`,
+    if (!LIVE_MODE) {
+      resetD1Cache();
+      return getRecentMatchesFromD1({ limit: data.limit });
+    }
+
+    const api = await getApiFootball();
+    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+      `/fixtures?${api.wcQuery({ status: FINISHED_STATUSES })}`,
       180_000,
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch))
@@ -176,8 +228,14 @@ export const getStandings = createServerFn({ method: "GET" })
     competition: d.competition,
   }))
   .handler(async () => {
-    const rows = await apiFootballCached<StandingsLeagueBlock[]>(
-      `/standings?${wcQuery({})}`,
+    if (!LIVE_MODE) {
+      resetD1Cache();
+      return getStandingsFromD1({});
+    }
+
+    const api = await getApiFootball();
+    const rows = await api.apiFootballCached<StandingsLeagueBlock[]>(
+      `/standings?${api.wcQuery({})}`,
       300_000,
     );
     const league = rows[0]?.league;
@@ -209,7 +267,7 @@ export const getStandings = createServerFn({ method: "GET" })
       flatGroups.push({ group: groupName, table });
     }
 
-    const season = getWcSeason();
+    const season = api.getWcSeason();
     const totalTable = flatGroups.flatMap((g) => g.table);
     return {
       competition: {
@@ -233,7 +291,13 @@ export const getScorers = createServerFn({ method: "GET" })
     limit: d.limit ?? 10,
   }))
   .handler(async ({ data }) => {
-    const rows = await apiFootballCached<
+    if (!LIVE_MODE) {
+      resetD1Cache();
+      return getScorersFromD1({ limit: data.limit });
+    }
+
+    const api = await getApiFootball();
+    const rows = await api.apiFootballCached<
       Array<{
         player: { id: number; name: string; nationality: string | null };
         statistics: Array<{
@@ -242,7 +306,7 @@ export const getScorers = createServerFn({ method: "GET" })
           games: { played: number | null };
         }>;
       }>
-    >(`/players/topscorers?${wcQuery({})}`, 300_000);
+    >(`/players/topscorers?${api.wcQuery({})}`, 300_000);
 
     const scorers: ApiScorer[] = rows
       .map((row) => {
@@ -279,8 +343,14 @@ export const getKnockoutBracket = createServerFn({ method: "GET" })
     competition: d.competition,
   }))
   .handler(async () => {
-    const rows = await apiFootballCached<ApiFixtureResponse[]>(
-      `/fixtures?${wcQuery({ status: ALL_MATCH_STATUSES })}`,
+    if (!LIVE_MODE) {
+      resetD1Cache();
+      return getKnockoutBracketFromD1({});
+    }
+
+    const api = await getApiFootball();
+    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+      `/fixtures?${api.wcQuery({ status: ALL_MATCH_STATUSES })}`,
       120_000,
     );
     const allMatches = rows.map(mapFixtureToMatch);
@@ -311,12 +381,18 @@ export const getCompetitionTeams = createServerFn({ method: "GET" })
     competition: d.competition,
   }))
   .handler(async () => {
-    const rows = await apiFootballCached<
+    if (!LIVE_MODE) {
+      resetD1Cache();
+      return getCompetitionTeamsFromD1({});
+    }
+
+    const api = await getApiFootball();
+    const rows = await api.apiFootballCached<
       Array<{
         team: { id: number; name: string; code: string | null; logo: string | null };
         venue: { name: string | null } | null;
       }>
-    >(`/teams?${wcQuery({})}`, 300_000);
+    >(`/teams?${api.wcQuery({})}`, 300_000);
 
     const teams: ApiTeam[] = rows.map((row) => ({
       id: row.team.id,
@@ -332,6 +408,10 @@ export const getCompetitionTeams = createServerFn({ method: "GET" })
       competition: { name: "World Cup", code: String(WC_LEAGUE_ID) },
     };
   });
+
+// ─────────────────────────────────────────────
+// API-Football response mapper (used only when LIVE_MODE is on)
+// ─────────────────────────────────────────────
 
 function mapFixtureToMatch(row: ApiFixtureResponse): ApiMatch {
   const { fixture, league, teams, goals } = row;
