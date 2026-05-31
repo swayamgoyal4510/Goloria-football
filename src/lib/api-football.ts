@@ -1,4 +1,5 @@
 
+import { env as cfEnv } from "cloudflare:workers";
 import { WC_SEASON_FALLBACK, WC_SEASON_PREFERRED } from "./wc.constants";
 
 const BASE = "https://v3.football.api-sports.io";
@@ -14,8 +15,7 @@ type ApiSportsEnvelope<T> = {
 
 function getKv(): KVNamespace | null {
   try {
-    const cfEnv = (globalThis as unknown as { env?: Env }).env;
-    const cache = cfEnv?.WC_CACHE;
+    const cache = (cfEnv as unknown as { WC_CACHE?: KVNamespace }).WC_CACHE;
     return cache ?? null;
   } catch {
     return null;
@@ -49,10 +49,9 @@ export function wcQuery(params: Record<string, string>) {
 }
 
 export async function apiFootball<T>(path: string): Promise<T> {
-  const cfEnv = (globalThis as unknown as { env?: Env }).env;
-const key =
-  cfEnv?.API_FOOTBALL_KEY?.trim() ??
-  process.env.API_FOOTBALL_KEY?.trim();
+  const key =
+    (cfEnv as unknown as { API_FOOTBALL_KEY?: string }).API_FOOTBALL_KEY?.trim() ??
+    process.env.API_FOOTBALL_KEY?.trim();
   console.log("KEY FOUND =", !!key);
 
 if (!key || key === "YOUR_API_KEY_HERE") {

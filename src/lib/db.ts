@@ -17,7 +17,17 @@
  * The binding name FOOTBALL_DB is declared in:
  *   - wrangler.jsonc (runtime binding)
  *   - src/worker-env.d.ts (TypeScript types)
+ *
+ * Binding access strategy:
+ *   @cloudflare/vite-plugin virtualizes the `cloudflare:workers` module so
+ *   `import { env } from 'cloudflare:workers'` works in both dev (Miniflare)
+ *   and production (workerd). The plugin must be active (see vite.config.ts).
  */
+
+// `cloudflare:workers` is the canonical way to access Worker bindings.
+// @cloudflare/vite-plugin intercepts this import and provides the Miniflare
+// env in dev mode, and the real workerd env in production.
+import { env as cfEnv } from "cloudflare:workers";
 
 import type { D1Database } from "@cloudflare/workers-types";
 
@@ -27,8 +37,7 @@ import type { D1Database } from "@cloudflare/workers-types";
  * cryptic "Cannot read property of undefined" errors during development.
  */
 export function getDb(): D1Database {
-  const cfEnv = (globalThis as unknown as { env?: { FOOTBALL_DB?: D1Database } }).env;
-  const db = cfEnv?.FOOTBALL_DB;
+  const db = (cfEnv as unknown as { FOOTBALL_DB?: D1Database }).FOOTBALL_DB;
 
   if (!db) {
     throw new Error(
@@ -39,6 +48,9 @@ export function getDb(): D1Database {
         "  2. Copy the returned database_id into wrangler.jsonc",
         "  3. Run: npx wrangler d1 migrations apply football-intelligence --local",
         "  4. Restart: npm run dev",
+        "",
+        "If migrations are already applied, ensure @cloudflare/vite-plugin is",
+        "active in dev mode (check vite.config.ts).",
       ].join("\n"),
     );
   }

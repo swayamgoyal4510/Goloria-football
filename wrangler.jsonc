@@ -6,7 +6,6 @@
 		"nodejs_compat"
 	],
 	"main": "src/server.ts",
-
 	// ── D1 Database ──────────────────────────────────────────────────────────
 	// Football Intelligence Platform — curated World Cup archive data.
 	//
@@ -27,7 +26,6 @@
 			"migrations_dir": "data/migrations"
 		}
 	],
-
 	// ── KV Cache ─────────────────────────────────────────────────────────────
 	// Retained for API-FOOTBALL live-score reintroduction before WC 2026.
 	// Not actively used in MVP.
@@ -42,10 +40,8 @@
 			"remote": true
 		}
 	],
-
 	// ── Secrets ───────────────────────────────────────────────────────────────
 	// API_FOOTBALL_KEY is OPTIONAL in MVP — D1 is the primary data source.
 	// To add it back as required when live scores are reintroduced:
 	//   "secrets": { "required": ["API_FOOTBALL_KEY"] }
-
 }
