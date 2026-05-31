@@ -2,6 +2,8 @@ import { memo, type ReactNode } from "react";
 import { BottomNav } from "./BottomNav";
 import { useSearch, useNavigate } from "@tanstack/react-router";
 
+import { getFlagUrl } from "@/lib/flag-mapper";
+
 export function SeasonSelector() {
   const search = useSearch({ strict: false });
   const navigate = useNavigate();
@@ -18,23 +20,31 @@ export function SeasonSelector() {
   ];
 
   return (
-    <select
-      value={currentSeason}
-      onChange={(e) => {
-        navigate({
-          to: ".",
-          search: { season: e.target.value } as any,
-          replace: true,
-        });
-      }}
-      className="ml-auto rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-sm font-semibold text-foreground outline-none focus:ring-1 focus:ring-[var(--gold)]"
-    >
-      {seasons.map((s) => (
-        <option key={s.id} value={s.id}>
-          {s.label}
-        </option>
-      ))}
-    </select>
+    <div className="no-scrollbar ml-auto flex gap-2 overflow-x-auto">
+      {seasons.map((s) => {
+        const isActive = s.id === currentSeason;
+        return (
+          <button
+            key={s.id}
+            onClick={() => {
+              navigate({
+                to: ".",
+                search: { season: s.id } as any,
+                replace: true,
+              });
+            }}
+            className={
+              "shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors " +
+              (isActive
+                ? "bg-[var(--gold)] text-[var(--primary-foreground)]"
+                : "bg-[var(--card-2)] text-muted-foreground")
+            }
+          >
+            {s.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -56,7 +66,7 @@ export function PageHeader({
 }) {
   return (
     <header className="mb-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
           <span className="block h-7 w-1 rounded-full bg-[var(--gold)]" />
           <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
@@ -87,13 +97,25 @@ export const Flag = memo(function Flag({
   className?: string;
 }) {
   const label = (code || "?").slice(0, 3).toUpperCase();
+  const flagUrl = getFlagUrl(label);
+  
+  if (flagUrl) {
+    return (
+      <img 
+        src={flagUrl} 
+        alt={label} 
+        className={"h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-white/10 " + className} 
+      />
+    );
+  }
+
   const hue = hueFrom(label);
   const bg = `linear-gradient(135deg, hsl(${hue} 45% 22%), hsl(${(hue + 30) % 360} 50% 14%))`;
   return (
     <div
       aria-label={label}
       className={
-        "flex h-10 w-10 items-center justify-center rounded-full text-[10px] font-bold tracking-wider text-[var(--gold)] ring-1 ring-[var(--gold)]/25 " +
+        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[10px] font-bold tracking-wider text-[var(--gold)] ring-1 ring-[var(--gold)]/25 " +
         className
       }
       style={{ background: bg }}
