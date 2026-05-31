@@ -35,7 +35,7 @@ export function BottomNav() {
                 />
                 <span
                   className={cn(
-                    "text-[10px] font-medium tracking-wide",
+                    "text-xs font-medium tracking-wide",
                     active ? "text-[var(--gold)]" : "text-muted-foreground",
                   )}
                 >

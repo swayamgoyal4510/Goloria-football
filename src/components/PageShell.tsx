@@ -1,6 +1,8 @@
-import { memo, type ReactNode } from "react";
+import { memo, type ReactNode, useState } from "react";
 import { BottomNav } from "./BottomNav";
 import { useSearch, useNavigate } from "@tanstack/react-router";
+import { Drawer } from "vaul";
+import { ChevronDown, CalendarDays } from "lucide-react";
 
 import { getFlagUrl } from "@/lib/flag-mapper";
 
@@ -8,6 +10,7 @@ export function SeasonSelector() {
   const search = useSearch({ strict: false });
   const navigate = useNavigate();
   const currentSeason = (search as any).season || "wc-2022";
+  const [open, setOpen] = useState(false);
 
   const seasons = [
     { id: "wc-2022", label: "2022" },
@@ -19,32 +22,60 @@ export function SeasonSelector() {
     { id: "wc-1998", label: "1998" },
   ];
 
+  const activeLabel = seasons.find((s) => s.id === currentSeason)?.label || "2022";
+
   return (
-    <div className="no-scrollbar ml-auto flex gap-2 overflow-x-auto">
-      {seasons.map((s) => {
-        const isActive = s.id === currentSeason;
-        return (
-          <button
-            key={s.id}
-            onClick={() => {
-              navigate({
-                to: ".",
-                search: { season: s.id } as any,
-                replace: true,
-              });
-            }}
-            className={
-              "shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors " +
-              (isActive
-                ? "bg-[var(--gold)] text-[var(--primary-foreground)]"
-                : "bg-[var(--card-2)] text-muted-foreground")
-            }
-          >
-            {s.label}
-          </button>
-        );
-      })}
-    </div>
+    <Drawer.Root open={open} onOpenChange={setOpen}>
+      <Drawer.Trigger asChild>
+        <button className="flex items-center gap-1.5 rounded-full bg-[var(--card-2)] px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-white/10 active:scale-95">
+          <CalendarDays className="h-3.5 w-3.5 text-[var(--gold)]" />
+          <span>{activeLabel}</span>
+          <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
+        </button>
+      </Drawer.Trigger>
+      <Drawer.Portal>
+        <Drawer.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
+        <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mt-24 flex h-[80vh] flex-col rounded-t-3xl border-t border-white/10 bg-[#0A0A0A]">
+          <div className="mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-white/20" />
+          <div className="flex flex-1 flex-col overflow-y-auto px-6 py-6 pb-12 no-scrollbar">
+            <Drawer.Title className="mb-6 text-xl font-bold tracking-tight">
+              Select Tournament
+            </Drawer.Title>
+            <div className="grid grid-cols-1 gap-2.5">
+              {seasons.map((s) => {
+                const isActive = s.id === currentSeason;
+                return (
+                  <button
+                    key={s.id}
+                    onClick={() => {
+                      navigate({
+                        to: ".",
+                        search: { season: s.id } as any,
+                        replace: true,
+                      });
+                      setOpen(false);
+                    }}
+                    className={
+                      "flex w-full items-center justify-between rounded-2xl px-5 py-4 font-semibold transition-all " +
+                      (isActive
+                        ? "bg-[var(--gold)]/10 text-[var(--gold)] ring-1 ring-[var(--gold)]/40"
+                        : "bg-[var(--card-2)] text-foreground hover:bg-white/10")
+                    }
+                  >
+                    <span>World Cup {s.label}</span>
+                    {isActive && (
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--gold)] text-black text-xs">
+                        ✓
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </Drawer.Content>
+      </Drawer.Portal>
+    </Drawer.Root>
   );
 }
 
@@ -66,14 +97,14 @@ export function PageHeader({
 }) {
   return (
     <header className="mb-6">
-      <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <span className="block h-7 w-1 rounded-full bg-[var(--gold)]" />
-          <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         </div>
         <SeasonSelector />
       </div>
-      {subtitle && <p className="mt-2 ml-4 text-sm text-muted-foreground">{subtitle}</p>}
+      {subtitle && <p className="mt-1.5 ml-4 text-xs text-muted-foreground">{subtitle}</p>}
     </header>
   );
 }
@@ -115,7 +146,7 @@ export const Flag = memo(function Flag({
     <div
       aria-label={label}
       className={
-        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[10px] font-bold tracking-wider text-[var(--gold)] ring-1 ring-[var(--gold)]/25 " +
+        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold tracking-wider text-[var(--gold)] ring-1 ring-[var(--gold)]/25 " +
         className
       }
       style={{ background: bg }}
