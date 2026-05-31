@@ -7,6 +7,7 @@ import {
   getLiveMatches,
   getUpcomingMatches,
   getScorers,
+  getTournamentOverview,
   type ApiMatch,
 } from "@/lib/football.functions";
 import { formatKickoff, MatchMetaLine, MatchTeamsRow } from "@/lib/match-display";
@@ -21,6 +22,7 @@ function Home() {
   const liveFn = useServerFn(getLiveMatches);
   const upcomingFn = useServerFn(getUpcomingMatches);
   const scorersFn = useServerFn(getScorers);
+  const overviewFn = useServerFn(getTournamentOverview);
 
   const liveQ = useQuery({
     queryKey: ["wc", "live", seasonId],
@@ -42,9 +44,16 @@ function Home() {
     staleTime: 10 * 60_000,
   });
 
+  const overviewQ = useQuery({
+    queryKey: ["wc", "overview", seasonId],
+    queryFn: () => overviewFn({ data: { seasonId } }),
+    staleTime: 60 * 60_000,
+  });
+
   const live = liveQ.data?.matches ?? [];
   const featured: ApiMatch | undefined = live[0] ?? matchesQ.data?.matches[0];
   const upcoming = matchesQ.data?.matches.slice(featured && !live[0] ? 1 : 0, 4) ?? [];
+  const overview = overviewQ.data;
   return (
     <PageShell>
       <div className="mb-6 flex items-start justify-between gap-3">
@@ -59,6 +68,71 @@ function Home() {
         </div>
         <SeasonSelector />
       </div>
+
+      {overview && !LIVE_MODE && (
+        <section className="mb-7">
+          <div className="glass-card rounded-2xl p-5">
+            <div className="mb-5 text-center">
+              <h2 className="text-xl font-bold text-[var(--gold)]">
+                {overview.year} FIFA World Cup
+              </h2>
+              <div className="mt-1 text-sm text-muted-foreground">
+                Host: <span className="font-semibold text-foreground">{overview.host}</span>
+              </div>
+            </div>
+
+            <div className="mb-5 grid grid-cols-3 gap-2 text-center">
+              <div className="flex flex-col items-center gap-1.5">
+                <div className="text-[10px] font-semibold tracking-wider text-muted-foreground">WINNER</div>
+                <Flag code={overview.winner?.tla || ""} crest={overview.winner?.crest} className="!h-10 !w-10" />
+                <div className="text-sm font-bold leading-tight">{overview.winner?.shortName || "-"}</div>
+              </div>
+              <div className="flex flex-col items-center gap-1.5">
+                <div className="text-[10px] font-semibold tracking-wider text-muted-foreground">RUNNER-UP</div>
+                <Flag code={overview.runnerUp?.tla || ""} crest={overview.runnerUp?.crest} className="!h-10 !w-10" />
+                <div className="text-sm font-bold leading-tight">{overview.runnerUp?.shortName || "-"}</div>
+              </div>
+              <div className="flex flex-col items-center gap-1.5">
+                <div className="text-[10px] font-semibold tracking-wider text-muted-foreground">THIRD</div>
+                <Flag code={overview.thirdPlace?.tla || ""} crest={overview.thirdPlace?.crest} className="!h-10 !w-10" />
+                <div className="text-sm font-bold leading-tight">{overview.thirdPlace?.shortName || "-"}</div>
+              </div>
+            </div>
+
+            <div className="space-y-2 border-t border-white/5 pt-4 text-sm">
+              <div className="flex justify-between items-center">
+                <span className="text-muted-foreground">Golden Boot</span>
+                <span className="font-semibold text-right">{overview.goldenBoot || "-"}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-muted-foreground">Golden Ball</span>
+                <span className="font-semibold text-right">{overview.goldenBall || "-"}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-muted-foreground">Golden Glove</span>
+                <span className="font-semibold text-right">{overview.goldenGlove || "-"}</span>
+              </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/5 pt-4">
+              <div className="rounded-xl bg-black/20 p-2 text-center">
+                <div className="text-lg font-bold text-[var(--gold)]">{overview.totalGoals || "-"}</div>
+                <div className="text-[10px] text-muted-foreground mt-0.5">TOTAL GOALS</div>
+              </div>
+              <div className="rounded-xl bg-black/20 p-2 text-center">
+                <div className="text-lg font-bold text-[var(--gold)]">
+                  {overview.totalAttendance ? overview.totalAttendance.toLocaleString() : "-"}
+                </div>
+                <div className="text-[10px] text-muted-foreground mt-0.5">ATTENDANCE</div>
+              </div>
+            </div>
+            
+            <div className="mt-4 text-center text-xs text-muted-foreground">
+              {new Date(overview.startDate!).toLocaleDateString()} — {new Date(overview.endDate!).toLocaleDateString()}
+            </div>
+          </div>
+        </section>
+      )}
 
       {live.length > 0 && (
         <>

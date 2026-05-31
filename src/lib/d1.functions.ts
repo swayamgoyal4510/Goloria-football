@@ -239,6 +239,42 @@ export async function getStandingsFromD1(opts: {
 }
 
 /**
+ * Get tournament overview data from D1.
+ */
+export async function getOverviewFromD1(opts: {
+  seasonId?: string;
+}) {
+  const sid = opts.seasonId ?? (await getDefaultSeasonId());
+  const teams = await loadTeams();
+
+  const season = await queryOne<SeasonRow>(
+    "SELECT * FROM seasons WHERE id = ?",
+    [sid],
+  );
+
+  if (!season) {
+    throw new Error(`Season not found: ${sid}`);
+  }
+
+  return {
+    id: season.id,
+    year: season.year,
+    host: season.host_country,
+    startDate: season.start_date,
+    endDate: season.end_date,
+    winner: season.winner_team_id ? toApiTeam(teams.get(season.winner_team_id)!) : null,
+    runnerUp: season.runner_up_id ? toApiTeam(teams.get(season.runner_up_id)!) : null,
+    thirdPlace: season.third_place_id ? toApiTeam(teams.get(season.third_place_id)!) : null,
+    goldenBoot: season.golden_boot,
+    goldenBall: season.golden_ball,
+    goldenGlove: season.golden_glove,
+    totalGoals: season.total_goals,
+    totalAttendance: season.total_attendance,
+    totalMatches: season.total_matches,
+  };
+}
+
+/**
  * Get top scorers from D1.
  */
 export async function getScorersFromD1(opts: {

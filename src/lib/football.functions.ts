@@ -16,6 +16,7 @@ import {
   getScorersFromD1,
   getKnockoutBracketFromD1,
   getCompetitionTeamsFromD1,
+  getOverviewFromD1,
   resetD1Cache,
 } from "./d1.functions";
 
@@ -159,6 +160,17 @@ export const getMatches = createServerFn({ method: "GET" })
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
     return { matches };
+  });
+
+export const getTournamentOverview = createServerFn({ method: "GET" })
+  .inputValidator((d: { seasonId?: string }) => ({
+    seasonId: d.seasonId,
+  }))
+  .handler(async ({ data }) => {
+    // API-Football doesn't provide a single overview endpoint natively matching our needs.
+    // For this UI, we exclusively read the overview from D1 (even in live mode, D1 has the basic shell).
+    resetD1Cache();
+    return getOverviewFromD1({ seasonId: data.seasonId });
   });
 
 export const getUpcomingMatches = createServerFn({ method: "GET" })
