@@ -1489,6 +1489,87 @@
       "goals": 6,
       "assists": 2,
       "appearances": 5
+    },
+    {
+      "playerId": "thomas-muller-2014",
+      "playerName": "Thomas Müller",
+      "nationality": "German",
+      "teamId": "germany",
+      "goals": 5,
+      "assists": 3,
+      "appearances": 7
+    },
+    {
+      "playerId": "neymar",
+      "playerName": "Neymar",
+      "nationality": "Brazilian",
+      "teamId": "brazil",
+      "goals": 4,
+      "assists": 1,
+      "appearances": 5
+    },
+    {
+      "playerId": "lionel-messi-2014",
+      "playerName": "Lionel Messi",
+      "nationality": "Argentine",
+      "teamId": "argentina",
+      "goals": 4,
+      "assists": 1,
+      "appearances": 7
+    },
+    {
+      "playerId": "robin-van-persie",
+      "playerName": "Robin van Persie",
+      "nationality": "Dutch",
+      "teamId": "netherlands",
+      "goals": 4,
+      "assists": 0,
+      "appearances": 6
+    },
+    {
+      "playerId": "karim-benzema",
+      "playerName": "Karim Benzema",
+      "nationality": "French",
+      "teamId": "france",
+      "goals": 3,
+      "assists": 2,
+      "appearances": 5
+    },
+    {
+      "playerId": "andre-schurrle",
+      "playerName": "André Schürrle",
+      "nationality": "German",
+      "teamId": "germany",
+      "goals": 3,
+      "assists": 1,
+      "appearances": 6
+    },
+    {
+      "playerId": "arjen-robben",
+      "playerName": "Arjen Robben",
+      "nationality": "Dutch",
+      "teamId": "netherlands",
+      "goals": 3,
+      "assists": 1,
+      "appearances": 7
+    },
+    {
+      "playerId": "enner-valencia-2014",
+      "playerName": "Enner Valencia",
+      "nationality": "Ecuadorian",
+      "teamId": "ecuador",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 3
+    },
+    {
+      "playerId": "xherdan-shaqiri",
+      "playerName": "Xherdan Shaqiri",
+      "nationality": "Swiss",
+      "teamId": "switzerland",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 4
     }
   ]
 }

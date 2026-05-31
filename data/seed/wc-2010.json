@@ -1478,13 +1478,94 @@
   ],
   "topScorers": [
     {
-      "playerId": "thomas-muller",
+      "playerId": "thomas-muller-2010",
       "playerName": "Thomas Müller",
       "nationality": "German",
       "teamId": "germany",
       "goals": 5,
       "assists": 3,
       "appearances": 6
+    },
+    {
+      "playerId": "david-villa-2010",
+      "playerName": "David Villa",
+      "nationality": "Spanish",
+      "teamId": "spain",
+      "goals": 5,
+      "assists": 1,
+      "appearances": 7
+    },
+    {
+      "playerId": "wesley-sneijder",
+      "playerName": "Wesley Sneijder",
+      "nationality": "Dutch",
+      "teamId": "netherlands",
+      "goals": 5,
+      "assists": 1,
+      "appearances": 7
+    },
+    {
+      "playerId": "diego-forlan",
+      "playerName": "Diego Forlán",
+      "nationality": "Uruguayan",
+      "teamId": "uruguay",
+      "goals": 5,
+      "assists": 1,
+      "appearances": 7
+    },
+    {
+      "playerId": "gonzalo-higuain",
+      "playerName": "Gonzalo Higuaín",
+      "nationality": "Argentine",
+      "teamId": "argentina",
+      "goals": 4,
+      "assists": 0,
+      "appearances": 4
+    },
+    {
+      "playerId": "robert-vittek",
+      "playerName": "Róbert Vittek",
+      "nationality": "Slovak",
+      "teamId": "slovakia",
+      "goals": 4,
+      "assists": 0,
+      "appearances": 4
+    },
+    {
+      "playerId": "miroslav-klose-2010",
+      "playerName": "Miroslav Klose",
+      "nationality": "German",
+      "teamId": "germany",
+      "goals": 4,
+      "assists": 0,
+      "appearances": 5
+    },
+    {
+      "playerId": "luis-suarez",
+      "playerName": "Luis Suárez",
+      "nationality": "Uruguayan",
+      "teamId": "uruguay",
+      "goals": 3,
+      "assists": 2,
+      "appearances": 6
+    },
+    {
+      "playerId": "landon-donovan",
+      "playerName": "Landon Donovan",
+      "nationality": "American",
+      "teamId": "usa",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 4
+    },
+    {
+      "playerId": "asamoah-gyan",
+      "playerName": "Asamoah Gyan",
+      "nationality": "Ghanaian",
+      "teamId": "ghana",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 5
     }
   ]
 }

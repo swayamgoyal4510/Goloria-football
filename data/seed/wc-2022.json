@@ -1484,13 +1484,94 @@
   ],
   "topScorers": [
     {
-      "playerId": "kylian-mbappe",
+      "playerId": "kylian-mbappe-2022",
       "playerName": "Kylian Mbappé",
       "nationality": "French",
       "teamId": "france",
       "goals": 8,
       "assists": 2,
       "appearances": 7
+    },
+    {
+      "playerId": "lionel-messi-2022",
+      "playerName": "Lionel Messi",
+      "nationality": "Argentine",
+      "teamId": "argentina",
+      "goals": 7,
+      "assists": 3,
+      "appearances": 7
+    },
+    {
+      "playerId": "olivier-giroud",
+      "playerName": "Olivier Giroud",
+      "nationality": "French",
+      "teamId": "france",
+      "goals": 4,
+      "assists": 0,
+      "appearances": 6
+    },
+    {
+      "playerId": "julian-alvarez",
+      "playerName": "Julián Álvarez",
+      "nationality": "Argentine",
+      "teamId": "argentina",
+      "goals": 4,
+      "assists": 0,
+      "appearances": 7
+    },
+    {
+      "playerId": "goncalo-ramos",
+      "playerName": "Gonçalo Ramos",
+      "nationality": "Portuguese",
+      "teamId": "portugal",
+      "goals": 3,
+      "assists": 1,
+      "appearances": 4
+    },
+    {
+      "playerId": "alvaro-morata",
+      "playerName": "Álvaro Morata",
+      "nationality": "Spanish",
+      "teamId": "spain",
+      "goals": 3,
+      "assists": 1,
+      "appearances": 4
+    },
+    {
+      "playerId": "marcus-rashford",
+      "playerName": "Marcus Rashford",
+      "nationality": "English",
+      "teamId": "england",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 5
+    },
+    {
+      "playerId": "enner-valencia-2022",
+      "playerName": "Enner Valencia",
+      "nationality": "Ecuadorian",
+      "teamId": "ecuador",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 3
+    },
+    {
+      "playerId": "bukayo-saka",
+      "playerName": "Bukayo Saka",
+      "nationality": "English",
+      "teamId": "england",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 4
+    },
+    {
+      "playerId": "richarlison",
+      "playerName": "Richarlison",
+      "nationality": "Brazilian",
+      "teamId": "brazil",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 4
     }
   ]
 }

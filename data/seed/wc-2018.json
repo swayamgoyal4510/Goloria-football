@@ -1489,6 +1489,87 @@
       "goals": 6,
       "assists": 0,
       "appearances": 6
+    },
+    {
+      "playerId": "antoine-griezmann",
+      "playerName": "Antoine Griezmann",
+      "nationality": "French",
+      "teamId": "france",
+      "goals": 4,
+      "assists": 2,
+      "appearances": 7
+    },
+    {
+      "playerId": "romelu-lukaku",
+      "playerName": "Romelu Lukaku",
+      "nationality": "Belgian",
+      "teamId": "belgium",
+      "goals": 4,
+      "assists": 1,
+      "appearances": 6
+    },
+    {
+      "playerId": "denis-cheryshev",
+      "playerName": "Denis Cheryshev",
+      "nationality": "Russian",
+      "teamId": "russia",
+      "goals": 4,
+      "assists": 0,
+      "appearances": 5
+    },
+    {
+      "playerId": "cristiano-ronaldo-2018",
+      "playerName": "Cristiano Ronaldo",
+      "nationality": "Portuguese",
+      "teamId": "portugal",
+      "goals": 4,
+      "assists": 0,
+      "appearances": 4
+    },
+    {
+      "playerId": "kylian-mbappe-2018",
+      "playerName": "Kylian Mbappé",
+      "nationality": "French",
+      "teamId": "france",
+      "goals": 4,
+      "assists": 0,
+      "appearances": 7
+    },
+    {
+      "playerId": "artem-dzyuba",
+      "playerName": "Artem Dzyuba",
+      "nationality": "Russian",
+      "teamId": "russia",
+      "goals": 3,
+      "assists": 2,
+      "appearances": 5
+    },
+    {
+      "playerId": "eden-hazard",
+      "playerName": "Eden Hazard",
+      "nationality": "Belgian",
+      "teamId": "belgium",
+      "goals": 3,
+      "assists": 2,
+      "appearances": 6
+    },
+    {
+      "playerId": "mario-mandzukic",
+      "playerName": "Mario Mandžukić",
+      "nationality": "Croatian",
+      "teamId": "croatia",
+      "goals": 3,
+      "assists": 1,
+      "appearances": 6
+    },
+    {
+      "playerId": "ivan-perisic",
+      "playerName": "Ivan Perišić",
+      "nationality": "Croatian",
+      "teamId": "croatia",
+      "goals": 3,
+      "assists": 1,
+      "appearances": 7
     }
   ]
 }

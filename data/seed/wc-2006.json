@@ -1487,7 +1487,88 @@
       "nationality": "German",
       "teamId": "germany",
       "goals": 5,
-      "assists": null,
+      "assists": 1,
+      "appearances": 7
+    },
+    {
+      "playerId": "hernan-crespo",
+      "playerName": "Hernán Crespo",
+      "nationality": "Argentine",
+      "teamId": "argentina",
+      "goals": 3,
+      "assists": 1,
+      "appearances": 4
+    },
+    {
+      "playerId": "ronaldo-2006",
+      "playerName": "Ronaldo",
+      "nationality": "Brazilian",
+      "teamId": "brazil",
+      "goals": 3,
+      "assists": 1,
+      "appearances": 5
+    },
+    {
+      "playerId": "zinedine-zidane",
+      "playerName": "Zinedine Zidane",
+      "nationality": "French",
+      "teamId": "france",
+      "goals": 3,
+      "assists": 1,
+      "appearances": 6
+    },
+    {
+      "playerId": "david-villa",
+      "playerName": "David Villa",
+      "nationality": "Spanish",
+      "teamId": "spain",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 4
+    },
+    {
+      "playerId": "fernando-torres",
+      "playerName": "Fernando Torres",
+      "nationality": "Spanish",
+      "teamId": "spain",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 4
+    },
+    {
+      "playerId": "maxi-rodriguez",
+      "playerName": "Maxi Rodríguez",
+      "nationality": "Argentine",
+      "teamId": "argentina",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 5
+    },
+    {
+      "playerId": "thierry-henry",
+      "playerName": "Thierry Henry",
+      "nationality": "French",
+      "teamId": "france",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 7
+    },
+    {
+      "playerId": "lukas-podolski",
+      "playerName": "Lukas Podolski",
+      "nationality": "German",
+      "teamId": "germany",
+      "goals": 3,
+      "assists": 0,
+      "appearances": 7
+    },
+    {
+      "playerId": "bastian-schweinsteiger",
+      "playerName": "Bastian Schweinsteiger",
+      "nationality": "German",
+      "teamId": "germany",
+      "goals": 2,
+      "assists": 3,
       "appearances": 7
     }
   ]
