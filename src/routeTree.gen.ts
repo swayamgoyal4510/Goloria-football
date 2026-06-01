@@ -11,10 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TeamsRouteImport } from './routes/teams'
 import { Route as StatsRouteImport } from './routes/stats'
-import { Route as MatchesRouteImport } from './routes/matches'
+import { Route as NewsRouteImport } from './routes/news'
 import { Route as BracketRouteImport } from './routes/bracket'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JourneyIndexRouteImport } from './routes/journey/index'
+import { Route as NewsArticleIdRouteImport } from './routes/news_.$articleId'
 import { Route as JourneyYearRouteImport } from './routes/journey/$year'
 
 const TeamsRoute = TeamsRouteImport.update({
@@ -27,9 +28,9 @@ const StatsRoute = StatsRouteImport.update({
   path: '/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MatchesRoute = MatchesRouteImport.update({
-  id: '/matches',
-  path: '/matches',
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BracketRoute = BracketRouteImport.update({
@@ -47,6 +48,11 @@ const JourneyIndexRoute = JourneyIndexRouteImport.update({
   path: '/journey/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsArticleIdRoute = NewsArticleIdRouteImport.update({
+  id: '/news_/$articleId',
+  path: '/news/$articleId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JourneyYearRoute = JourneyYearRouteImport.update({
   id: '/journey/$year',
   path: '/journey/$year',
@@ -56,29 +62,32 @@ const JourneyYearRoute = JourneyYearRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bracket': typeof BracketRoute
-  '/matches': typeof MatchesRoute
+  '/news': typeof NewsRoute
   '/stats': typeof StatsRoute
   '/teams': typeof TeamsRoute
   '/journey/$year': typeof JourneyYearRoute
+  '/news/$articleId': typeof NewsArticleIdRoute
   '/journey/': typeof JourneyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bracket': typeof BracketRoute
-  '/matches': typeof MatchesRoute
+  '/news': typeof NewsRoute
   '/stats': typeof StatsRoute
   '/teams': typeof TeamsRoute
   '/journey/$year': typeof JourneyYearRoute
+  '/news/$articleId': typeof NewsArticleIdRoute
   '/journey': typeof JourneyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/bracket': typeof BracketRoute
-  '/matches': typeof MatchesRoute
+  '/news': typeof NewsRoute
   '/stats': typeof StatsRoute
   '/teams': typeof TeamsRoute
   '/journey/$year': typeof JourneyYearRoute
+  '/news_/$articleId': typeof NewsArticleIdRoute
   '/journey/': typeof JourneyIndexRoute
 }
 export interface FileRouteTypes {
@@ -86,38 +95,42 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bracket'
-    | '/matches'
+    | '/news'
     | '/stats'
     | '/teams'
     | '/journey/$year'
+    | '/news/$articleId'
     | '/journey/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/bracket'
-    | '/matches'
+    | '/news'
     | '/stats'
     | '/teams'
     | '/journey/$year'
+    | '/news/$articleId'
     | '/journey'
   id:
     | '__root__'
     | '/'
     | '/bracket'
-    | '/matches'
+    | '/news'
     | '/stats'
     | '/teams'
     | '/journey/$year'
+    | '/news_/$articleId'
     | '/journey/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BracketRoute: typeof BracketRoute
-  MatchesRoute: typeof MatchesRoute
+  NewsRoute: typeof NewsRoute
   StatsRoute: typeof StatsRoute
   TeamsRoute: typeof TeamsRoute
   JourneyYearRoute: typeof JourneyYearRoute
+  NewsArticleIdRoute: typeof NewsArticleIdRoute
   JourneyIndexRoute: typeof JourneyIndexRoute
 }
 
@@ -137,11 +150,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/matches': {
-      id: '/matches'
-      path: '/matches'
-      fullPath: '/matches'
-      preLoaderRoute: typeof MatchesRouteImport
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bracket': {
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JourneyIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news_/$articleId': {
+      id: '/news_/$articleId'
+      path: '/news/$articleId'
+      fullPath: '/news/$articleId'
+      preLoaderRoute: typeof NewsArticleIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journey/$year': {
       id: '/journey/$year'
       path: '/journey/$year'
@@ -178,10 +198,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BracketRoute: BracketRoute,
-  MatchesRoute: MatchesRoute,
+  NewsRoute: NewsRoute,
   StatsRoute: StatsRoute,
   TeamsRoute: TeamsRoute,
   JourneyYearRoute: JourneyYearRoute,
+  NewsArticleIdRoute: NewsArticleIdRoute,
   JourneyIndexRoute: JourneyIndexRoute,
 }
 export const routeTree = rootRouteImport

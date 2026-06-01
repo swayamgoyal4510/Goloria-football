@@ -107,11 +107,11 @@ function Home() {
             <Star className="h-6 w-6 text-white" />
             <span className="text-[11px] font-medium text-muted-foreground text-center">Top Scorers</span>
           </Link>
-          <Link to="/matches" className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-[var(--card)] py-4 px-1 border border-white/5 hover:bg-white/5 transition-colors">
+          <Link to="/news" className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-[var(--card)] py-4 px-1 border border-white/5 hover:bg-white/5 transition-colors">
             <Medal className="h-6 w-6 text-white" />
             <span className="text-[11px] font-medium text-muted-foreground text-center">Greatest Finals</span>
           </Link>
-          <Link to="/matches" className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-[var(--card)] py-4 px-1 border border-white/5 hover:bg-white/5 transition-colors">
+          <Link to="/news" className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-[var(--card)] py-4 px-1 border border-white/5 hover:bg-white/5 transition-colors">
             <Zap className="h-6 w-6 text-white" />
             <span className="text-[11px] font-medium text-muted-foreground text-center">Biggest Upsets</span>
           </Link>
@@ -182,7 +182,7 @@ function Home() {
             {live.map((m) => (
               <Link
                 key={m.id}
-                to="/matches"
+                to="/news"
                 preload="intent"
                 className="flex flex-col gap-3 rounded-2xl bg-[var(--card)] px-4 py-4 border border-white/5"
               >

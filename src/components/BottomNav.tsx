@@ -1,11 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, CalendarDays, Shield, BarChart3, GitBranch } from "lucide-react";
+import { Home, Newspaper, Shield, BarChart3, GitBranch } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ENABLE_KNOCKOUT } from "@/lib/feature-flags";
 
 const items = [
   { to: "/", label: "Home", icon: Home },
-  { to: "/matches", label: "Matches", icon: CalendarDays },
+  { to: "/news", label: "News", icon: Newspaper },
   { to: "/teams", label: "Groups", icon: Shield },
   { to: "/stats", label: "Stats", icon: BarChart3 },
   { to: "/bracket", label: "Knockout", icon: GitBranch },
