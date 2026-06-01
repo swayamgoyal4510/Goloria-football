@@ -14,6 +14,8 @@ import { Route as StatsRouteImport } from './routes/stats'
 import { Route as MatchesRouteImport } from './routes/matches'
 import { Route as BracketRouteImport } from './routes/bracket'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JourneyIndexRouteImport } from './routes/journey/index'
+import { Route as JourneyYearRouteImport } from './routes/journey/$year'
 
 const TeamsRoute = TeamsRouteImport.update({
   id: '/teams',
@@ -40,6 +42,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JourneyIndexRoute = JourneyIndexRouteImport.update({
+  id: '/journey/',
+  path: '/journey/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JourneyYearRoute = JourneyYearRouteImport.update({
+  id: '/journey/$year',
+  path: '/journey/$year',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +59,8 @@ export interface FileRoutesByFullPath {
   '/matches': typeof MatchesRoute
   '/stats': typeof StatsRoute
   '/teams': typeof TeamsRoute
+  '/journey/$year': typeof JourneyYearRoute
+  '/journey/': typeof JourneyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +68,8 @@ export interface FileRoutesByTo {
   '/matches': typeof MatchesRoute
   '/stats': typeof StatsRoute
   '/teams': typeof TeamsRoute
+  '/journey/$year': typeof JourneyYearRoute
+  '/journey': typeof JourneyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +78,37 @@ export interface FileRoutesById {
   '/matches': typeof MatchesRoute
   '/stats': typeof StatsRoute
   '/teams': typeof TeamsRoute
+  '/journey/$year': typeof JourneyYearRoute
+  '/journey/': typeof JourneyIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/bracket' | '/matches' | '/stats' | '/teams'
+  fullPaths:
+    | '/'
+    | '/bracket'
+    | '/matches'
+    | '/stats'
+    | '/teams'
+    | '/journey/$year'
+    | '/journey/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/bracket' | '/matches' | '/stats' | '/teams'
-  id: '__root__' | '/' | '/bracket' | '/matches' | '/stats' | '/teams'
+  to:
+    | '/'
+    | '/bracket'
+    | '/matches'
+    | '/stats'
+    | '/teams'
+    | '/journey/$year'
+    | '/journey'
+  id:
+    | '__root__'
+    | '/'
+    | '/bracket'
+    | '/matches'
+    | '/stats'
+    | '/teams'
+    | '/journey/$year'
+    | '/journey/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +117,8 @@ export interface RootRouteChildren {
   MatchesRoute: typeof MatchesRoute
   StatsRoute: typeof StatsRoute
   TeamsRoute: typeof TeamsRoute
+  JourneyYearRoute: typeof JourneyYearRoute
+  JourneyIndexRoute: typeof JourneyIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +158,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journey/': {
+      id: '/journey/'
+      path: '/journey'
+      fullPath: '/journey/'
+      preLoaderRoute: typeof JourneyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journey/$year': {
+      id: '/journey/$year'
+      path: '/journey/$year'
+      fullPath: '/journey/$year'
+      preLoaderRoute: typeof JourneyYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +181,8 @@ const rootRouteChildren: RootRouteChildren = {
   MatchesRoute: MatchesRoute,
   StatsRoute: StatsRoute,
   TeamsRoute: TeamsRoute,
+  JourneyYearRoute: JourneyYearRoute,
+  JourneyIndexRoute: JourneyIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

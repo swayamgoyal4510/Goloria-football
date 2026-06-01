@@ -35,7 +35,7 @@ export function SeasonSelector() {
       </Drawer.Trigger>
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
-        <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mt-24 flex h-[80vh] flex-col rounded-t-3xl border-t border-white/10 bg-[#0A0A0A]">
+        <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mt-24 flex h-[80vh] flex-col rounded-t-[32px] border-t border-[#38383A] bg-[#1C1C1E]">
           <div className="mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-white/20" />
           <div className="flex flex-1 flex-col overflow-y-auto px-6 py-6 pb-12 no-scrollbar">
             <Drawer.Title className="mb-6 text-xl font-bold tracking-tight">
@@ -91,9 +91,11 @@ export function PageShell({ children }: { children: ReactNode }) {
 export function PageHeader({
   title,
   subtitle,
+  hideSeasonSelector = false,
 }: {
   title: string;
   subtitle?: string;
+  hideSeasonSelector?: boolean;
 }) {
   return (
     <header className="mb-6">
@@ -102,7 +104,7 @@ export function PageHeader({
           <span className="block h-7 w-1 rounded-full bg-[var(--gold)]" />
           <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         </div>
-        <SeasonSelector />
+        {!hideSeasonSelector && <SeasonSelector />}
       </div>
       {subtitle && <p className="mt-1.5 ml-4 text-xs text-muted-foreground">{subtitle}</p>}
     </header>

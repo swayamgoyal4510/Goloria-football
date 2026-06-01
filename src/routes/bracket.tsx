@@ -1,4 +1,4 @@
-import { createFileRoute, useSearch } from "@tanstack/react-router";
+import { createFileRoute, useSearch, redirect } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { Clock, Trophy } from "lucide-react";
@@ -6,8 +6,16 @@ import { PageShell, PageHeader, LoadingBlock, ErrorBlock } from "@/components/Pa
 import { getKnockoutBracket } from "@/lib/football.functions";
 import { formatKickoff, MatchMetaLine, MatchTeamsRow } from "@/lib/match-display";
 import { formatStage } from "@/lib/wc.constants";
+import { ENABLE_KNOCKOUT } from "@/lib/feature-flags";
 
-export const Route = createFileRoute("/bracket")({ component: BracketPage });
+export const Route = createFileRoute("/bracket")({ 
+  beforeLoad: () => {
+    if (!ENABLE_KNOCKOUT) {
+      throw redirect({ to: "/" });
+    }
+  },
+  component: BracketPage 
+});
 
 function BracketPage() {
   const search = useSearch({ strict: false });

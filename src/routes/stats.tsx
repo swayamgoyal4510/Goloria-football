@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { Trophy, TrendingUp, Footprints, GitBranch } from "lucide-react";
 import { PageShell, PageHeader, Flag, LoadingBlock, ErrorBlock } from "@/components/PageShell";
 import { getScorers, getStandings } from "@/lib/football.functions";
+import { ENABLE_KNOCKOUT } from "@/lib/feature-flags";
 
 export const Route = createFileRoute("/stats")({ component: StatsPage });
 
@@ -45,24 +46,26 @@ function StatsPage() {
     <PageShell>
       <PageHeader title="Stats" subtitle="World Cup · Golden Boot race" />
 
-      <Link
-        to="/bracket"
-        preload="intent"
-        className="glass-card-soft mb-5 flex items-center justify-between rounded-2xl px-4 py-3"
-      >
-        <div className="flex items-center gap-2 text-sm font-semibold">
-          <GitBranch className="h-4 w-4 text-[var(--gold)]" />
-          View knockout bracket
-        </div>
-        <span className="text-xs text-muted-foreground">R16 → Final</span>
-      </Link>
+      {ENABLE_KNOCKOUT && (
+        <Link
+          to="/bracket"
+          preload="intent"
+          className="glass-card-soft mb-5 flex items-center justify-between rounded-2xl px-4 py-3"
+        >
+          <div className="flex items-center gap-2 text-sm font-semibold">
+            <GitBranch className="h-4 w-4 text-[var(--gold)]" />
+            View knockout bracket
+          </div>
+          <span className="text-xs text-muted-foreground">R16 → Final</span>
+        </Link>
+      )}
 
       <Section icon={<Footprints />} title="Top Scorers">
         {scorersQ.isLoading && <LoadingBlock label="Loading scorers…" />}
         {scorersQ.error && <ErrorBlock message={(scorersQ.error as Error).message} />}
         <div className="space-y-2.5">
           {scorersQ.data?.scorers.map((s, i) => (
-            <div key={s.player.id} className="flex items-center gap-3 rounded-xl bg-black/20 p-3">
+            <div key={s.player.id} className="flex items-center gap-3 rounded-xl bg-[var(--card-2)] p-3">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--gold)]/15 text-xs font-bold text-[var(--gold)]">
                 {i + 1}
               </span>
@@ -81,7 +84,7 @@ function StatsPage() {
             </div>
           ))}
           {scorersQ.data && scorersQ.data.scorers.length === 0 && !scorersQ.isLoading && (
-            <div className="rounded-xl bg-black/20 p-3 text-xs text-muted-foreground">
+            <div className="rounded-xl bg-[var(--card-2)] p-3 text-xs text-muted-foreground">
               Top scorers will appear once the tournament begins.
             </div>
           )}
@@ -92,7 +95,7 @@ function StatsPage() {
         <Section icon={<TrendingUp />} title="Assists">
           <div className="space-y-2.5">
             {assistsLeaderboard.map((s, i) => (
-              <div key={s.player.id} className="flex items-center gap-3 rounded-xl bg-black/20 p-3">
+              <div key={s.player.id} className="flex items-center gap-3 rounded-xl bg-[var(--card-2)] p-3">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--gold)]/15 text-xs font-bold text-[var(--gold)]">
                   {i + 1}
                 </span>
@@ -115,7 +118,7 @@ function StatsPage() {
               leader ? (
                 <div
                   key={group}
-                  className="flex items-center gap-3 rounded-xl bg-black/20 px-3 py-2.5"
+                  className="flex items-center gap-3 rounded-xl bg-[var(--card-2)] px-3 py-2.5"
                 >
                   <span className="w-16 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {group.replace(/^GROUP_/i, "Grp ")}

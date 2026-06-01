@@ -1,2 +1,4 @@
-/** Set true when live polling is backed by server-side KV/cache. */
+export const ENABLE_LIVE = false;
 export const LIVE_MODE = false;
+
+export const ENABLE_KNOCKOUT = false;

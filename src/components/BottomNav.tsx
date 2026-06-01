@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, CalendarDays, Shield, BarChart3, GitBranch } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ENABLE_KNOCKOUT } from "@/lib/feature-flags";
 
 const items = [
   { to: "/", label: "Home", icon: Home },
@@ -12,17 +13,18 @@ const items = [
 
 export function BottomNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const visibleItems = items.filter(item => ENABLE_KNOCKOUT || item.label !== "Knockout");
+
   return (
     <nav className="fixed bottom-0 inset-x-0 z-50">
       <div className="mx-auto max-w-[480px] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div
-          className="grid grid-cols-5 rounded-2xl border border-white/5 px-2 py-2"
+          className="grid rounded-2xl border border-[#38383A] px-2 py-2 backdrop-blur-xl bg-[#1C1C1E]/80"
           style={{
-            background: "#0d1422",
-            boxShadow: "0 -4px 16px rgba(0,0,0,0.4)",
+            gridTemplateColumns: `repeat(${visibleItems.length}, minmax(0, 1fr))`,
           }}
         >
-          {items.map(({ to, label, icon: Icon }) => {
+          {visibleItems.map(({ to, label, icon: Icon }) => {
             const active = to === "/" ? pathname === "/" : pathname.startsWith(to);
             const content = (
               <div className="flex flex-col items-center gap-1 py-1">
