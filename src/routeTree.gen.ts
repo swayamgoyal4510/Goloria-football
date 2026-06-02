@@ -11,11 +11,21 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TeamsRouteImport } from './routes/teams'
 import { Route as StatsRouteImport } from './routes/stats'
+import { Route as RecordsRouteImport } from './routes/records'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as MoreRouteImport } from './routes/more'
+import { Route as MomentsRouteImport } from './routes/moments'
+import { Route as GreatestFinalsRouteImport } from './routes/greatest-finals'
+import { Route as FavouriteTeamsRouteImport } from './routes/favourite-teams'
+import { Route as FavouritePlayersRouteImport } from './routes/favourite-players'
+import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as DynastiesRouteImport } from './routes/dynasties'
 import { Route as BracketRouteImport } from './routes/bracket'
+import { Route as BiggestUpsetsRouteImport } from './routes/biggest-upsets'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JourneyIndexRouteImport } from './routes/journey/index'
 import { Route as NewsArticleIdRouteImport } from './routes/news_.$articleId'
+import { Route as MomentsMomentIdRouteImport } from './routes/moments_.$momentId'
 import { Route as JourneyYearRouteImport } from './routes/journey/$year'
 
 const TeamsRoute = TeamsRouteImport.update({
@@ -28,14 +38,59 @@ const StatsRoute = StatsRouteImport.update({
   path: '/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecordsRoute = RecordsRouteImport.update({
+  id: '/records',
+  path: '/records',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NewsRoute = NewsRouteImport.update({
   id: '/news',
   path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MoreRoute = MoreRouteImport.update({
+  id: '/more',
+  path: '/more',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MomentsRoute = MomentsRouteImport.update({
+  id: '/moments',
+  path: '/moments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GreatestFinalsRoute = GreatestFinalsRouteImport.update({
+  id: '/greatest-finals',
+  path: '/greatest-finals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavouriteTeamsRoute = FavouriteTeamsRouteImport.update({
+  id: '/favourite-teams',
+  path: '/favourite-teams',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavouritePlayersRoute = FavouritePlayersRouteImport.update({
+  id: '/favourite-players',
+  path: '/favourite-players',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DynastiesRoute = DynastiesRouteImport.update({
+  id: '/dynasties',
+  path: '/dynasties',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BracketRoute = BracketRouteImport.update({
   id: '/bracket',
   path: '/bracket',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BiggestUpsetsRoute = BiggestUpsetsRouteImport.update({
+  id: '/biggest-upsets',
+  path: '/biggest-upsets',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +108,11 @@ const NewsArticleIdRoute = NewsArticleIdRouteImport.update({
   path: '/news/$articleId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MomentsMomentIdRoute = MomentsMomentIdRouteImport.update({
+  id: '/moments_/$momentId',
+  path: '/moments/$momentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JourneyYearRoute = JourneyYearRouteImport.update({
   id: '/journey/$year',
   path: '/journey/$year',
@@ -61,32 +121,62 @@ const JourneyYearRoute = JourneyYearRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/biggest-upsets': typeof BiggestUpsetsRoute
   '/bracket': typeof BracketRoute
+  '/dynasties': typeof DynastiesRoute
+  '/explore': typeof ExploreRoute
+  '/favourite-players': typeof FavouritePlayersRoute
+  '/favourite-teams': typeof FavouriteTeamsRoute
+  '/greatest-finals': typeof GreatestFinalsRoute
+  '/moments': typeof MomentsRoute
+  '/more': typeof MoreRoute
   '/news': typeof NewsRoute
+  '/records': typeof RecordsRoute
   '/stats': typeof StatsRoute
   '/teams': typeof TeamsRoute
   '/journey/$year': typeof JourneyYearRoute
+  '/moments/$momentId': typeof MomentsMomentIdRoute
   '/news/$articleId': typeof NewsArticleIdRoute
   '/journey/': typeof JourneyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/biggest-upsets': typeof BiggestUpsetsRoute
   '/bracket': typeof BracketRoute
+  '/dynasties': typeof DynastiesRoute
+  '/explore': typeof ExploreRoute
+  '/favourite-players': typeof FavouritePlayersRoute
+  '/favourite-teams': typeof FavouriteTeamsRoute
+  '/greatest-finals': typeof GreatestFinalsRoute
+  '/moments': typeof MomentsRoute
+  '/more': typeof MoreRoute
   '/news': typeof NewsRoute
+  '/records': typeof RecordsRoute
   '/stats': typeof StatsRoute
   '/teams': typeof TeamsRoute
   '/journey/$year': typeof JourneyYearRoute
+  '/moments/$momentId': typeof MomentsMomentIdRoute
   '/news/$articleId': typeof NewsArticleIdRoute
   '/journey': typeof JourneyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/biggest-upsets': typeof BiggestUpsetsRoute
   '/bracket': typeof BracketRoute
+  '/dynasties': typeof DynastiesRoute
+  '/explore': typeof ExploreRoute
+  '/favourite-players': typeof FavouritePlayersRoute
+  '/favourite-teams': typeof FavouriteTeamsRoute
+  '/greatest-finals': typeof GreatestFinalsRoute
+  '/moments': typeof MomentsRoute
+  '/more': typeof MoreRoute
   '/news': typeof NewsRoute
+  '/records': typeof RecordsRoute
   '/stats': typeof StatsRoute
   '/teams': typeof TeamsRoute
   '/journey/$year': typeof JourneyYearRoute
+  '/moments_/$momentId': typeof MomentsMomentIdRoute
   '/news_/$articleId': typeof NewsArticleIdRoute
   '/journey/': typeof JourneyIndexRoute
 }
@@ -94,42 +184,82 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/biggest-upsets'
     | '/bracket'
+    | '/dynasties'
+    | '/explore'
+    | '/favourite-players'
+    | '/favourite-teams'
+    | '/greatest-finals'
+    | '/moments'
+    | '/more'
     | '/news'
+    | '/records'
     | '/stats'
     | '/teams'
     | '/journey/$year'
+    | '/moments/$momentId'
     | '/news/$articleId'
     | '/journey/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/biggest-upsets'
     | '/bracket'
+    | '/dynasties'
+    | '/explore'
+    | '/favourite-players'
+    | '/favourite-teams'
+    | '/greatest-finals'
+    | '/moments'
+    | '/more'
     | '/news'
+    | '/records'
     | '/stats'
     | '/teams'
     | '/journey/$year'
+    | '/moments/$momentId'
     | '/news/$articleId'
     | '/journey'
   id:
     | '__root__'
     | '/'
+    | '/biggest-upsets'
     | '/bracket'
+    | '/dynasties'
+    | '/explore'
+    | '/favourite-players'
+    | '/favourite-teams'
+    | '/greatest-finals'
+    | '/moments'
+    | '/more'
     | '/news'
+    | '/records'
     | '/stats'
     | '/teams'
     | '/journey/$year'
+    | '/moments_/$momentId'
     | '/news_/$articleId'
     | '/journey/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BiggestUpsetsRoute: typeof BiggestUpsetsRoute
   BracketRoute: typeof BracketRoute
+  DynastiesRoute: typeof DynastiesRoute
+  ExploreRoute: typeof ExploreRoute
+  FavouritePlayersRoute: typeof FavouritePlayersRoute
+  FavouriteTeamsRoute: typeof FavouriteTeamsRoute
+  GreatestFinalsRoute: typeof GreatestFinalsRoute
+  MomentsRoute: typeof MomentsRoute
+  MoreRoute: typeof MoreRoute
   NewsRoute: typeof NewsRoute
+  RecordsRoute: typeof RecordsRoute
   StatsRoute: typeof StatsRoute
   TeamsRoute: typeof TeamsRoute
   JourneyYearRoute: typeof JourneyYearRoute
+  MomentsMomentIdRoute: typeof MomentsMomentIdRoute
   NewsArticleIdRoute: typeof NewsArticleIdRoute
   JourneyIndexRoute: typeof JourneyIndexRoute
 }
@@ -150,6 +280,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/records': {
+      id: '/records'
+      path: '/records'
+      fullPath: '/records'
+      preLoaderRoute: typeof RecordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/news': {
       id: '/news'
       path: '/news'
@@ -157,11 +294,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/more': {
+      id: '/more'
+      path: '/more'
+      fullPath: '/more'
+      preLoaderRoute: typeof MoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/moments': {
+      id: '/moments'
+      path: '/moments'
+      fullPath: '/moments'
+      preLoaderRoute: typeof MomentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/greatest-finals': {
+      id: '/greatest-finals'
+      path: '/greatest-finals'
+      fullPath: '/greatest-finals'
+      preLoaderRoute: typeof GreatestFinalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favourite-teams': {
+      id: '/favourite-teams'
+      path: '/favourite-teams'
+      fullPath: '/favourite-teams'
+      preLoaderRoute: typeof FavouriteTeamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favourite-players': {
+      id: '/favourite-players'
+      path: '/favourite-players'
+      fullPath: '/favourite-players'
+      preLoaderRoute: typeof FavouritePlayersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dynasties': {
+      id: '/dynasties'
+      path: '/dynasties'
+      fullPath: '/dynasties'
+      preLoaderRoute: typeof DynastiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/bracket': {
       id: '/bracket'
       path: '/bracket'
       fullPath: '/bracket'
       preLoaderRoute: typeof BracketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/biggest-upsets': {
+      id: '/biggest-upsets'
+      path: '/biggest-upsets'
+      fullPath: '/biggest-upsets'
+      preLoaderRoute: typeof BiggestUpsetsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -185,6 +378,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsArticleIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/moments_/$momentId': {
+      id: '/moments_/$momentId'
+      path: '/moments/$momentId'
+      fullPath: '/moments/$momentId'
+      preLoaderRoute: typeof MomentsMomentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journey/$year': {
       id: '/journey/$year'
       path: '/journey/$year'
@@ -197,11 +397,21 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BiggestUpsetsRoute: BiggestUpsetsRoute,
   BracketRoute: BracketRoute,
+  DynastiesRoute: DynastiesRoute,
+  ExploreRoute: ExploreRoute,
+  FavouritePlayersRoute: FavouritePlayersRoute,
+  FavouriteTeamsRoute: FavouriteTeamsRoute,
+  GreatestFinalsRoute: GreatestFinalsRoute,
+  MomentsRoute: MomentsRoute,
+  MoreRoute: MoreRoute,
   NewsRoute: NewsRoute,
+  RecordsRoute: RecordsRoute,
   StatsRoute: StatsRoute,
   TeamsRoute: TeamsRoute,
   JourneyYearRoute: JourneyYearRoute,
+  MomentsMomentIdRoute: MomentsMomentIdRoute,
   NewsArticleIdRoute: NewsArticleIdRoute,
   JourneyIndexRoute: JourneyIndexRoute,
 }
