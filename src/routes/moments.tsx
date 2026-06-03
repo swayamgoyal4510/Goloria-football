@@ -26,21 +26,21 @@ function MomentsHub() {
             key={moment.id}
             to="/moments/$momentId"
             params={{ momentId: moment.id }}
-            className="group relative overflow-hidden rounded-2xl bg-[var(--card)] border border-white/5 h-[90px] w-full flex items-end"
+            className="group relative overflow-hidden rounded-2xl bg-[var(--card)] border border-border-subtle h-[90px] w-full flex items-end"
           >
             <img 
               src={moment.image} 
               alt={moment.title}
-              className="absolute inset-0 h-full w-full object-cover opacity-60 transition-opacity duration-300 group-hover:opacity-80"
+              className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent z-10" />
             <div className="relative z-20 p-4 w-full flex justify-between items-center">
               <div>
-                <div className="text-lg font-bold text-white mb-0.5 leading-tight">{moment.title}</div>
+                <div className="text-lg font-bold text-foreground mb-0.5 leading-tight">{moment.title}</div>
                 <div className="text-[12px] font-semibold text-muted-foreground">{moment.year}</div>
               </div>
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 backdrop-blur-md transition-colors group-hover:bg-white/20 border border-white/10">
-                <ChevronRight className="h-4 w-4 text-white" />
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-hover-strong backdrop-blur-md transition-colors group-hover:bg-hover-strong border border-border-subtle">
+                <ChevronRight className="h-4 w-4 text-foreground" />
               </div>
             </div>
           </Link>

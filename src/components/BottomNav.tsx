@@ -19,7 +19,7 @@ export function BottomNav() {
     <nav className="fixed bottom-0 inset-x-0 z-50">
       <div className="mx-auto max-w-[480px] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div
-          className="grid rounded-2xl border border-[#38383A] px-2 py-2 backdrop-blur-xl bg-[#1C1C1E]/80"
+          className="grid rounded-2xl border border-border px-2 py-2 backdrop-blur-xl bg-[#1C1C1E]/80"
           style={{
             gridTemplateColumns: `repeat(${visibleItems.length}, minmax(0, 1fr))`,
           }}
@@ -31,14 +31,14 @@ export function BottomNav() {
                 <Icon
                   className={cn(
                     "h-5 w-5 transition-colors",
-                    active ? "text-[var(--gold)]" : "text-muted-foreground",
+                    active ? "text-foreground" : "text-muted-foreground",
                   )}
                   strokeWidth={active ? 2.4 : 1.8}
                 />
                 <span
                   className={cn(
                     "text-xs font-medium tracking-wide",
-                    active ? "text-[var(--gold)]" : "text-muted-foreground",
+                    active ? "text-foreground" : "text-muted-foreground",
                   )}
                 >
                   {label}

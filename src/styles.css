@@ -1,4 +1,4 @@
-@import "tailwindcss" source(none);
+@import "tailwindcss";
 @source "../src";
 @import "tw-animate-css";
 
@@ -34,33 +34,68 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-hover: var(--hover);
+  --color-hover-strong: var(--hover-strong);
 }
 
 :root {
+  /* Light Theme (Default, iOS matched) */
   --radius: 0.75rem;
-  --background: #000000;
+  --background: #F2F2F7;
+  --foreground: #000000;
+  --card: #FFFFFF;
+  --card-2: #F2F2F7;
+  --card-foreground: #000000;
+  --popover: #FFFFFF;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E5E5EA;
+  --secondary-foreground: #8E8E93;
+  --muted: #E5E5EA;
+  --muted-foreground: #6E6E73;
+  --accent: #E5E5EA;
+  --accent-foreground: #000000;
+  --gold: #1C1C1E;
+  --destructive: #FF3B30;
+  --destructive-foreground: #FFFFFF;
+  --border: #D1D1D6;
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --input: #E5E5EA;
+  --ring: #C7C7CC;
+  --hover: rgba(0, 0, 0, 0.05);
+  --hover-strong: rgba(0, 0, 0, 0.1);
+}
+
+.dark {
+  /* Dark Theme */
+  --background: #111111;
   --foreground: #FFFFFF;
   --card: #1C1C1E;
   --card-2: #2C2C2E;
   --card-foreground: #FFFFFF;
-  --popover: #1C1C1E;
+  --popover: #2C2C2E;
   --popover-foreground: #FFFFFF;
   --primary: #FFFFFF;
   --primary-foreground: #000000;
   --secondary: #1C1C1E;
   --secondary-foreground: #8E8E93;
   --muted: #1C1C1E;
-  --muted-foreground: #8E8E93;
+  --muted-foreground: rgba(255, 255, 255, 0.4);
   --accent: #2C2C2E;
   --accent-foreground: #FFFFFF;
-  --gold: #FFFFFF;
+  --gold: #D4AF37;
   --destructive: #FF453A;
   --destructive-foreground: #FFFFFF;
   --border: #38383A;
+  --border-subtle: rgba(255, 255, 255, 0.05);
   --input: #2C2C2E;
   --ring: #48484A;
+  --hover: rgba(255, 255, 255, 0.05);
+  --hover-strong: rgba(255, 255, 255, 0.1);
 }
 
 @layer base {
@@ -68,6 +103,14 @@
     border-color: var(--color-border);
     /* Faster, snappier tap response */
     -webkit-tap-highlight-color: transparent;
+    /* Hide scrollbars globally */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  ::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
   html,
   body {

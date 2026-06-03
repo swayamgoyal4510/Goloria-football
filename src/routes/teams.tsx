@@ -59,7 +59,7 @@ function GroupsPage() {
                 className={
                   "shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors " +
                   (isActive
-                    ? "bg-[var(--gold)] text-[var(--primary-foreground)]"
+                    ? "bg-foreground text-background text-[var(--primary-foreground)]"
                     : "bg-[var(--card-2)] text-muted-foreground")
                 }
               >
@@ -81,7 +81,7 @@ function GroupsPage() {
       </div>
 
       <div className="mb-3 flex items-center gap-2">
-        <Star className="h-4 w-4 text-[var(--gold)]" />
+        <Star className="h-4 w-4 text-foreground" />
         <h2 className="text-lg font-bold">
           {activeGroup ? formatGroup(activeGroup.group) : "Group Standings"}
         </h2>
@@ -104,9 +104,9 @@ function GroupsPage() {
                 className={
                   "flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold " +
                   (row.position <= 2
-                    ? "bg-[var(--gold)] text-[var(--primary-foreground)]"
+                    ? "bg-foreground text-background text-[var(--primary-foreground)]"
                     : row.position === 3
-                      ? "bg-[var(--gold)]/15 text-[var(--gold)]"
+                      ? "bg-[var(--gold)]/15 text-foreground"
                       : "bg-black/30 text-muted-foreground")
                 }
               >
@@ -120,12 +120,12 @@ function GroupsPage() {
                 </p>
               </div>
               <div className="text-right">
-                <div className="text-lg font-bold text-[var(--gold)]">{row.points}</div>
+                <div className="text-lg font-bold text-foreground">{row.points}</div>
                 <div className="text-[10px] text-muted-foreground">PTS</div>
               </div>
             </div>
 
-            <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/5 pt-3">
+            <div className="mt-3 grid grid-cols-3 gap-2 border-t border-border-subtle pt-3">
               <Stat label="GF" value={row.goalsFor} />
               <Stat label="GA" value={row.goalsAgainst} />
               <Stat
@@ -135,7 +135,7 @@ function GroupsPage() {
             </div>
 
             {row.form && (
-              <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-3">
+              <div className="mt-3 flex items-center justify-between border-t border-border-subtle pt-3">
                 <span className="text-xs text-muted-foreground">Last 5</span>
                 <div className="flex gap-1.5">
                   {row.form.split(",").slice(-5).map((f, i) => {
@@ -146,9 +146,9 @@ function GroupsPage() {
                         className={
                           "flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold " +
                           (t === "W"
-                            ? "bg-[var(--gold)]/20 text-[var(--gold)]"
+                            ? "bg-[var(--gold)]/20 text-foreground"
                             : t === "D"
-                              ? "bg-white/10 text-muted-foreground"
+                              ? "bg-hover-strong text-muted-foreground"
                               : "bg-red-500/20 text-red-400")
                         }
                       >
@@ -169,7 +169,7 @@ function GroupsPage() {
 function Stat({ label, value }: { label: string; value: number | string }) {
   return (
     <div className="rounded-xl bg-black/20 p-2 text-center">
-      <div className="text-sm font-bold text-[var(--gold)]">{value}</div>
+      <div className="text-sm font-bold text-foreground">{value}</div>
       <div className="text-[10px] text-muted-foreground">{label}</div>
     </div>
   );

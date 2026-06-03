@@ -1,0 +1,1515 @@
+[
+  {
+    "id": "messi",
+    "name": "Lionel Messi",
+    "country": "Argentina",
+    "position": "Forward",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/250px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+    "isMajor": true
+  },
+  {
+    "id": "ronaldo",
+    "name": "Cristiano Ronaldo",
+    "country": "Portugal",
+    "position": "Forward",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis%2C_September_2023_%28cropped%29.jpg/250px-Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis%2C_September_2023_%28cropped%29.jpg",
+    "isMajor": true
+  },
+  {
+    "id": "maradona",
+    "name": "Diego Maradona",
+    "country": "Argentina",
+    "position": "Midfielder",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "pele",
+    "name": "Pelé",
+    "country": "Brazil",
+    "position": "Forward",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "zidane",
+    "name": "Zinedine Zidane",
+    "country": "France",
+    "position": "Midfielder",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "ronaldinho",
+    "name": "Ronaldinho",
+    "country": "Brazil",
+    "position": "Midfielder",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "iniesta",
+    "name": "Andrés Iniesta",
+    "country": "Spain",
+    "position": "Midfielder",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "xavi",
+    "name": "Xavi",
+    "country": "Spain",
+    "position": "Midfielder",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "modric",
+    "name": "Luka Modrić",
+    "country": "Croatia",
+    "position": "Midfielder",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "mbappe",
+    "name": "Kylian Mbappé",
+    "country": "France",
+    "position": "Forward",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "neymar",
+    "name": "Neymar",
+    "country": "Brazil",
+    "position": "Forward",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Neymar_Jr._with_Al_Hilal%2C_3_October_2023_-_03_%28cropped%29.jpg/250px-Neymar_Jr._with_Al_Hilal%2C_3_October_2023_-_03_%28cropped%29.jpg",
+    "isMajor": true
+  },
+  {
+    "id": "klose",
+    "name": "Miroslav Klose",
+    "country": "Germany",
+    "position": "Forward",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": "/images/players/miroslav_klose.webp",
+    "isMajor": true
+  },
+  {
+    "id": "muller",
+    "name": "Gerd Müller",
+    "country": "Germany",
+    "position": "Forward",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "cruyff",
+    "name": "Johan Cruyff",
+    "country": "Netherlands",
+    "position": "Forward",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "beckenbauer",
+    "name": "Franz Beckenbauer",
+    "country": "Germany",
+    "position": "Defender",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "ronaldo9",
+    "name": "Ronaldo Nazário",
+    "country": "Brazil",
+    "position": "Forward",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "baggio",
+    "name": "Roberto Baggio",
+    "country": "Italy",
+    "position": "Forward",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "buffon",
+    "name": "Gianluigi Buffon",
+    "country": "Italy",
+    "position": "Goalkeeper",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "casillas",
+    "name": "Iker Casillas",
+    "country": "Spain",
+    "position": "Goalkeeper",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "yashin",
+    "name": "Lev Yashin",
+    "country": "Soviet Union",
+    "position": "Goalkeeper",
+    "era": "2000s",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": true
+  },
+  {
+    "id": "romario",
+    "name": "Romário",
+    "country": "Brazil",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "rivaldo",
+    "name": "Rivaldo",
+    "country": "Brazil",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "cafu",
+    "name": "Cafu",
+    "country": "Brazil",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "roberto-carlos",
+    "name": "Roberto Carlos",
+    "country": "Brazil",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "kahn",
+    "name": "Oliver Kahn",
+    "country": "Germany",
+    "position": "Goalkeeper",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "matthaus",
+    "name": "Lothar Matthäus",
+    "country": "Germany",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "lahm",
+    "name": "Philipp Lahm",
+    "country": "Germany",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "schweinsteiger",
+    "name": "Bastian Schweinsteiger",
+    "country": "Germany",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "muller-t",
+    "name": "Thomas Müller",
+    "country": "Germany",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "neur",
+    "name": "Manuel Neuer",
+    "country": "Germany",
+    "position": "Goalkeeper",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "villa",
+    "name": "David Villa",
+    "country": "Spain",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "torres",
+    "name": "Fernando Torres",
+    "country": "Spain",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "puyol",
+    "name": "Carles Puyol",
+    "country": "Spain",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "ramos",
+    "name": "Sergio Ramos",
+    "country": "Spain",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "henry",
+    "name": "Thierry Henry",
+    "country": "France",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "platini",
+    "name": "Michel Platini",
+    "country": "France",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "deschamps",
+    "name": "Didier Deschamps",
+    "country": "France",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "griezmann",
+    "name": "Antoine Griezmann",
+    "country": "France",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "loris",
+    "name": "Hugo Lloris",
+    "country": "France",
+    "position": "Goalkeeper",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "maldini",
+    "name": "Paolo Maldini",
+    "country": "Italy",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "cannavaro",
+    "name": "Fabio Cannavaro",
+    "country": "Italy",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "pirlo",
+    "name": "Andrea Pirlo",
+    "country": "Italy",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "del-piero",
+    "name": "Alessandro Del Piero",
+    "country": "Italy",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "rooney",
+    "name": "Wayne Rooney",
+    "country": "England",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "kane",
+    "name": "Harry Kane",
+    "country": "England",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "gerrard",
+    "name": "Steven Gerrard",
+    "country": "England",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "lampard",
+    "name": "Frank Lampard",
+    "country": "England",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "beckham",
+    "name": "David Beckham",
+    "country": "England",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "lineker",
+    "name": "Gary Lineker",
+    "country": "England",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "banks",
+    "name": "Gordon Banks",
+    "country": "England",
+    "position": "Goalkeeper",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "moore",
+    "name": "Bobby Moore",
+    "country": "England",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "charlton",
+    "name": "Bobby Charlton",
+    "country": "England",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "kempes",
+    "name": "Mario Kempes",
+    "country": "Argentina",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "batistuta",
+    "name": "Gabriel Batistuta",
+    "country": "Argentina",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "dimaria",
+    "name": "Ángel Di María",
+    "country": "Argentina",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "zanetti",
+    "name": "Javier Zanetti",
+    "country": "Argentina",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "forlan",
+    "name": "Diego Forlán",
+    "country": "Uruguay",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "suarez",
+    "name": "Luis Suárez",
+    "country": "Uruguay",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "cavani",
+    "name": "Edinson Cavani",
+    "country": "Uruguay",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "sneijder",
+    "name": "Wesley Sneijder",
+    "country": "Netherlands",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "robben",
+    "name": "Arjen Robben",
+    "country": "Netherlands",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "van-persie",
+    "name": "Robin van Persie",
+    "country": "Netherlands",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "van-basten",
+    "name": "Marco van Basten",
+    "country": "Netherlands",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "gullit",
+    "name": "Ruud Gullit",
+    "country": "Netherlands",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "figo",
+    "name": "Luís Figo",
+    "country": "Portugal",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "eusebio",
+    "name": "Eusébio",
+    "country": "Portugal",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "pepe",
+    "name": "Pepe",
+    "country": "Portugal",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "de-bruyne",
+    "name": "Kevin De Bruyne",
+    "country": "Belgium",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "hazard",
+    "name": "Eden Hazard",
+    "country": "Belgium",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "courtois",
+    "name": "Thibaut Courtois",
+    "country": "Belgium",
+    "position": "Goalkeeper",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "lukaku",
+    "name": "Romelu Lukaku",
+    "country": "Belgium",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "lewandowski",
+    "name": "Robert Lewandowski",
+    "country": "Poland",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "ibrahimovic",
+    "name": "Zlatan Ibrahimović",
+    "country": "Sweden",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "haaland",
+    "name": "Erling Haaland",
+    "country": "Norway",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "bale",
+    "name": "Gareth Bale",
+    "country": "Wales",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "salah",
+    "name": "Mohamed Salah",
+    "country": "Egypt",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "mane",
+    "name": "Sadio Mané",
+    "country": "Senegal",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "drogba",
+    "name": "Didier Drogba",
+    "country": "Ivory Coast",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "eto",
+    "name": "Samuel Eto'o",
+    "country": "Cameroon",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "weah",
+    "name": "George Weah",
+    "country": "Liberia",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "milla",
+    "name": "Roger Milla",
+    "country": "Cameroon",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "pulisic",
+    "name": "Christian Pulisic",
+    "country": "United States",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "donovan",
+    "name": "Landon Donovan",
+    "country": "United States",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "dempsey",
+    "name": "Clint Dempsey",
+    "country": "United States",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "chicharito",
+    "name": "Javier Hernández",
+    "country": "Mexico",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "marquez",
+    "name": "Rafael Márquez",
+    "country": "Mexico",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "ochoa",
+    "name": "Guillermo Ochoa",
+    "country": "Mexico",
+    "position": "Goalkeeper",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "son",
+    "name": "Son Heung-min",
+    "country": "South Korea",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "park",
+    "name": "Park Ji-sung",
+    "country": "South Korea",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "honda",
+    "name": "Keisuke Honda",
+    "country": "Japan",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "nakata",
+    "name": "Hidetoshi Nakata",
+    "country": "Japan",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "cahill",
+    "name": "Tim Cahill",
+    "country": "Australia",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "kewell",
+    "name": "Harry Kewell",
+    "country": "Australia",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "valderrama",
+    "name": "Carlos Valderrama",
+    "country": "Colombia",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "james",
+    "name": "James Rodríguez",
+    "country": "Colombia",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "falcao",
+    "name": "Radamel Falcao",
+    "country": "Colombia",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "sanchez",
+    "name": "Alexis Sánchez",
+    "country": "Chile",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "vidal",
+    "name": "Arturo Vidal",
+    "country": "Chile",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "zamorano",
+    "name": "Iván Zamorano",
+    "country": "Chile",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "chilavert",
+    "name": "José Luis Chilavert",
+    "country": "Paraguay",
+    "position": "Goalkeeper",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "higuita",
+    "name": "René Higuita",
+    "country": "Colombia",
+    "position": "Goalkeeper",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "navas",
+    "name": "Keylor Navas",
+    "country": "Costa Rica",
+    "position": "Goalkeeper",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "davies",
+    "name": "Alphonso Davies",
+    "country": "Canada",
+    "position": "Defender",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "garrincha",
+    "name": "Garrincha",
+    "country": "Brazil",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      1958,
+      1962,
+      1966
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "jairzinho",
+    "name": "Jairzinho",
+    "country": "Brazil",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      1966,
+      1970,
+      1974
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "rossi",
+    "name": "Paolo Rossi",
+    "country": "Italy",
+    "position": "Forward",
+    "era": "Historic",
+    "worldCups": [
+      1978,
+      1982,
+      1986
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "dunga",
+    "name": "Dunga",
+    "country": "Brazil",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      1990,
+      1994,
+      1998
+    ],
+    "image": null,
+    "isMajor": false
+  },
+  {
+    "id": "busquets",
+    "name": "Sergio Busquets",
+    "country": "Spain",
+    "position": "Midfielder",
+    "era": "Historic",
+    "worldCups": [
+      2010,
+      2014,
+      2018,
+      2022
+    ],
+    "image": null,
+    "isMajor": false
+  }
+]

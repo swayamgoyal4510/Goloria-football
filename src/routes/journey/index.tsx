@@ -27,7 +27,7 @@ function JourneyHub() {
             key={j.id}
             to="/journey/$year"
             params={{ year: j.id }}
-            className="group relative block overflow-hidden rounded-3xl bg-[#111111] border border-white/5 aspect-[16/9] w-full transition-transform active:scale-[0.98]"
+            className="group relative block overflow-hidden rounded-3xl bg-[#111111] border border-border-subtle aspect-[16/9] w-full transition-transform active:scale-[0.98]"
           >
             <img 
               src={j.image} 
@@ -38,17 +38,17 @@ function JourneyHub() {
             
             <div className="relative z-20 flex h-full flex-col justify-between p-6">
               <div className="flex justify-between items-start">
-                <div className="text-[11px] font-bold tracking-widest text-white/70 uppercase rounded-full bg-black/40 backdrop-blur-md px-3 py-1 border border-white/10">
+                <div className="text-[11px] font-bold tracking-widest text-[#1C1C1E] dark:text-white/80 uppercase rounded-full bg-white/95 dark:bg-black/40 backdrop-blur-md px-3 py-1 border border-[#D1D1D6] dark:border-white/10 shadow-sm">
                   {j.host}
                 </div>
               </div>
               
               <div>
-                <div className="text-[13px] font-semibold tracking-wider text-[var(--gold)] mb-1">
+                <div className="text-[13px] font-semibold tracking-wider text-white/80 mb-1">
                   {j.year} CHAMPIONS
                 </div>
                 <h2 className="text-3xl font-bold text-white mb-2">{j.champion}</h2>
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white/80 group-hover:text-white transition-colors">
+                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white/70 group-hover:text-white transition-colors">
                   Relive the Journey
                   <ChevronRight className="h-4 w-4" />
                 </span>

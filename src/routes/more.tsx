@@ -1,6 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/PageShell";
 import { useLocalStorage } from "@/lib/useLocalStorage";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose
+} from "@/components/ui/dialog";
 import { 
   Crown, 
   ChevronRight, 
@@ -37,18 +45,18 @@ function ListItem({
   hideBorder?: boolean;
 }) {
   const content = (
-    <div className={`flex items-center px-4 py-3.5 transition-colors active:bg-white/5 ${!hideBorder ? 'border-b border-white/5' : ''}`}>
-      <div className="w-8 h-8 rounded-lg flex items-center justify-center mr-3 shrink-0 bg-white/5 text-white">
+    <div className={`flex items-center px-4 py-3.5 transition-colors active:bg-hover ${!hideBorder ? 'border-b border-border-subtle' : ''}`}>
+      <div className="w-8 h-8 rounded-lg flex items-center justify-center mr-3 shrink-0 bg-hover text-foreground">
         {icon}
       </div>
       <div className="flex-1">
-        <span className="text-[15px] font-medium text-white">{label}</span>
+        <span className="text-[15px] font-medium text-foreground">{label}</span>
       </div>
       {value && <span className="text-[15px] text-muted-foreground mr-2">{value}</span>}
       {isExternal ? (
-        <ExternalLink className="w-4 h-4 text-white/30 shrink-0" />
+        <ExternalLink className="w-4 h-4 text-muted-foreground shrink-0" />
       ) : (
-        <ChevronRight className="w-5 h-5 text-white/30 shrink-0" />
+        <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0" />
       )}
     </div>
   );
@@ -68,7 +76,7 @@ function ListSection({ title, children }: { title: string; children: React.React
   return (
     <section className="mb-8">
       <h3 className="mb-2.5 px-4 text-[13px] font-bold text-muted-foreground uppercase tracking-wider">{title}</h3>
-      <div className="bg-[#1C1C1E] rounded-3xl overflow-hidden border border-white/5">
+      <div className="bg-card rounded-3xl overflow-hidden border border-border-subtle">
         {children}
       </div>
     </section>
@@ -86,60 +94,76 @@ function MorePage() {
       <PageHeader title="More" subtitle="Settings & Subscriptions" hideSeasonSelector />
 
       {/* 1. PREMIUM SECTION */}
-      <section className="mb-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1A1A1C] to-[#0A0A0C] border border-[#D4AF37]/20">
-          {/* Subtle gold glow effect */}
-          <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="p-6 relative z-10">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
-                <Crown className="w-5 h-5 text-[#D4AF37]" />
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-white">Globe Trotters Premium</h2>
-                <p className="text-xs text-muted-foreground">Choose your experience</p>
+      <section className="mb-12">
+        <Dialog>
+          <DialogTrigger asChild>
+            <div role="button" tabIndex={0} className="relative overflow-hidden rounded-[24px] bg-card border border-border-subtle p-6 cursor-pointer hover:bg-hover transition-colors text-left outline-none">
+              <div className="absolute -top-12 -right-12 w-32 h-32 bg-foreground/5 rounded-full blur-2xl pointer-events-none" />
+              
+              <div className="relative z-10 flex flex-col gap-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-full bg-foreground/5 flex items-center justify-center shrink-0">
+                    <Crown className="w-6 h-6 text-foreground" />
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-black text-foreground tracking-tight">Goloria Premium</h2>
+                    <div className="text-sm font-semibold text-foreground mt-0.5">
+                      Ad-Free Experience
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="flex flex-col gap-1">
+                  <div className="text-2xl font-black text-foreground">
+                    ₹39<span className="text-base font-medium text-muted-foreground">/month</span>
+                  </div>
+                  <div className="text-sm font-semibold text-muted-foreground flex items-center gap-2">
+                    or ₹349/year 
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-foreground/5 text-foreground uppercase tracking-wider">Save 25%</span>
+                  </div>
+                </div>
+
+                <div className="w-full py-3.5 rounded-xl bg-foreground text-background font-bold text-sm flex items-center justify-center active:scale-[0.98] transition-transform shadow-sm">
+                  Upgrade
+                </div>
               </div>
             </div>
-
-            <div className="space-y-4">
-              {/* Basic Plan */}
-              <div className="bg-white/5 rounded-2xl p-4 border border-white/5">
-                <div className="flex justify-between items-start mb-2">
-                  <div className="font-semibold text-white">Basic</div>
-                  <div className="text-sm text-muted-foreground">Free</div>
-                </div>
-                <ul className="text-sm text-muted-foreground space-y-1">
-                  <li className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-white/30" />
-                    Ad-Free Experience
-                  </li>
-                </ul>
+          </DialogTrigger>
+          <DialogContent className="w-[calc(100%-32px)] max-w-sm rounded-[24px] sm:rounded-[24px] bg-popover border border-border-subtle p-6 text-foreground shadow-2xl">
+            <DialogHeader className="pt-2 pb-4">
+              <div className="flex items-center justify-center w-14 h-14 rounded-full bg-foreground/5 mx-auto mb-4">
+                <Crown className="w-7 h-7 text-foreground" />
               </div>
+              <DialogTitle className="text-2xl font-bold text-center text-foreground tracking-tight">Premium Plans</DialogTitle>
+              <p className="text-sm text-center text-muted-foreground mt-1 font-medium">Unlock an Ad-Free Experience</p>
+            </DialogHeader>
 
-              {/* Premium Plan */}
-              <div className="bg-[#D4AF37]/10 rounded-2xl p-4 border border-[#D4AF37]/20 relative overflow-hidden">
-                <div className="flex justify-between items-start mb-2">
-                  <div className="font-semibold text-[#D4AF37]">Premium</div>
-                  <div className="text-sm font-bold text-white">$4.99<span className="text-[10px] font-normal text-muted-foreground">/mo</span></div>
+            <div className="space-y-3 mt-2">
+              {/* Monthly Option */}
+              <button className="w-full bg-foreground/5 hover:bg-hover active:bg-hover-strong transition-colors rounded-2xl border border-border-subtle p-4 flex justify-between items-center text-left">
+                <span className="text-base font-semibold text-foreground">Monthly</span>
+                <span className="text-xl font-bold text-foreground">₹39<span className="text-xs font-medium text-muted-foreground ml-0.5">/month</span></span>
+              </button>
+
+              {/* Yearly Option (Highlighted) */}
+              <button className="w-full bg-foreground/5 hover:bg-hover active:bg-hover-strong transition-colors rounded-2xl border border-border-subtle p-4 flex justify-between items-center text-left">
+                <span className="text-base font-semibold text-foreground">Yearly</span>
+                <div className="flex flex-col items-end gap-1.5">
+                  <span className="text-xl font-bold text-foreground">₹349<span className="text-xs font-medium text-muted-foreground ml-0.5">/year</span></span>
+                  <span className="px-2 py-0.5 rounded-[6px] bg-foreground/10 text-[10px] font-bold text-foreground uppercase tracking-wider">Save 25%</span>
                 </div>
-                <ul className="text-sm text-[#D4AF37]/80 space-y-1 mb-4">
-                  <li className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/50" />
-                    Ad-Free Experience
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/50" />
-                    Exclusive Features (Coming Soon)
-                  </li>
-                </ul>
-                <button className="w-full py-2.5 rounded-xl bg-[#D4AF37] text-black font-bold text-sm active:scale-[0.98] transition-transform">
-                  Upgrade to Premium
+              </button>
+            </div>
+            
+            <div className="mt-8">
+              <DialogClose asChild>
+                <button className="w-full py-3.5 rounded-xl bg-hover-strong hover:bg-hover-strong text-foreground font-bold text-sm active:scale-[0.98] transition-all">
+                  Close
                 </button>
-              </div>
+              </DialogClose>
             </div>
-          </div>
-        </div>
+          </DialogContent>
+        </Dialog>
       </section>
 
       {/* 2. FAVOURITES */}
@@ -165,13 +189,13 @@ function MorePage() {
           icon={<Palette className="w-5 h-5" />} 
           label="Appearance" 
           value={appearance} 
-          onClick={() => alert("Appearance selection modal coming soon.")}
+          to="/appearance"
         />
         <ListItem 
           icon={<Globe className="w-5 h-5" />} 
           label="Language" 
           value={language} 
-          onClick={() => alert("Language selection modal coming soon.")}
+          to="/language"
           hideBorder 
         />
       </ListSection>
@@ -181,31 +205,31 @@ function MorePage() {
         <ListItem 
           icon={<Info className="w-5 h-5" />} 
           label="About" 
-          onClick={() => alert("Version 1.0.0")}
+          to="/about"
         />
         <ListItem 
           icon={<Bug className="w-5 h-5" />} 
           label="Report a Bug" 
-          onClick={() => alert("Bug reporter coming soon.")}
+          to="/report-bug"
         />
         <ListItem 
           icon={<MessageCircle className="w-5 h-5" />} 
           label="Contact Support" 
-          onClick={() => alert("Support channel coming soon.")}
+          to="/contact-support"
         />
         <ListItem 
           icon={<HelpCircle className="w-5 h-5" />} 
           label="FAQ" 
-          onClick={() => alert("FAQ coming soon.")}
+          to="/faq"
           hideBorder 
         />
       </ListSection>
 
       <div className="pb-10 pt-4 flex flex-col items-center justify-center text-center">
-        <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-3">
-          <Globe className="w-6 h-6 text-white/40" />
+        <div className="w-12 h-12 rounded-2xl bg-hover flex items-center justify-center mb-3">
+          <Globe className="w-6 h-6 text-muted-foreground" />
         </div>
-        <p className="text-xs text-muted-foreground font-medium">Globe Trotters Central</p>
+        <p className="text-xs text-muted-foreground font-medium">Goloria</p>
         <p className="text-[10px] text-muted-foreground/60 mt-1">Version 1.0.0</p>
       </div>
     </PageShell>

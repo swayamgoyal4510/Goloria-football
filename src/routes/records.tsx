@@ -9,7 +9,7 @@ export const Route = createFileRoute("/records")({
 const RECORD_CATEGORIES = [
   { id: "top-scorers", title: "Top Scorers", icon: <Award className="w-5 h-5" />, color: "text-amber-500", bg: "bg-amber-500/10" },
   { id: "most-assists", title: "Most Assists", icon: <Zap className="w-5 h-5" />, color: "text-blue-500", bg: "bg-blue-500/10" },
-  { id: "golden-ball", title: "Golden Ball Winners", icon: <Star className="w-5 h-5" />, color: "text-[var(--gold)]", bg: "bg-[var(--gold)]/10" },
+  { id: "golden-ball", title: "Golden Ball Winners", icon: <Star className="w-5 h-5" />, color: "text-foreground", bg: "bg-foreground/5" },
   { id: "golden-boot", title: "Golden Boot Winners", icon: <Trophy className="w-5 h-5" />, color: "text-orange-500", bg: "bg-orange-500/10" },
   { id: "golden-glove", title: "Golden Glove Winners", icon: <Shield className="w-5 h-5" />, color: "text-zinc-300", bg: "bg-zinc-500/10" },
   { id: "most-appearances", title: "Most Appearances", icon: <Clock className="w-5 h-5" />, color: "text-emerald-500", bg: "bg-emerald-500/10" },
@@ -17,30 +17,30 @@ const RECORD_CATEGORIES = [
   { id: "fastest-goals", title: "Fastest Goals", icon: <Zap className="w-5 h-5" />, color: "text-red-500", bg: "bg-red-500/10" },
   { id: "youngest-players", title: "Youngest Players", icon: <UserMinus className="w-5 h-5" />, color: "text-pink-500", bg: "bg-pink-500/10" },
   { id: "oldest-players", title: "Oldest Players", icon: <UserPlus className="w-5 h-5" />, color: "text-purple-500", bg: "bg-purple-500/10" },
-  { id: "most-titles", title: "Most World Cup Titles", icon: <Trophy className="w-5 h-5" />, color: "text-[var(--gold)]", bg: "bg-[var(--gold)]/10" },
+  { id: "most-titles", title: "Most World Cup Titles", icon: <Trophy className="w-5 h-5" />, color: "text-foreground", bg: "bg-foreground/5" },
 ];
 
 function RecordsHub() {
   return (
     <PageShell>
-      <PageHeader title="Records" subtitle="The history book of football" />
+      <PageHeader title="Records" subtitle="The history book of football" hideSeasonSelector backTo="/" />
       
-      <div className="bg-[#1C1C1E] rounded-3xl overflow-hidden mt-4 border border-white/5">
+      <div className="bg-card rounded-3xl overflow-hidden mt-4 border border-border-subtle">
         {RECORD_CATEGORIES.map((cat, idx) => (
           <Link
             key={cat.id}
-            to="/stats"
-            className={`flex items-center px-4 py-3.5 transition-colors active:bg-white/5 ${
-              idx !== RECORD_CATEGORIES.length - 1 ? 'border-b border-white/5' : ''
+            to="/records"
+            className={`flex items-center px-4 py-3.5 transition-colors active:bg-hover ${
+              idx !== RECORD_CATEGORIES.length - 1 ? 'border-b border-border-subtle' : ''
             }`}
           >
             <div className={`w-8 h-8 rounded-lg flex items-center justify-center mr-4 shrink-0 ${cat.bg} ${cat.color}`}>
               {cat.icon}
             </div>
             <div className="flex-1">
-              <span className="text-[15px] font-medium text-white">{cat.title}</span>
+              <span className="text-[15px] font-medium text-foreground">{cat.title}</span>
             </div>
-            <ChevronRight className="w-5 h-5 text-white/30 shrink-0" />
+            <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0" />
           </Link>
         ))}
       </div>

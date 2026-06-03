@@ -2,7 +2,7 @@ import { memo, type ReactNode, useState } from "react";
 import { BottomNav } from "./BottomNav";
 import { useSearch, useNavigate } from "@tanstack/react-router";
 import { Drawer } from "vaul";
-import { ChevronDown, CalendarDays } from "lucide-react";
+import { ChevronDown, CalendarDays, ChevronLeft } from "lucide-react";
 
 import { getFlagUrl } from "@/lib/flag-mapper";
 
@@ -27,15 +27,15 @@ export function SeasonSelector() {
   return (
     <Drawer.Root open={open} onOpenChange={setOpen}>
       <Drawer.Trigger asChild>
-        <button className="flex items-center gap-1.5 rounded-full bg-[var(--card-2)] px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-white/10 active:scale-95">
-          <CalendarDays className="h-3.5 w-3.5 text-[var(--gold)]" />
+        <button className="flex items-center gap-1.5 rounded-full bg-[var(--card-2)] px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-hover-strong active:scale-95">
+          <CalendarDays className="h-3.5 w-3.5 text-foreground" />
           <span>{activeLabel}</span>
           <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
         </button>
       </Drawer.Trigger>
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
-        <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mt-24 flex h-[80vh] flex-col rounded-t-[32px] border-t border-[#38383A] bg-[#1C1C1E]">
+        <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mt-24 flex h-[80vh] flex-col rounded-t-[32px] border-t border-border bg-card">
           <div className="mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-white/20" />
           <div className="flex flex-1 flex-col overflow-y-auto px-6 py-6 pb-12 no-scrollbar">
             <Drawer.Title className="mb-6 text-xl font-bold tracking-tight">
@@ -58,13 +58,13 @@ export function SeasonSelector() {
                     className={
                       "flex w-full items-center justify-between rounded-2xl px-5 py-4 font-semibold transition-all " +
                       (isActive
-                        ? "bg-[var(--gold)]/10 text-[var(--gold)] ring-1 ring-[var(--gold)]/40"
-                        : "bg-[var(--card-2)] text-foreground hover:bg-white/10")
+                        ? "bg-foreground/5 text-foreground ring-1 ring-gold/40"
+                        : "bg-[var(--card-2)] text-foreground hover:bg-hover-strong")
                     }
                   >
                     <span>World Cup {s.label}</span>
                     {isActive && (
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--gold)] text-black text-xs">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-foreground text-background text-primary-foreground text-xs">
                         ✓
                       </span>
                     )}
@@ -82,7 +82,7 @@ export function SeasonSelector() {
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto max-w-[480px] px-5 pt-8 pb-32">{children}</div>
+      <div className="mx-auto max-w-[480px] px-5 pt-5 pb-20">{children}</div>
       <BottomNav />
     </div>
   );
@@ -92,21 +92,34 @@ export function PageHeader({
   title,
   subtitle,
   hideSeasonSelector = false,
+  backTo,
 }: {
   title: string;
   subtitle?: string;
   hideSeasonSelector?: boolean;
+  backTo?: string;
 }) {
+  const navigate = useNavigate();
+
   return (
     <header className="mb-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="block h-7 w-1 rounded-full bg-[var(--gold)]" />
+          {backTo ? (
+            <button
+              onClick={() => navigate({ to: backTo })}
+              className="mr-1 flex h-8 w-8 items-center justify-center rounded-full bg-hover transition-colors hover:bg-hover-strong active:scale-95 shrink-0"
+            >
+              <ChevronLeft className="h-5 w-5 text-foreground" />
+            </button>
+          ) : (
+            <span className="block h-7 w-1 shrink-0 rounded-full bg-foreground text-background" />
+          )}
           <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         </div>
         {!hideSeasonSelector && <SeasonSelector />}
       </div>
-      {subtitle && <p className="mt-1.5 ml-4 text-xs text-muted-foreground">{subtitle}</p>}
+      {subtitle && <p className={`mt-1.5 text-xs text-muted-foreground ${backTo ? 'ml-12' : 'ml-4'}`}>{subtitle}</p>}
     </header>
   );
 }
@@ -131,13 +144,13 @@ export const Flag = memo(function Flag({
 }) {
   const label = (code || "?").slice(0, 3).toUpperCase();
   const flagUrl = getFlagUrl(label);
-  
+
   if (flagUrl) {
     return (
-      <img 
-        src={flagUrl} 
-        alt={label} 
-        className={"h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-white/10 " + className} 
+      <img
+        src={flagUrl}
+        alt={label}
+        className={"h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-border-subtle " + className}
       />
     );
   }
@@ -148,7 +161,7 @@ export const Flag = memo(function Flag({
     <div
       aria-label={label}
       className={
-        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold tracking-wider text-[var(--gold)] ring-1 ring-[var(--gold)]/25 " +
+        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold tracking-wider text-foreground ring-1 ring-gold/25 " +
         className
       }
       style={{ background: bg }}
@@ -161,7 +174,7 @@ export const Flag = memo(function Flag({
 export function LoadingBlock({ label = "Loading…" }: { label?: string }) {
   return (
     <div className="glass-card flex items-center justify-center rounded-2xl p-8 text-sm text-muted-foreground">
-      <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-[var(--gold)]" />
+      <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-foreground text-background" />
       {label}
     </div>
   );
@@ -170,7 +183,7 @@ export function LoadingBlock({ label = "Loading…" }: { label?: string }) {
 export function ErrorBlock({ message }: { message: string }) {
   return (
     <div className="glass-card rounded-2xl p-5 text-sm text-muted-foreground">
-      <div className="mb-1 font-semibold text-[var(--gold)]">Couldn't load live data</div>
+      <div className="mb-1 font-semibold text-foreground">Couldn't load live data</div>
       <div className="text-xs">{message}</div>
     </div>
   );

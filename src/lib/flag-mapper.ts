@@ -71,13 +71,22 @@ export const TLA_TO_ISO: Record<string, string> = {
   PAR: "py",
   BFA: "bf",
   EGY: "eg",
+  IND: "in",
+  PAK: "pk",
+  BGD: "bd",
+  BAN: "bd",
+  IDN: "id",
+  VIE: "vn",
+  VNM: "vn",
+  THA: "th",
+  IRQ: "iq",
+  UAE: "ae",
+  ARE: "ae",
+  UZB: "uz",
 };
 
-/**
- * Returns the flagcdn url for a given FIFA TLA (3 letter code).
- */
 export function getFlagUrl(tla: string): string | null {
   const iso = TLA_TO_ISO[tla?.toUpperCase()];
   if (!iso) return null;
-  return `https://flagcdn.com/${iso}.svg`;
+  return `/images/flags/${iso}.svg`;
 }

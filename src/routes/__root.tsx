@@ -7,6 +7,8 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { useLocalStorage } from "@/lib/useLocalStorage";
 
 import appCss from "../styles.css?url";
 
@@ -114,6 +116,29 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                var appearance = localStorage.getItem('appearance');
+                if (appearance) appearance = JSON.parse(appearance);
+                
+                var isDark = false;
+                if (appearance === 'System' || !appearance) {
+                  isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                } else if (appearance === 'Dark') {
+                  isDark = true;
+                }
+                
+                if (isDark) {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
       </head>
       <body>
         {children}
@@ -125,6 +150,22 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [appearance] = useLocalStorage<string>("appearance", "System");
+
+  useEffect(() => {
+    let isDark = false;
+    if (appearance === 'System' || !appearance) {
+      isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } else if (appearance === 'Dark') {
+      isDark = true;
+    }
+    
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [appearance]);
 
   return (
     <QueryClientProvider client={queryClient}>

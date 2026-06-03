@@ -46,7 +46,7 @@ function BracketPage() {
           const round = q.data!.byStage[stage] ?? [];
           return (
             <section key={stage}>
-              <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-[var(--gold)]">
+              <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-foreground">
                 <Trophy className="h-4 w-4" />
                 {formatStage(stage)}
               </h2>
@@ -54,7 +54,7 @@ function BracketPage() {
                 {round.map((m) => (
                   <article key={m.id} className="glass-card rounded-2xl p-4">
                     <MatchTeamsRow m={m} />
-                    <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-3 text-[11px] text-muted-foreground">
+                    <div className="mt-3 flex items-center justify-between border-t border-border-subtle pt-3 text-[11px] text-muted-foreground">
                       <span className="flex items-center gap-1">
                         <Clock className="h-3 w-3" />
                         {formatKickoff(m.utcDate)}
