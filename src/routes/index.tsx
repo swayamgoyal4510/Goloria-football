@@ -101,7 +101,7 @@ function Home() {
             <Trophy className="h-5 w-5 text-foreground" />
             <span className="text-[10px] font-medium text-muted-foreground text-center">Champions</span>
           </Link>
-          <Link to="/top-scorers" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
+          <Link to="/records/top-scorers" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
             <Star className="h-5 w-5 text-foreground" />
             <span className="text-[10px] font-medium text-muted-foreground text-center">Top Scorers</span>
           </Link>

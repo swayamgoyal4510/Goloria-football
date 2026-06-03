@@ -164,40 +164,106 @@ export const HOST_TIMELINE: HostEdition[] = [
   }
 ];
 
-export const ICONIC_STADIUMS = [
+export type StadiumKey = "maracana" | "azteca" | "wembley" | "lusail";
+
+export interface IconicStadium {
+  name: string;
+  location: string;
+  capacity: string;
+  hosted: string;
+  badge: string;
+  statYears: string;
+  gradient: string;
+  accentColor: string;
+  stadiumKey: StadiumKey;
+  description: string;
+  keyMoments: string[];
+  yearBuilt: number;
+}
+
+export const ICONIC_STADIUMS: IconicStadium[] = [
   {
     name: "Estádio do Maracanã",
     location: "Rio de Janeiro, Brazil",
     capacity: "78,838",
     hosted: "1950 & 2014 Finals",
-    description: "The spiritual home of Brazilian football. Held a record 199,854 spectators for the 1950 decider against Uruguay.",
-    image: "/images/stadiums/maracana.jpg"
+    badge: "🏆 2×",
+    statYears: "1950 & 2014",
+    gradient: "linear-gradient(135deg, #1a3a2a, #8B6914)",
+    accentColor: "#8B6914",
+    stadiumKey: "maracana",
+    description: "The spiritual home of Brazilian football. Held a record 199,854 spectators for the 1950 decider against Uruguay — a figure that will never be surpassed.",
+    keyMoments: [
+      "1950 — 199,854 fans witness the Maracanazo: Uruguay stun Brazil 2–1",
+      "1950 — Sets the all-time world record for football attendance",
+      "1970 — Pelé awarded a special gold medal at the post-tournament ceremony",
+      "2014 — Germany defeat Brazil 7–1 in the semi-final (Belo Horizonte), then lift the trophy here",
+      "2014 — Hosts the World Cup Final for the second time, 64 years apart"
+    ],
+    yearBuilt: 1950
   },
   {
     name: "Estadio Azteca",
     location: "Mexico City, Mexico",
     capacity: "87,523",
     hosted: "1970 & 1986 Finals",
-    description: "The only stadium to host two World Cup finals. Witnessed Pelé's triumph in 1970 and Maradona's 'Hand of God' in 1986.",
-    image: "/images/stadiums/azteca.jpg"
+    badge: "🏆 2×",
+    statYears: "1970 & 1986",
+    gradient: "linear-gradient(135deg, #1d3a1a, #6b1a0a)",
+    accentColor: "#6b1a0a",
+    stadiumKey: "azteca",
+    description: "The only stadium in history to have hosted two World Cup finals. Witnessed Pelé's triumph in 1970 and Maradona's Hand of God and Goal of the Century in 1986.",
+    keyMoments: [
+      "1970 — Brazil defeat Italy 4–1; Pelé lifts the Jules Rimet Trophy permanently",
+      "1986 — Maradona scores the 'Hand of God' and 'Goal of the Century' vs England",
+      "1986 — Argentina defeat West Germany 3–2 in the final",
+      "The only venue to host two separate World Cup finals",
+      "Altitude of 2,216m above sea level affects every match played here"
+    ],
+    yearBuilt: 1966
   },
   {
     name: "Wembley Stadium",
     location: "London, England",
     capacity: "90,000",
     hosted: "1966 Final",
-    description: "The iconic twin towers of the original Wembley saw Bobby Moore lift the Jules Rimet trophy for England.",
-    image: "/images/stadiums/wembley.jpg"
+    badge: "🏆 '66",
+    statYears: "1966",
+    gradient: "linear-gradient(135deg, #0e1a3a, #7a1020)",
+    accentColor: "#7a1020",
+    stadiumKey: "wembley",
+    description: "England's only World Cup triumph. Bobby Moore lifted the Jules Rimet Trophy in front of 96,924 fans on 30 July 1966, after a 4–2 victory over West Germany.",
+    keyMoments: [
+      "30 July 1966 — England defeat West Germany 4–2 after extra time",
+      "Geoff Hurst scores a hat-trick — the only in a World Cup final",
+      "Bobby Moore becomes England's greatest captain",
+      "96,924 fans pack the original Wembley — a then-record for a World Cup final",
+      "The original twin-tower Wembley was demolished in 2003; the arch stadium opened 2007"
+    ],
+    yearBuilt: 1923
   },
   {
     name: "Lusail Stadium",
     location: "Lusail, Qatar",
     capacity: "88,966",
     hosted: "2022 Final",
-    description: "The stunning golden bowl that hosted arguably the greatest World Cup final ever between Argentina and France.",
-    image: "/images/stadiums/lusail.jpg"
+    badge: "🏆 '22",
+    statYears: "2022",
+    gradient: "linear-gradient(135deg, #2a0d1a, #8B6400)",
+    accentColor: "#8B6400",
+    stadiumKey: "lusail",
+    description: "The golden bowl that hosted arguably the greatest World Cup final ever played. Argentina beat France on penalties after a 3–3 draw in which Mbappé scored a hat-trick.",
+    keyMoments: [
+      "18 December 2022 — Argentina vs France: 3–3 after extra time",
+      "Mbappé scores a hat-trick — including two goals in two minutes to level at 2–2",
+      "Argentina win 4–2 on penalties; Lionel Messi lifts his first World Cup",
+      "Widely regarded as the greatest final in the tournament's history",
+      "First World Cup final held in the Middle East"
+    ],
+    yearBuilt: 2021
   }
 ];
+
 
 export const HOSTING_FACTS = [
   { label: "Most Tournaments Hosted", value: "Mexico", detail: "Will become the first to host three times (1970, 1986, 2026)." },

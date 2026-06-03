@@ -9,7 +9,6 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TopScorersRouteImport } from './routes/top-scorers'
 import { Route as TeamsDirectoryRouteImport } from './routes/teams-directory'
 import { Route as TeamsRouteImport } from './routes/teams'
 import { Route as ReportBugRouteImport } from './routes/report-bug'
@@ -34,16 +33,21 @@ import { Route as AppearanceRouteImport } from './routes/appearance'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JourneyIndexRouteImport } from './routes/journey/index'
+import { Route as RecordsYoungestPlayersRouteImport } from './routes/records_.youngest-players'
+import { Route as RecordsTopScorersRouteImport } from './routes/records_.top-scorers'
+import { Route as RecordsOldestPlayersRouteImport } from './routes/records_.oldest-players'
+import { Route as RecordsMostDecoratedRouteImport } from './routes/records_.most-decorated'
+import { Route as RecordsMostAssistsRouteImport } from './routes/records_.most-assists'
+import { Route as RecordsMostAppearancesRouteImport } from './routes/records_.most-appearances'
+import { Route as RecordsGoldenBootRouteImport } from './routes/records_.golden-boot'
+import { Route as RecordsGoldenBallRouteImport } from './routes/records_.golden-ball'
+import { Route as RecordsFastestGoalsRouteImport } from './routes/records_.fastest-goals'
+import { Route as RecordsCleanSheetsRouteImport } from './routes/records_.clean-sheets'
 import { Route as PlayerPlayerIdRouteImport } from './routes/player_.$playerId'
 import { Route as NewsArticleIdRouteImport } from './routes/news_.$articleId'
 import { Route as MomentsMomentIdRouteImport } from './routes/moments_.$momentId'
 import { Route as JourneyYearRouteImport } from './routes/journey/$year'
 
-const TopScorersRoute = TopScorersRouteImport.update({
-  id: '/top-scorers',
-  path: '/top-scorers',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TeamsDirectoryRoute = TeamsDirectoryRouteImport.update({
   id: '/teams-directory',
   path: '/teams-directory',
@@ -164,6 +168,56 @@ const JourneyIndexRoute = JourneyIndexRouteImport.update({
   path: '/journey/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecordsYoungestPlayersRoute = RecordsYoungestPlayersRouteImport.update({
+  id: '/records_/youngest-players',
+  path: '/records/youngest-players',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsTopScorersRoute = RecordsTopScorersRouteImport.update({
+  id: '/records_/top-scorers',
+  path: '/records/top-scorers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsOldestPlayersRoute = RecordsOldestPlayersRouteImport.update({
+  id: '/records_/oldest-players',
+  path: '/records/oldest-players',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsMostDecoratedRoute = RecordsMostDecoratedRouteImport.update({
+  id: '/records_/most-decorated',
+  path: '/records/most-decorated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsMostAssistsRoute = RecordsMostAssistsRouteImport.update({
+  id: '/records_/most-assists',
+  path: '/records/most-assists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsMostAppearancesRoute = RecordsMostAppearancesRouteImport.update({
+  id: '/records_/most-appearances',
+  path: '/records/most-appearances',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsGoldenBootRoute = RecordsGoldenBootRouteImport.update({
+  id: '/records_/golden-boot',
+  path: '/records/golden-boot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsGoldenBallRoute = RecordsGoldenBallRouteImport.update({
+  id: '/records_/golden-ball',
+  path: '/records/golden-ball',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsFastestGoalsRoute = RecordsFastestGoalsRouteImport.update({
+  id: '/records_/fastest-goals',
+  path: '/records/fastest-goals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsCleanSheetsRoute = RecordsCleanSheetsRouteImport.update({
+  id: '/records_/clean-sheets',
+  path: '/records/clean-sheets',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlayerPlayerIdRoute = PlayerPlayerIdRouteImport.update({
   id: '/player_/$playerId',
   path: '/player/$playerId',
@@ -209,11 +263,20 @@ export interface FileRoutesByFullPath {
   '/report-bug': typeof ReportBugRoute
   '/teams': typeof TeamsRoute
   '/teams-directory': typeof TeamsDirectoryRoute
-  '/top-scorers': typeof TopScorersRoute
   '/journey/$year': typeof JourneyYearRoute
   '/moments/$momentId': typeof MomentsMomentIdRoute
   '/news/$articleId': typeof NewsArticleIdRoute
   '/player/$playerId': typeof PlayerPlayerIdRoute
+  '/records/clean-sheets': typeof RecordsCleanSheetsRoute
+  '/records/fastest-goals': typeof RecordsFastestGoalsRoute
+  '/records/golden-ball': typeof RecordsGoldenBallRoute
+  '/records/golden-boot': typeof RecordsGoldenBootRoute
+  '/records/most-appearances': typeof RecordsMostAppearancesRoute
+  '/records/most-assists': typeof RecordsMostAssistsRoute
+  '/records/most-decorated': typeof RecordsMostDecoratedRoute
+  '/records/oldest-players': typeof RecordsOldestPlayersRoute
+  '/records/top-scorers': typeof RecordsTopScorersRoute
+  '/records/youngest-players': typeof RecordsYoungestPlayersRoute
   '/journey/': typeof JourneyIndexRoute
 }
 export interface FileRoutesByTo {
@@ -240,11 +303,20 @@ export interface FileRoutesByTo {
   '/report-bug': typeof ReportBugRoute
   '/teams': typeof TeamsRoute
   '/teams-directory': typeof TeamsDirectoryRoute
-  '/top-scorers': typeof TopScorersRoute
   '/journey/$year': typeof JourneyYearRoute
   '/moments/$momentId': typeof MomentsMomentIdRoute
   '/news/$articleId': typeof NewsArticleIdRoute
   '/player/$playerId': typeof PlayerPlayerIdRoute
+  '/records/clean-sheets': typeof RecordsCleanSheetsRoute
+  '/records/fastest-goals': typeof RecordsFastestGoalsRoute
+  '/records/golden-ball': typeof RecordsGoldenBallRoute
+  '/records/golden-boot': typeof RecordsGoldenBootRoute
+  '/records/most-appearances': typeof RecordsMostAppearancesRoute
+  '/records/most-assists': typeof RecordsMostAssistsRoute
+  '/records/most-decorated': typeof RecordsMostDecoratedRoute
+  '/records/oldest-players': typeof RecordsOldestPlayersRoute
+  '/records/top-scorers': typeof RecordsTopScorersRoute
+  '/records/youngest-players': typeof RecordsYoungestPlayersRoute
   '/journey': typeof JourneyIndexRoute
 }
 export interface FileRoutesById {
@@ -272,11 +344,20 @@ export interface FileRoutesById {
   '/report-bug': typeof ReportBugRoute
   '/teams': typeof TeamsRoute
   '/teams-directory': typeof TeamsDirectoryRoute
-  '/top-scorers': typeof TopScorersRoute
   '/journey/$year': typeof JourneyYearRoute
   '/moments_/$momentId': typeof MomentsMomentIdRoute
   '/news_/$articleId': typeof NewsArticleIdRoute
   '/player_/$playerId': typeof PlayerPlayerIdRoute
+  '/records_/clean-sheets': typeof RecordsCleanSheetsRoute
+  '/records_/fastest-goals': typeof RecordsFastestGoalsRoute
+  '/records_/golden-ball': typeof RecordsGoldenBallRoute
+  '/records_/golden-boot': typeof RecordsGoldenBootRoute
+  '/records_/most-appearances': typeof RecordsMostAppearancesRoute
+  '/records_/most-assists': typeof RecordsMostAssistsRoute
+  '/records_/most-decorated': typeof RecordsMostDecoratedRoute
+  '/records_/oldest-players': typeof RecordsOldestPlayersRoute
+  '/records_/top-scorers': typeof RecordsTopScorersRoute
+  '/records_/youngest-players': typeof RecordsYoungestPlayersRoute
   '/journey/': typeof JourneyIndexRoute
 }
 export interface FileRouteTypes {
@@ -305,11 +386,20 @@ export interface FileRouteTypes {
     | '/report-bug'
     | '/teams'
     | '/teams-directory'
-    | '/top-scorers'
     | '/journey/$year'
     | '/moments/$momentId'
     | '/news/$articleId'
     | '/player/$playerId'
+    | '/records/clean-sheets'
+    | '/records/fastest-goals'
+    | '/records/golden-ball'
+    | '/records/golden-boot'
+    | '/records/most-appearances'
+    | '/records/most-assists'
+    | '/records/most-decorated'
+    | '/records/oldest-players'
+    | '/records/top-scorers'
+    | '/records/youngest-players'
     | '/journey/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -336,11 +426,20 @@ export interface FileRouteTypes {
     | '/report-bug'
     | '/teams'
     | '/teams-directory'
-    | '/top-scorers'
     | '/journey/$year'
     | '/moments/$momentId'
     | '/news/$articleId'
     | '/player/$playerId'
+    | '/records/clean-sheets'
+    | '/records/fastest-goals'
+    | '/records/golden-ball'
+    | '/records/golden-boot'
+    | '/records/most-appearances'
+    | '/records/most-assists'
+    | '/records/most-decorated'
+    | '/records/oldest-players'
+    | '/records/top-scorers'
+    | '/records/youngest-players'
     | '/journey'
   id:
     | '__root__'
@@ -367,11 +466,20 @@ export interface FileRouteTypes {
     | '/report-bug'
     | '/teams'
     | '/teams-directory'
-    | '/top-scorers'
     | '/journey/$year'
     | '/moments_/$momentId'
     | '/news_/$articleId'
     | '/player_/$playerId'
+    | '/records_/clean-sheets'
+    | '/records_/fastest-goals'
+    | '/records_/golden-ball'
+    | '/records_/golden-boot'
+    | '/records_/most-appearances'
+    | '/records_/most-assists'
+    | '/records_/most-decorated'
+    | '/records_/oldest-players'
+    | '/records_/top-scorers'
+    | '/records_/youngest-players'
     | '/journey/'
   fileRoutesById: FileRoutesById
 }
@@ -399,23 +507,25 @@ export interface RootRouteChildren {
   ReportBugRoute: typeof ReportBugRoute
   TeamsRoute: typeof TeamsRoute
   TeamsDirectoryRoute: typeof TeamsDirectoryRoute
-  TopScorersRoute: typeof TopScorersRoute
   JourneyYearRoute: typeof JourneyYearRoute
   MomentsMomentIdRoute: typeof MomentsMomentIdRoute
   NewsArticleIdRoute: typeof NewsArticleIdRoute
   PlayerPlayerIdRoute: typeof PlayerPlayerIdRoute
+  RecordsCleanSheetsRoute: typeof RecordsCleanSheetsRoute
+  RecordsFastestGoalsRoute: typeof RecordsFastestGoalsRoute
+  RecordsGoldenBallRoute: typeof RecordsGoldenBallRoute
+  RecordsGoldenBootRoute: typeof RecordsGoldenBootRoute
+  RecordsMostAppearancesRoute: typeof RecordsMostAppearancesRoute
+  RecordsMostAssistsRoute: typeof RecordsMostAssistsRoute
+  RecordsMostDecoratedRoute: typeof RecordsMostDecoratedRoute
+  RecordsOldestPlayersRoute: typeof RecordsOldestPlayersRoute
+  RecordsTopScorersRoute: typeof RecordsTopScorersRoute
+  RecordsYoungestPlayersRoute: typeof RecordsYoungestPlayersRoute
   JourneyIndexRoute: typeof JourneyIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/top-scorers': {
-      id: '/top-scorers'
-      path: '/top-scorers'
-      fullPath: '/top-scorers'
-      preLoaderRoute: typeof TopScorersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/teams-directory': {
       id: '/teams-directory'
       path: '/teams-directory'
@@ -584,6 +694,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JourneyIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/records_/youngest-players': {
+      id: '/records_/youngest-players'
+      path: '/records/youngest-players'
+      fullPath: '/records/youngest-players'
+      preLoaderRoute: typeof RecordsYoungestPlayersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records_/top-scorers': {
+      id: '/records_/top-scorers'
+      path: '/records/top-scorers'
+      fullPath: '/records/top-scorers'
+      preLoaderRoute: typeof RecordsTopScorersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records_/oldest-players': {
+      id: '/records_/oldest-players'
+      path: '/records/oldest-players'
+      fullPath: '/records/oldest-players'
+      preLoaderRoute: typeof RecordsOldestPlayersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records_/most-decorated': {
+      id: '/records_/most-decorated'
+      path: '/records/most-decorated'
+      fullPath: '/records/most-decorated'
+      preLoaderRoute: typeof RecordsMostDecoratedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records_/most-assists': {
+      id: '/records_/most-assists'
+      path: '/records/most-assists'
+      fullPath: '/records/most-assists'
+      preLoaderRoute: typeof RecordsMostAssistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records_/most-appearances': {
+      id: '/records_/most-appearances'
+      path: '/records/most-appearances'
+      fullPath: '/records/most-appearances'
+      preLoaderRoute: typeof RecordsMostAppearancesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records_/golden-boot': {
+      id: '/records_/golden-boot'
+      path: '/records/golden-boot'
+      fullPath: '/records/golden-boot'
+      preLoaderRoute: typeof RecordsGoldenBootRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records_/golden-ball': {
+      id: '/records_/golden-ball'
+      path: '/records/golden-ball'
+      fullPath: '/records/golden-ball'
+      preLoaderRoute: typeof RecordsGoldenBallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records_/fastest-goals': {
+      id: '/records_/fastest-goals'
+      path: '/records/fastest-goals'
+      fullPath: '/records/fastest-goals'
+      preLoaderRoute: typeof RecordsFastestGoalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records_/clean-sheets': {
+      id: '/records_/clean-sheets'
+      path: '/records/clean-sheets'
+      fullPath: '/records/clean-sheets'
+      preLoaderRoute: typeof RecordsCleanSheetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/player_/$playerId': {
       id: '/player_/$playerId'
       path: '/player/$playerId'
@@ -639,11 +819,20 @@ const rootRouteChildren: RootRouteChildren = {
   ReportBugRoute: ReportBugRoute,
   TeamsRoute: TeamsRoute,
   TeamsDirectoryRoute: TeamsDirectoryRoute,
-  TopScorersRoute: TopScorersRoute,
   JourneyYearRoute: JourneyYearRoute,
   MomentsMomentIdRoute: MomentsMomentIdRoute,
   NewsArticleIdRoute: NewsArticleIdRoute,
   PlayerPlayerIdRoute: PlayerPlayerIdRoute,
+  RecordsCleanSheetsRoute: RecordsCleanSheetsRoute,
+  RecordsFastestGoalsRoute: RecordsFastestGoalsRoute,
+  RecordsGoldenBallRoute: RecordsGoldenBallRoute,
+  RecordsGoldenBootRoute: RecordsGoldenBootRoute,
+  RecordsMostAppearancesRoute: RecordsMostAppearancesRoute,
+  RecordsMostAssistsRoute: RecordsMostAssistsRoute,
+  RecordsMostDecoratedRoute: RecordsMostDecoratedRoute,
+  RecordsOldestPlayersRoute: RecordsOldestPlayersRoute,
+  RecordsTopScorersRoute: RecordsTopScorersRoute,
+  RecordsYoungestPlayersRoute: RecordsYoungestPlayersRoute,
   JourneyIndexRoute: JourneyIndexRoute,
 }
 export const routeTree = rootRouteImport

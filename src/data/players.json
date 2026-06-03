@@ -1511,5 +1511,23 @@
     ],
     "image": null,
     "isMajor": false
-  }
+  },
+  { "id": "fontaine", "name": "Just Fontaine", "country": "France", "position": "Forward", "era": "Historic", "worldCups": [1958], "image": null, "isMajor": false },
+  { "id": "kocsis", "name": "Sándor Kocsis", "country": "Hungary", "position": "Forward", "era": "Historic", "worldCups": [1954], "image": null, "isMajor": false },
+  { "id": "klinsmann", "name": "Jürgen Klinsmann", "country": "Germany", "position": "Forward", "era": "Historic", "worldCups": [1990, 1994, 1998], "image": null, "isMajor": false },
+  { "id": "rahn", "name": "Helmut Rahn", "country": "West Germany", "position": "Forward", "era": "Historic", "worldCups": [1954, 1958], "image": null, "isMajor": false },
+  { "id": "cubillas", "name": "Teófilo Cubillas", "country": "Peru", "position": "Midfielder", "era": "Historic", "worldCups": [1970, 1978, 1982], "image": null, "isMajor": false },
+  { "id": "lato", "name": "Grzegorz Lato", "country": "Poland", "position": "Forward", "era": "Historic", "worldCups": [1974, 1978, 1982], "image": null, "isMajor": false },
+  { "id": "littbarski", "name": "Pierre Littbarski", "country": "Germany", "position": "Midfielder", "era": "Historic", "worldCups": [1982, 1986, 1990], "image": null, "isMajor": false },
+  { "id": "shilton", "name": "Peter Shilton", "country": "England", "position": "Goalkeeper", "era": "Historic", "worldCups": [1982, 1986, 1990], "image": null, "isMajor": false },
+  { "id": "barthez", "name": "Fabien Barthez", "country": "France", "position": "Goalkeeper", "era": "Historic", "worldCups": [1998, 2002, 2006], "image": null, "isMajor": false },
+  { "id": "maier", "name": "Sepp Maier", "country": "Germany", "position": "Goalkeeper", "era": "Historic", "worldCups": [1970, 1974, 1978], "image": null, "isMajor": false },
+  { "id": "taffarel", "name": "Claudio Taffarel", "country": "Brazil", "position": "Goalkeeper", "era": "Historic", "worldCups": [1990, 1994, 1998], "image": null, "isMajor": false },
+  { "id": "rossi", "name": "Paolo Rossi", "country": "Italy", "position": "Forward", "era": "Historic", "worldCups": [1978, 1982], "image": null, "isMajor": false },
+  { "id": "schillaci", "name": "Salvatore Schillaci", "country": "Italy", "position": "Forward", "era": "Historic", "worldCups": [1990], "image": null, "isMajor": false },
+  { "id": "romario", "name": "Romário", "country": "Brazil", "position": "Forward", "era": "Historic", "worldCups": [1990, 1994], "image": null, "isMajor": false },
+  { "id": "kahn", "name": "Oliver Kahn", "country": "Germany", "position": "Goalkeeper", "era": "Historic", "worldCups": [1998, 2002, 2006], "image": null, "isMajor": false },
+  { "id": "zidane", "name": "Zinedine Zidane", "country": "France", "position": "Midfielder", "era": "Historic", "worldCups": [1998, 2002, 2006], "image": null, "isMajor": false },
+  { "id": "forlan", "name": "Diego Forlán", "country": "Uruguay", "position": "Forward", "era": "Modern", "worldCups": [2002, 2010, 2014], "image": null, "isMajor": false },
+  { "id": "modric", "name": "Luka Modrić", "country": "Croatia", "position": "Midfielder", "era": "Modern", "worldCups": [2006, 2014, 2018, 2022], "image": null, "isMajor": false }
 ]
