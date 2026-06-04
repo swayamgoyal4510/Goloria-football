@@ -1,6 +1,6 @@
 import { memo, type ReactNode, useState } from "react";
 import { BottomNav } from "./BottomNav";
-import { useSearch, useNavigate } from "@tanstack/react-router";
+import { useSearch, useNavigate, useRouter } from "@tanstack/react-router";
 import { Drawer } from "vaul";
 import { ChevronDown, CalendarDays, ChevronLeft } from "lucide-react";
 
@@ -92,25 +92,36 @@ export function PageHeader({
   title,
   subtitle,
   hideSeasonSelector = false,
-  backTo,
+  showBackButton = false,
+  fallbackRoute,
 }: {
   title: string;
   subtitle?: string;
   hideSeasonSelector?: boolean;
-  backTo?: string;
+  showBackButton?: boolean;
+  fallbackRoute?: string;
 }) {
-  const navigate = useNavigate();
+  const router = useRouter();
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      router.history.go(-1);
+    } else {
+      router.navigate({ to: fallbackRoute ?? "/explore" });
+    }
+  };
 
   return (
-    <header className="mb-6">
+    <header className="mb-6 pt-safe">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          {backTo ? (
+          {showBackButton ? (
             <button
-              onClick={() => navigate({ to: backTo })}
-              className="mr-1 flex h-8 w-8 items-center justify-center rounded-full bg-hover transition-colors hover:bg-hover-strong active:scale-95 shrink-0"
+              onClick={handleBack}
+              className="mr-1 flex h-11 w-11 items-center justify-center rounded-full bg-hover transition-colors hover:bg-hover-strong active:scale-95 shrink-0"
+              aria-label="Go back"
             >
-              <ChevronLeft className="h-5 w-5 text-foreground" />
+              <ChevronLeft className="h-6 w-6 text-foreground" />
             </button>
           ) : (
             <span className="block h-7 w-1 shrink-0 rounded-full bg-foreground text-background" />
@@ -119,7 +130,7 @@ export function PageHeader({
         </div>
         {!hideSeasonSelector && <SeasonSelector />}
       </div>
-      {subtitle && <p className={`mt-1.5 text-xs text-muted-foreground ${backTo ? 'ml-12' : 'ml-4'}`}>{subtitle}</p>}
+      {subtitle && <p className={`mt-1.5 text-xs text-muted-foreground ${showBackButton ? 'ml-14' : 'ml-4'}`}>{subtitle}</p>}
     </header>
   );
 }

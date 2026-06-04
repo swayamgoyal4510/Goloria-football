@@ -16,7 +16,7 @@ function FavouriteTeamsPage() {
 
   return (
     <PageShell>
-      <PageHeader title="Favourite Teams" subtitle="Your followed national teams" backTo="/more" hideSeasonSelector />
+      <PageHeader title="Favourite Teams" subtitle="Your followed national teams" showBackButton hideSeasonSelector />
       
       {favouriteTeams.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 px-6 text-center">
@@ -69,3 +69,4 @@ function FavouriteTeamsPage() {
     </PageShell>
   );
 }
+

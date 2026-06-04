@@ -17,7 +17,7 @@ function ReportBugPage() {
 
   return (
     <PageShell>
-      <PageHeader title="Report a Bug" subtitle="Help us improve" backTo="/more" />
+      <PageHeader title="Report a Bug" subtitle="Help us improve" showBackButton />
       
       <div className="py-4">
         {submitted ? (
@@ -84,3 +84,4 @@ function ReportBugPage() {
     </PageShell>
   );
 }
+

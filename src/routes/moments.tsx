@@ -29,7 +29,7 @@ const ALL_MOMENTS = [
 function MomentsHub() {
   return (
     <PageShell>
-      <PageHeader title="Defining Moments" subtitle="Unforgettable flashes of World Cup brilliance" />
+      <PageHeader title="Defining Moments" subtitle="Unforgettable flashes of World Cup brilliance" showBackButton />
 
       <div className="flex flex-col gap-4 mt-4">
         {ALL_MOMENTS.map((moment) => (

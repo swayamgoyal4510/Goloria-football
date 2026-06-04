@@ -9,7 +9,7 @@ export const Route = createFileRoute("/contact-support")({
 function ContactSupportPage() {
   return (
     <PageShell>
-      <PageHeader title="Contact Support" subtitle="Get help with your account" backTo="/more" hideSeasonSelector />
+      <PageHeader title="Contact Support" subtitle="Get help with your account" showBackButton hideSeasonSelector />
       
       <div className="py-4">
         <section className="mb-6">
@@ -41,3 +41,4 @@ function ContactSupportPage() {
     </PageShell>
   );
 }
+

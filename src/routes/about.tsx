@@ -9,7 +9,7 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <PageShell>
-      <PageHeader title="About" subtitle="Information about the app" backTo="/more" hideSeasonSelector />
+      <PageHeader title="About" subtitle="Information about the app" showBackButton hideSeasonSelector />
       
       <div className="py-8 flex flex-col items-center justify-center text-center">
         <div className="w-20 h-20 rounded-[24px] bg-foreground/5 flex items-center justify-center mb-6">
@@ -40,3 +40,4 @@ function AboutPage() {
     </PageShell>
   );
 }
+

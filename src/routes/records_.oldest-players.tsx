@@ -49,7 +49,7 @@ function OldestPlayersPage() {
         title="Oldest Players" 
         subtitle="Veterans who defied time on football's biggest stage" 
         hideSeasonSelector 
-        backTo="/records" 
+        showBackButton 
       />
 
       <div className="mt-2 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted-foreground bg-card border border-border-subtle rounded-xl px-3 py-2.5">
@@ -113,3 +113,4 @@ function OldestPlayersPage() {
     </PageShell>
   );
 }
+

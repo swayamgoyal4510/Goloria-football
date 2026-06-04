@@ -1,15 +1,16 @@
-import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronRight, Trophy, Star, Medal, Zap, Radio } from "lucide-react";
+import { ChevronRight, Trophy, Star, Medal, Zap, Radio, Users, CalendarDays, Grid, BarChart, Crown } from "lucide-react";
 import { PageShell, Flag } from "@/components/PageShell";
 import {
   getLiveMatches,
-  getScorers,
+  getHeroMatch,
   getTournamentOverview,
 } from "@/lib/football.functions";
 import { formatKickoff, MatchTeamsRow, MatchMetaLine } from "@/lib/match-display";
 import { LIVE_MODE, ENABLE_LIVE } from "@/lib/feature-flags";
+import { HeroMatchCard } from "@/components/HeroMatchCard";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -22,12 +23,18 @@ const FEATURED_CUPS = [
 ];
 
 function Home() {
-  const search = useSearch({ strict: false });
-  const navigate = useNavigate();
-  const seasonId = (search as any).season || "wc-2022";
+  const seasonId = "wc-2026";
 
   const liveFn = useServerFn(getLiveMatches);
-  const overviewFn = useServerFn(getTournamentOverview);
+  const heroMatchFn = useServerFn(getHeroMatch);
+
+  const heroQ = useQuery({
+    queryKey: ["wc", "hero", seasonId],
+    queryFn: () => heroMatchFn({ data: { seasonId } }),
+    staleTime: 60_000,
+    // only refetch dynamically if we know it's a live match to save API hits
+    refetchInterval: (q) => (q.state.data?.type === "live" ? 60_000 : false),
+  });
 
   const liveQ = useQuery({
     queryKey: ["wc", "live", seasonId],
@@ -37,15 +44,8 @@ function Home() {
     enabled: LIVE_MODE && ENABLE_LIVE,
   });
 
-  const overviewQ = useQuery({
-    queryKey: ["wc", "overview", seasonId],
-    queryFn: () => overviewFn({ data: { seasonId } }),
-    staleTime: 60 * 60_000,
-  });
-
   const live = liveQ.data?.matches ?? [];
-  const overview = overviewQ.data;
-  const heroImage = FEATURED_CUPS.find(c => c.id === seasonId)?.image || "/images/wc_default.png";
+  const heroData = heroQ.data;
 
   return (
     <PageShell>
@@ -57,61 +57,45 @@ function Home() {
         </p>
       </div>
 
-      {/* 2. HERO / CHAMPION SPOTLIGHT */}
-      <link rel="preload" as="image" href={heroImage} fetchPriority="high" />
-      
-      <section className="mb-4">
-        <Link
-          to="/journey"
-          className="group relative block overflow-hidden rounded-3xl bg-[#111111] border border-border-subtle aspect-[16/9] w-full"
-        >
-          <div className="absolute inset-0 bg-muted animate-pulse" />
-          <img src={heroImage} alt="Hero" className="absolute inset-0 h-full w-full object-cover z-0" fetchPriority="high" loading="eager" />
-          {/* Mock gradient overlay for the image feel */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/0 to-transparent z-10" />
-          
-          <div className="relative z-20 flex h-full flex-col justify-between p-6">
-            <div>
-              <div className="text-[13px] font-semibold tracking-wider text-white/80 mb-1">
-                {overview ? `${overview.year} WORLD CUP` : "WORLD CUP"}
-              </div>
-              <h2 className="text-3xl font-bold text-white">
-                {overview ? (overview.winner?.shortName || "Argentina") : "..."}
-              </h2>
-              <p className="text-sm text-white/80 font-medium mt-1">
-                World Champions
-              </p>
-            </div>
-            
-            <div className="mt-4 self-start">
-              <span className="flex items-center gap-1.5 rounded-full bg-black/20 backdrop-blur-md px-4 py-2 text-xs font-semibold text-white transition-colors group-hover:bg-black/40 border border-white/10">
-                Relive the Journey
-                <ChevronRight className="h-3.5 w-3.5" />
-              </span>
-            </div>
-          </div>
-        </Link>
+      {/* 2. LIVE MATCH CENTER HERO */}
+      <section className="mb-6">
+        {heroQ.isLoading ? (
+          <div className="h-[240px] w-full rounded-[24px] bg-[#111111] animate-pulse border border-border-subtle" />
+        ) : (
+          <HeroMatchCard match={heroData?.match ?? null} type={heroData?.type ?? null} />
+        )}
       </section>
 
       {/* 3. QUICK ACCESS (Replaced exact requested items) */}
       <section className="mb-4">
         <h3 className="mb-4 text-[15px] font-bold text-foreground">Quick Access</h3>
         <div className="grid grid-cols-4 gap-2.5">
-          <Link to="/dynasties" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
-            <Trophy className="h-5 w-5 text-foreground" />
-            <span className="text-[10px] font-medium text-muted-foreground text-center">Champions</span>
+          <Link to="/teams-directory" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
+            <Users className="h-5 w-5 text-foreground" />
+            <span className="text-[10px] font-medium text-muted-foreground text-center">Teams</span>
           </Link>
-          <Link to="/records/top-scorers" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
-            <Star className="h-5 w-5 text-foreground" />
-            <span className="text-[10px] font-medium text-muted-foreground text-center">Top Scorers</span>
+          <Link to="/groups" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
+            <Grid className="h-5 w-5 text-foreground" />
+            <span className="text-[10px] font-medium text-muted-foreground text-center">Groups</span>
           </Link>
-          <Link to="/greatest-finals" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
-            <Medal className="h-5 w-5 text-foreground" />
-            <span className="text-[10px] font-medium text-muted-foreground text-center">Finals</span>
+          <Link to="/bracket" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
+            <CalendarDays className="h-5 w-5 text-foreground" />
+            <span className="text-[10px] font-medium text-muted-foreground text-center">Fixtures</span>
           </Link>
-          <Link to="/biggest-upsets" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
-            <Zap className="h-5 w-5 text-foreground" />
-            <span className="text-[10px] font-medium text-muted-foreground text-center">Upsets</span>
+          <Link to="/exclusive" className="group relative overflow-hidden flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 shadow-[0_0_15px_-5px_rgba(124,58,237,0.2)]">
+            {/* Continuous Border Light */}
+            <div className="absolute inset-0 z-0 overflow-hidden rounded-[14px]">
+              <div className="absolute inset-[-150%] animate-border-spin bg-[conic-gradient(from_0deg,transparent_75%,rgba(124,58,237,0.9)_100%)] opacity-60 group-hover:opacity-100 transition-opacity duration-700" />
+            </div>
+            
+            {/* Inner Dark Mask - 1.5px border thickness */}
+            <div className="absolute inset-[1.5px] rounded-[12px] bg-[var(--card)] z-10 transition-colors group-hover:bg-hover" />
+            
+            {/* Slow Premium Wave / Shimmer */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-violet-500/15 dark:via-white/10 to-transparent w-[50%] h-full animate-exclusive-sweep pointer-events-none z-10" />
+
+            <Crown className="h-5 w-5 text-violet-600 dark:text-violet-400 relative z-20" />
+            <span className="text-[10px] font-bold text-foreground dark:text-white text-center relative z-20">Exclusive</span>
           </Link>
         </div>
       </section>
@@ -123,16 +107,9 @@ function Home() {
         </div>
         <div className="flex w-full gap-3 overflow-x-auto pb-1 no-scrollbar snap-x">
           {FEATURED_CUPS.map((cup) => (
-            <button
+            <div
               key={cup.id}
-              onClick={() => {
-                navigate({
-                  to: ".",
-                  search: { season: cup.id } as any,
-                  replace: true,
-                });
-              }}
-              className="relative snap-start shrink-0 flex flex-col justify-end overflow-hidden rounded-2xl w-[130px] aspect-square text-left transition-transform active:scale-95"
+              className="relative snap-start shrink-0 flex flex-col justify-end overflow-hidden rounded-2xl w-[130px] aspect-square text-left"
             >
               <img src={cup.image} alt={cup.year} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-10" />
@@ -141,7 +118,7 @@ function Home() {
                 <div className="text-sm font-bold text-white leading-tight">{cup.year}</div>
                 <div className="text-[11px] text-white/80 mt-0.5">{cup.host}</div>
               </div>
-            </button>
+            </div>
           ))}
         </div>
       </section>

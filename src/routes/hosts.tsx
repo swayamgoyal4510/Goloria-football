@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useRef, useEffect, memo } from "react";
-import { PageShell } from "@/components/PageShell";
+import { PageShell, PageHeader } from "@/components/PageShell";
 import { MapPin, Users, Building2, Crown, Info, Calendar, Trophy, X, ChevronRight } from "lucide-react";
 import { HOST_TIMELINE, ICONIC_STADIUMS, HOSTING_FACTS, HostEdition, IconicStadium } from "@/lib/hosts-data";
 import { STADIUM_ICON_MAP } from "@/components/stadium-icons";
@@ -27,13 +27,7 @@ function HostsPage() {
 
   return (
     <PageShell>
-      {/* PAGE HEADER */}
-      <div className="mb-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-border-subtle pb-2">
-        <h1 className="text-xl md:text-2xl font-bold text-foreground tracking-tight">The Host Nations</h1>
-        <p className="text-muted-foreground text-[13px] font-medium">
-          The historical archive of every World Cup destination.
-        </p>
-      </div>
+      <PageHeader title="The Host Nations" subtitle="The historical archive of every World Cup destination." showBackButton hideSeasonSelector />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-2">
         {/* LEFT COLUMN */}

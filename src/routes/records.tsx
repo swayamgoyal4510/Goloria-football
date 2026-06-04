@@ -23,7 +23,7 @@ const RECORD_CATEGORIES = [
 function RecordsHub() {
   return (
     <PageShell>
-      <PageHeader title="Records" subtitle="The history book of football" hideSeasonSelector backTo="/" />
+      <PageHeader title="Records" subtitle="The history book of football" hideSeasonSelector showBackButton />
       
       <div className="bg-card rounded-3xl overflow-hidden mt-4 border border-border-subtle">
         {RECORD_CATEGORIES.map((cat, idx) => {
@@ -63,3 +63,4 @@ function RecordsHub() {
     </PageShell>
   );
 }
+

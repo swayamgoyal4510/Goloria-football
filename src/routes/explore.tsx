@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, Trophy, Users, Star, BarChart, MapPin } from "lucide-react";
+import { ChevronRight, Trophy, Users, Star, BarChart, MapPin, Grid, Zap, Medal, Crown } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import {
   HandOfGodIcon,
@@ -19,11 +19,12 @@ const PURPLE_GRADIENT = "linear-gradient(135deg, #111116 20%, #2b1b42 100%)";
 const NAVY_GRADIENT = "linear-gradient(135deg, #0f121a 20%, #15223e 100%)";
 
 const EXPLORE_CATEGORIES = [
-  { id: "world-cups", title: "World Cups", icon: Trophy, link: "/journey" },
-  { id: "teams", title: "Teams", icon: Users, link: "/teams" },
+  { id: "champions", title: "Champions", icon: Trophy, link: "/dynasties" },
+  { id: "upsets", title: "Upsets", icon: Zap, link: "/biggest-upsets" },
   { id: "legends", title: "Legends", icon: Star, link: "/legends" },
-  { id: "records", title: "Records", icon: BarChart, link: "/records" },
+  { id: "finals", title: "Finals", icon: Medal, link: "/greatest-finals" },
   { id: "hosts", title: "Hosts", icon: MapPin, link: "/hosts" },
+  { id: "records", title: "Records", icon: BarChart, link: "/records" },
 ];
 
 const DEFINING_MOMENTS = [
@@ -66,19 +67,7 @@ function ExplorePage() {
       {/* 2. CATEGORY NAVIGATION */}
       <section className="mb-10">
         <div className="grid grid-cols-3 gap-3">
-          {EXPLORE_CATEGORIES.slice(0, 3).map((cat) => (
-            <Link
-              key={cat.id}
-              to={cat.link}
-              className="flex flex-col items-center justify-center gap-2 py-4 rounded-2xl bg-[var(--card)] border border-border-subtle transition-colors hover:bg-white/5 active:scale-[0.98]"
-            >
-              <cat.icon className="w-5 h-5 text-white/70" />
-              <span className="text-[11px] font-bold text-white/90">{cat.title}</span>
-            </Link>
-          ))}
-        </div>
-        <div className="grid grid-cols-2 gap-3 mt-3">
-          {EXPLORE_CATEGORIES.slice(3, 5).map((cat) => (
+          {EXPLORE_CATEGORIES.map((cat) => (
             <Link
               key={cat.id}
               to={cat.link}

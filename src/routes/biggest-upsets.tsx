@@ -72,7 +72,7 @@ const UPSETS = [
 function BiggestUpsetsPage() {
   return (
     <PageShell>
-      <PageHeader title="Biggest Upsets" subtitle="Iconic giant-killings that shook the football world" hideSeasonSelector backTo="/" />
+      <PageHeader title="Biggest Upsets" subtitle="Iconic giant-killings that shook the football world" hideSeasonSelector showBackButton />
       
       <div className="flex flex-col gap-3 mt-4">
         {UPSETS.map((upset, index) => (
@@ -164,3 +164,4 @@ function BiggestUpsetsPage() {
     </PageShell>
   );
 }
+

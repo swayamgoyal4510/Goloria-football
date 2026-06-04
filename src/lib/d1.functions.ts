@@ -159,6 +159,16 @@ export async function getMatchesFromD1(opts: {
 }
 
 /**
+ * Get a single match by ID from D1.
+ */
+export async function getMatchFromD1(matchId: string | number): Promise<{ match: ApiMatch | null }> {
+  const teams = await loadTeams();
+  const row = await queryOne<MatchRow>("SELECT * FROM matches WHERE id = ?", [String(matchId)]);
+  if (!row) return { match: null };
+  return { match: toApiMatch(row, teams) };
+}
+
+/**
  * Get group standings from D1.
  * Returns the same shape that the stats and teams routes expect.
  */

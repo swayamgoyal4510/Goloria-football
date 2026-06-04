@@ -4,8 +4,6 @@ import { NEWS_DATA } from "@/lib/news-data";
 
 export const Route = createFileRoute("/news")({ component: NewsPage });
 
-const FILTERS = ["All", "FIFA", "Teams", "Hosts", "Records", "History"];
-
 function NewsPage() {
   const featuredArticle = NEWS_DATA[0];
   const compactArticles = NEWS_DATA.slice(1);
@@ -14,22 +12,6 @@ function NewsPage() {
     <PageShell>
       <PageHeader title="News" subtitle="World Cup News" hideSeasonSelector />
       
-      {/* 1. Category Filters */}
-      <div className="flex overflow-x-auto hide-scrollbar gap-2 mb-6 mt-2">
-        {FILTERS.map((filter, idx) => (
-          <button
-            key={filter}
-            className={`px-3.5 py-1.5 rounded-full text-[12px] font-bold whitespace-nowrap border transition-colors ${
-              idx === 0 
-                ? "bg-white text-black border-white" 
-                : "bg-transparent text-white/70 border-border-subtle hover:bg-white/5"
-            }`}
-          >
-            {filter}
-          </button>
-        ))}
-      </div>
-
       <div className="flex flex-col gap-6 pb-8">
         
         {/* 2. TODAY Group (Featured Story) */}

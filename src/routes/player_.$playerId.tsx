@@ -1,7 +1,7 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { PLAYERS } from "@/lib/players";
 import { PLAYER_DETAILS, PlayerStats } from "@/lib/player-stats";
-import { PageShell } from "@/components/PageShell";
+import { PageShell, PageHeader } from "@/components/PageShell";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { ChevronLeft, Trophy, MapPin, Star, Award, Shield, Timer, Goal } from "lucide-react";
 
@@ -18,11 +18,13 @@ function PlayerProfilePage() {
 
   if (!player) {
     return (
-      <div className="min-h-screen bg-background p-5 pt-12 flex flex-col items-center justify-center text-foreground">
-        <h2 className="text-xl font-bold mb-4">Player not found</h2>
-        <button onClick={() => router.history.back()} className="px-4 py-2 bg-card rounded-lg border border-border-subtle">
-          Go Back
-        </button>
+      <div className="min-h-screen bg-background text-foreground pb-24">
+        <div className="px-5 pt-5">
+          <PageHeader title="Player Not Found" showBackButton hideSeasonSelector />
+        </div>
+        <div className="flex flex-col items-center justify-center mt-20">
+          <h2 className="text-xl font-bold mb-4">Player not found</h2>
+        </div>
       </div>
     );
   }
@@ -35,18 +37,9 @@ function PlayerProfilePage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground pb-24">
-      {/* 1. OVERVIEW (HERO) */}
-      <div className="relative pt-6 pb-3 px-5 bg-gradient-to-b from-[#1a1c23] to-background border-b border-border-subtle">
-        <div className="flex items-center gap-3 mb-2 relative z-10">
-          <button 
-            onClick={() => router.history.back()}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black/40 border border-white/10 text-white active:scale-95 transition-transform"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-            Player Profile
-          </span>
+      <div className="relative pb-3 px-5 bg-gradient-to-b from-[#1a1c23] to-background border-b border-border-subtle">
+        <div className="relative z-10 pt-5">
+          <PageHeader title="Player Profile" showBackButton hideSeasonSelector />
         </div>
 
         <div className="flex flex-col items-center text-center relative z-10">

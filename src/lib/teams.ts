@@ -1,37 +1,43 @@
+import { FIFA_RANKINGS } from "./rankings";
+
 export interface Team {
   id: string;
   name: string;
   code: string;
   isMajor?: boolean;
+  ranking?: number;
+  confederation?: string;
 }
 
 export const NATIONAL_TEAMS: Team[] = [
-  // Major Nations (Visible by default)
-  { id: "arg", name: "Argentina", code: "ARG", isMajor: true },
-  { id: "bra", name: "Brazil", code: "BRA", isMajor: true },
-  { id: "deu", name: "Germany", code: "GER", isMajor: true },
-  { id: "ita", name: "Italy", code: "ITA", isMajor: true },
-  { id: "fra", name: "France", code: "FRA", isMajor: true },
-  { id: "ury", name: "Uruguay", code: "URU", isMajor: true },
-  { id: "eng", name: "England", code: "ENG", isMajor: true },
-  { id: "esp", name: "Spain", code: "ESP", isMajor: true },
-  { id: "ned", name: "Netherlands", code: "NED", isMajor: true },
-  { id: "por", name: "Portugal", code: "POR", isMajor: true },
-  { id: "bel", name: "Belgium", code: "BEL", isMajor: true },
-  { id: "cro", name: "Croatia", code: "CRO", isMajor: true },
-  { id: "col", name: "Colombia", code: "COL", isMajor: true },
-  { id: "usa", name: "United States", code: "USA", isMajor: true },
-  { id: "mex", name: "Mexico", code: "MEX", isMajor: true },
-  { id: "jpn", name: "Japan", code: "JPN", isMajor: true },
+  // Top 20 Requested Nations (Visible by default in directory)
+  { id: "arg", name: "Argentina", code: "ARG", isMajor: true, confederation: "CONMEBOL" },
+  { id: "fra", name: "France", code: "FRA", isMajor: true, confederation: "UEFA" },
+  { id: "esp", name: "Spain", code: "ESP", isMajor: true, confederation: "UEFA" },
+  { id: "eng", name: "England", code: "ENG", isMajor: true, confederation: "UEFA" },
+  { id: "bra", name: "Brazil", code: "BRA", isMajor: true, confederation: "CONMEBOL" },
+  { id: "bel", name: "Belgium", code: "BEL", isMajor: true, confederation: "UEFA" },
+  { id: "ned", name: "Netherlands", code: "NED", isMajor: true, confederation: "UEFA" },
+  { id: "por", name: "Portugal", code: "POR", isMajor: true, confederation: "UEFA" },
+  { id: "col", name: "Colombia", code: "COL", isMajor: true, confederation: "CONMEBOL" },
+  { id: "ita", name: "Italy", code: "ITA", isMajor: true, confederation: "UEFA" },
+  { id: "ury", name: "Uruguay", code: "URU", isMajor: true, confederation: "CONMEBOL" },
+  { id: "cro", name: "Croatia", code: "CRO", isMajor: true, confederation: "UEFA" },
+  { id: "mar", name: "Morocco", code: "MAR", isMajor: true, confederation: "CAF" },
+  { id: "usa", name: "United States", code: "USA", isMajor: true, confederation: "CONCACAF" },
+  { id: "mex", name: "Mexico", code: "MEX", isMajor: true, confederation: "CONCACAF" },
+  { id: "deu", name: "Germany", code: "GER", isMajor: true, confederation: "UEFA" },
+  { id: "sen", name: "Senegal", code: "SEN", isMajor: true, confederation: "CAF" },
+  { id: "jpn", name: "Japan", code: "JPN", isMajor: true, confederation: "AFC" },
+  { id: "che", name: "Switzerland", code: "SUI", isMajor: true, confederation: "UEFA" },
+  { id: "dnk", name: "Denmark", code: "DEN", isMajor: true, confederation: "UEFA" },
+
+  // Other Major Nations
   { id: "kor", name: "South Korea", code: "KOR", isMajor: true },
-  { id: "sen", name: "Senegal", code: "SEN", isMajor: true },
-  { id: "mar", name: "Morocco", code: "MAR", isMajor: true },
   { id: "nga", name: "Nigeria", code: "NGA", isMajor: true },
   { id: "cmr", name: "Cameroon", code: "CMR", isMajor: true },
   { id: "aus", name: "Australia", code: "AUS", isMajor: true },
   { id: "can", name: "Canada", code: "CAN", isMajor: true },
-  { id: "che", name: "Switzerland", code: "SUI", isMajor: true },
-  { id: "dnk", name: "Denmark", code: "DEN", isMajor: true },
   { id: "swe", name: "Sweden", code: "SWE", isMajor: true },
   { id: "pol", name: "Poland", code: "POL", isMajor: true },
   { id: "srb", name: "Serbia", code: "SRB", isMajor: true },
@@ -191,3 +197,10 @@ export const NATIONAL_TEAMS: Team[] = [
   { id: "yug", name: "Yugoslavia", code: "YUG" },
   { id: "tch", name: "Czechoslovakia", code: "TCH" }
 ].sort((a, b) => a.name.localeCompare(b.name));
+
+// Apply dynamic rankings
+NATIONAL_TEAMS.forEach(team => {
+  if (FIFA_RANKINGS[team.id]) {
+    team.ranking = FIFA_RANKINGS[team.id];
+  }
+});

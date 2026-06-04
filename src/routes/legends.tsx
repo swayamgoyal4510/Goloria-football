@@ -43,7 +43,7 @@ const LEGENDS = [
 function LegendsPage() {
   return (
     <PageShell>
-      <PageHeader title="Legends" subtitle="The greatest to ever play" backTo="/explore" hideSeasonSelector />
+      <PageHeader title="Legends" subtitle="The greatest to ever play" showBackButton hideSeasonSelector />
 
       <div className="flex flex-col gap-3 mt-4">
         {LEGENDS.map((legend) => (
@@ -88,3 +88,4 @@ function LegendsPage() {
     </PageShell>
   );
 }
+

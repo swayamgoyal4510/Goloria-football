@@ -29,7 +29,7 @@ function BracketPage() {
 
   return (
     <PageShell>
-      <PageHeader title="Knockout" subtitle="World Cup · Bracket" />
+      <PageHeader title="Knockout" subtitle="World Cup · Bracket" showBackButton />
 
       {q.isLoading && <LoadingBlock label="Loading bracket…" />}
       {q.error && <ErrorBlock message={(q.error as Error).message} />}

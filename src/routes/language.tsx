@@ -14,7 +14,7 @@ function LanguagePage() {
 
   return (
     <PageShell>
-      <PageHeader title="Language" subtitle="Select your preferred language" backTo="/more" hideSeasonSelector />
+      <PageHeader title="Language" subtitle="Select your preferred language" showBackButton hideSeasonSelector />
       
       <div className="py-4">
         <section className="mb-8">
@@ -39,3 +39,4 @@ function LanguagePage() {
     </PageShell>
   );
 }
+

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 import { NEWS_DATA } from "@/lib/news-data";
-import { ErrorBlock } from "@/components/PageShell";
+import { PageHeader, ErrorBlock } from "@/components/PageShell";
 
 export const Route = createFileRoute("/news_/$articleId")({
   component: ArticlePage,
@@ -45,16 +45,9 @@ function ArticlePage() {
       <div className="mx-auto max-w-[480px] px-5 -mt-6 relative z-10">
         
         {/* Navigation Header */}
-        <div className="flex items-center gap-3 mb-6">
-          <Link 
-            to="/news" 
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--card)] border border-border-subtle text-foreground active:scale-95 transition-transform"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </Link>
-          <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-            World Cup News
-          </span>
+        {/* Navigation Header */}
+        <div className="pt-6">
+          <PageHeader title="World Cup News" showBackButton hideSeasonSelector />
         </div>
 
         {/* Meta Info */}

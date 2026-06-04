@@ -105,7 +105,7 @@ function TopScorersPage() {
         title="Top Scorers" 
         subtitle="The greatest goalscorers in history" 
         hideSeasonSelector 
-        backTo="/records" 
+        showBackButton 
       />
 
       {/* Compact Insights Strip */}
@@ -150,3 +150,4 @@ function TopScorersPage() {
     </PageShell>
   );
 }
+

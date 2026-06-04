@@ -29,7 +29,7 @@ function PlayersDirectoryPage() {
 
   return (
     <PageShell>
-      <PageHeader title="Players Directory" subtitle="Discover top athletes" backTo="/favourite-players" hideSeasonSelector />
+      <PageHeader title="Players Directory" subtitle="Discover top athletes" showBackButton hideSeasonSelector />
       
       <div className="py-2">
         <div className="relative mb-6">
@@ -88,3 +88,4 @@ function PlayersDirectoryPage() {
     </PageShell>
   );
 }
+

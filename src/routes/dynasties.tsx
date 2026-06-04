@@ -76,7 +76,7 @@ const CHAMPIONS = [
 function DynastiesPage() {
   return (
     <PageShell>
-      <PageHeader title="Champions" subtitle="The legendary teams that ruled eras" hideSeasonSelector backTo="/" />
+      <PageHeader title="Champions" subtitle="The legendary teams that ruled eras" hideSeasonSelector showBackButton />
       
       <div className="flex flex-col gap-4 mt-2">
         {CHAMPIONS.map((champ) => (
@@ -118,3 +118,4 @@ function DynastiesPage() {
     </PageShell>
   );
 }
+

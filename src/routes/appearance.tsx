@@ -14,7 +14,7 @@ function AppearancePage() {
 
   return (
     <PageShell>
-      <PageHeader title="Appearance" subtitle="Customize your visual experience" backTo="/more" hideSeasonSelector />
+      <PageHeader title="Appearance" subtitle="Customize your visual experience" showBackButton hideSeasonSelector />
       
       <div className="py-4">
         <section className="mb-8">
@@ -39,3 +39,4 @@ function AppearancePage() {
     </PageShell>
   );
 }
+

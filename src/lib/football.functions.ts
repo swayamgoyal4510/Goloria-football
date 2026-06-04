@@ -17,6 +17,7 @@ import {
   getKnockoutBracketFromD1,
   getCompetitionTeamsFromD1,
   getOverviewFromD1,
+  getMatchFromD1,
   resetD1Cache,
 } from "./d1.functions";
 
@@ -160,6 +161,34 @@ export const getMatches = createServerFn({ method: "GET" })
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
     return { matches };
+  });
+
+export const getMatchDetails = createServerFn({ method: "GET" })
+  .inputValidator((d: { matchId: string | number }) => ({ matchId: String(d.matchId) }))
+  .handler(async ({ data }) => {
+    if (!LIVE_MODE) {
+      resetD1Cache();
+      return getMatchFromD1(data.matchId);
+    }
+    const api = await getApiFootball();
+    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(`/fixtures?id=${data.matchId}`, 30_000);
+    const match = rows[0] ? mapFixtureToMatch(rows[0]) : null;
+    return { match };
+  });
+
+export const getHeroMatch = createServerFn({ method: "GET" })
+  .inputValidator((d: { seasonId?: string }) => ({ seasonId: d.seasonId }))
+  .handler(async ({ data }) => {
+    let res = await getLiveMatches({ data: { limit: 1, seasonId: data.seasonId } });
+    if (res.matches.length > 0) return { match: res.matches[0], type: "live" as const };
+    
+    res = await getUpcomingMatches({ data: { limit: 1, seasonId: data.seasonId } });
+    if (res.matches.length > 0) return { match: res.matches[0], type: "upcoming" as const };
+    
+    res = await getRecentMatches({ data: { limit: 1, seasonId: data.seasonId } });
+    if (res.matches.length > 0) return { match: res.matches[0], type: "recent" as const };
+    
+    return { match: null, type: null };
   });
 
 export const getTournamentOverview = createServerFn({ method: "GET" })
@@ -427,6 +456,69 @@ export const getCompetitionTeams = createServerFn({ method: "GET" })
       teams,
       competition: { name: "World Cup", code: String(WC_LEAGUE_ID) },
     };
+  });
+
+export const getTeamProfile = createServerFn({ method: "GET" })
+  .inputValidator((d: { teamId: string }) => ({ teamId: d.teamId }))
+  .handler(async ({ data }) => {
+    // 1. Find team basic info from NATIONAL_TEAMS
+    const { NATIONAL_TEAMS } = await import("./teams");
+    const teamBase = NATIONAL_TEAMS.find(t => t.id === data.teamId);
+    if (!teamBase) throw new Error("Team not found");
+
+    const profile = {
+      team: {
+        id: teamBase.id,
+        name: teamBase.name,
+        code: teamBase.code,
+        ranking: teamBase.ranking,
+        confederation: teamBase.confederation,
+      },
+      coach: null as { name: string; nationality: string; photo: string; age?: number } | null,
+      squad: [] as { id: number; name: string; position: string; number: number; photo: string }[],
+      stats: null as { appearances: number; bestFinish: string; titlesWon: number } | null,
+    };
+
+    if (!LIVE_MODE) {
+      return profile;
+    }
+
+    const api = await getApiFootball();
+    try {
+      // Find API-Football team ID
+      const teamRes = await api.apiFootballCached<any[]>(`/teams?name=${encodeURIComponent(teamBase.name)}`, 300_000);
+      const apiTeam = teamRes?.[0]?.team;
+      
+      if (apiTeam?.id) {
+        // Fetch Coach
+        const coachRes = await api.apiFootballCached<any[]>(`/coachs?team=${apiTeam.id}`, 300_000);
+        if (coachRes && coachRes.length > 0) {
+           const c = coachRes[0];
+           profile.coach = {
+             name: c.name,
+             nationality: c.nationality,
+             photo: c.photo,
+             age: c.age,
+           };
+        }
+
+        // Fetch Squad
+        const squadRes = await api.apiFootballCached<any[]>(`/players/squads?team=${apiTeam.id}`, 300_000);
+        if (squadRes && squadRes.length > 0 && squadRes[0].players) {
+           profile.squad = squadRes[0].players.map((p: any) => ({
+             id: p.id,
+             name: p.name,
+             position: p.position,
+             number: p.number,
+             photo: p.photo
+           }));
+        }
+      }
+    } catch (e) {
+      console.error("Failed to fetch team profile from API-Football", e);
+    }
+
+    return profile;
   });
 
 // ─────────────────────────────────────────────

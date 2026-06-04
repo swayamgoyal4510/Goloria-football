@@ -17,7 +17,7 @@ function FavouritePlayersPage() {
 
   return (
     <PageShell>
-      <PageHeader title="Favourite Players" subtitle="Your followed athletes" backTo="/more" hideSeasonSelector />
+      <PageHeader title="Favourite Players" subtitle="Your followed athletes" showBackButton hideSeasonSelector />
       
       {favouritePlayers.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 px-6 text-center">
@@ -72,3 +72,4 @@ function FavouritePlayersPage() {
     </PageShell>
   );
 }
+

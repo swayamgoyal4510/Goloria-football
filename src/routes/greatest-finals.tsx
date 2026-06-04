@@ -214,7 +214,7 @@ function FinalCard({ final }: { final: typeof FINALS[0] }) {
 function GreatestFinalsHub() {
   return (
     <PageShell>
-      <PageHeader title="Greatest Finals" subtitle="Legendary World Cup finals that captivated the world" hideSeasonSelector backTo="/" />
+      <PageHeader title="Greatest Finals" subtitle="Legendary World Cup finals that captivated the world" hideSeasonSelector showBackButton />
 
       <div className="flex flex-col gap-4 mt-4">
         {FINALS.map((final) => (
@@ -224,3 +224,4 @@ function GreatestFinalsHub() {
     </PageShell>
   );
 }
+

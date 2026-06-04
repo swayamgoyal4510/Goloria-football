@@ -14,7 +14,7 @@ export const Route = createFileRoute("/faq")({
 function FAQPage() {
   return (
     <PageShell>
-      <PageHeader title="FAQ" subtitle="Frequently Asked Questions" backTo="/more" hideSeasonSelector />
+      <PageHeader title="FAQ" subtitle="Frequently Asked Questions" showBackButton hideSeasonSelector />
       
       <div className="py-4">
         <div className="bg-card rounded-3xl border border-border-subtle p-2">
@@ -60,3 +60,4 @@ function FAQPage() {
     </PageShell>
   );
 }
+

@@ -1,6 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/PageShell";
-import { ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/journey/")({
   component: JourneyHub,
@@ -34,15 +33,13 @@ const JOURNEYS = [
 function JourneyHub() {
   return (
     <PageShell>
-      <PageHeader title="World Cup Journey" subtitle="Relive the defining stories of the modern World Cup" hideSeasonSelector />
+      <PageHeader title="World Cup Journey" subtitle="Relive the defining stories of the modern World Cup" hideSeasonSelector showBackButton />
       
       <div className="flex flex-col gap-5">
         {JOURNEYS.map((j) => (
-          <Link
+          <div
             key={j.id}
-            to="/journey/$year"
-            params={{ year: j.id }}
-            className="group relative block overflow-hidden rounded-3xl bg-[#111111] border border-border-subtle aspect-[16/9] w-full transition-transform active:scale-[0.98]"
+            className="group relative block overflow-hidden rounded-3xl bg-[#111111] border border-border-subtle aspect-[16/9] w-full"
           >
             <img 
               src={j.image} 
@@ -66,13 +63,9 @@ function JourneyHub() {
                   {j.year} CHAMPIONS
                 </div>
                 <h2 className="text-3xl font-bold text-white mb-2">{j.champion}</h2>
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white/70 group-hover:text-white transition-colors">
-                  Relive the Journey
-                  <ChevronRight className="h-4 w-4" />
-                </span>
               </div>
             </div>
-          </Link>
+          </div>
         ))}
       </div>
     </PageShell>
