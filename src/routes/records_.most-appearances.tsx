@@ -56,7 +56,7 @@ function MostAppearancesPage() {
   }, []);
 
   const processedData = useMemo(() => {
-    let result = [...rawData];
+    const result = [...rawData];
 
     result.sort((a, b) => {
       if (sortBy === "matches-desc") {
@@ -71,19 +71,23 @@ function MostAppearancesPage() {
       return 0;
     });
 
-    let fullSorted = [...rawData].sort((a, b) => {
-      if (b.rawMatches !== a.rawMatches) return b.rawMatches - a.rawMatches;
-      return b.rawMinutes - a.rawMinutes;
-    });
-    
-    fullSorted.forEach((item, idx) => {
-      const inResult = result.find(r => r.id === item.id);
-      if (inResult) {
-        inResult.rank = idx + 1;
+    return result.map((item, idx) => {
+      let val: string | number = item.rawMatches;
+      let lbl = "Matches";
+      if (sortBy === "tourneys-desc") {
+        val = item.rawTourneys;
+        lbl = "Tourneys";
+      } else if (sortBy === "minutes-desc") {
+        val = item.rawMinutes;
+        lbl = "Minutes";
       }
+      return {
+        ...item,
+        rank: idx + 1,
+        mainStatValue: val,
+        mainStatLabel: lbl
+      };
     });
-
-    return result;
   }, [rawData, sortBy]);
 
   const topTourneysPlayer = [...rawData].sort((a, b) => b.rawTourneys - a.rawTourneys)[0];

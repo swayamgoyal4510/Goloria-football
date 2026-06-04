@@ -19,7 +19,7 @@ export function BottomNav() {
     <nav className="fixed bottom-0 inset-x-0 z-50">
       <div className="mx-auto max-w-[480px] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div
-          className="grid rounded-2xl border border-border px-2 py-2 backdrop-blur-xl bg-[#1C1C1E]/80"
+          className="grid rounded-2xl border border-border px-2 py-2 bg-[#F2F2F7] dark:bg-[#1C1C1E]"
           style={{
             gridTemplateColumns: `repeat(${visibleItems.length}, minmax(0, 1fr))`,
           }}

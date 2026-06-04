@@ -57,7 +57,7 @@ function CleanSheetsPage() {
   }, []);
 
   const processedData = useMemo(() => {
-    let result = [...rawData];
+    const result = [...rawData];
 
     result.sort((a, b) => {
       if (sortBy === "cs-desc") {
@@ -69,19 +69,23 @@ function CleanSheetsPage() {
       return 0;
     });
 
-    let fullSorted = [...rawData].sort((a, b) => {
-      if (b.rawCS !== a.rawCS) return b.rawCS - a.rawCS;
-      return a.rawMatches - b.rawMatches;
-    });
-    
-    fullSorted.forEach((item, idx) => {
-      const inResult = result.find(r => r.id === item.id);
-      if (inResult) {
-        inResult.rank = idx + 1;
+    return result.map((item, idx) => {
+      let val: string | number = item.rawCS;
+      let lbl = "Clean Sheets";
+      if (sortBy === "matches-desc") {
+        val = item.rawMatches;
+        lbl = "Matches";
+      } else if (sortBy === "ratio-desc") {
+        val = item.rawRatio.toFixed(2);
+        lbl = "Ratio";
       }
+      return {
+        ...item,
+        rank: idx + 1,
+        mainStatValue: val,
+        mainStatLabel: lbl
+      };
     });
-
-    return result;
   }, [rawData, sortBy]);
 
   const topRatioPlayer = [...rawData].sort((a, b) => b.rawRatio - a.rawRatio)[0];

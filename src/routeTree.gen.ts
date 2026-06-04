@@ -39,6 +39,7 @@ import { Route as RecordsOldestPlayersRouteImport } from './routes/records_.olde
 import { Route as RecordsMostDecoratedRouteImport } from './routes/records_.most-decorated'
 import { Route as RecordsMostAssistsRouteImport } from './routes/records_.most-assists'
 import { Route as RecordsMostAppearancesRouteImport } from './routes/records_.most-appearances'
+import { Route as RecordsGoldenGloveRouteImport } from './routes/records_.golden-glove'
 import { Route as RecordsGoldenBootRouteImport } from './routes/records_.golden-boot'
 import { Route as RecordsGoldenBallRouteImport } from './routes/records_.golden-ball'
 import { Route as RecordsFastestGoalsRouteImport } from './routes/records_.fastest-goals'
@@ -198,6 +199,11 @@ const RecordsMostAppearancesRoute = RecordsMostAppearancesRouteImport.update({
   path: '/records/most-appearances',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecordsGoldenGloveRoute = RecordsGoldenGloveRouteImport.update({
+  id: '/records_/golden-glove',
+  path: '/records/golden-glove',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RecordsGoldenBootRoute = RecordsGoldenBootRouteImport.update({
   id: '/records_/golden-boot',
   path: '/records/golden-boot',
@@ -271,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/records/fastest-goals': typeof RecordsFastestGoalsRoute
   '/records/golden-ball': typeof RecordsGoldenBallRoute
   '/records/golden-boot': typeof RecordsGoldenBootRoute
+  '/records/golden-glove': typeof RecordsGoldenGloveRoute
   '/records/most-appearances': typeof RecordsMostAppearancesRoute
   '/records/most-assists': typeof RecordsMostAssistsRoute
   '/records/most-decorated': typeof RecordsMostDecoratedRoute
@@ -311,6 +318,7 @@ export interface FileRoutesByTo {
   '/records/fastest-goals': typeof RecordsFastestGoalsRoute
   '/records/golden-ball': typeof RecordsGoldenBallRoute
   '/records/golden-boot': typeof RecordsGoldenBootRoute
+  '/records/golden-glove': typeof RecordsGoldenGloveRoute
   '/records/most-appearances': typeof RecordsMostAppearancesRoute
   '/records/most-assists': typeof RecordsMostAssistsRoute
   '/records/most-decorated': typeof RecordsMostDecoratedRoute
@@ -352,6 +360,7 @@ export interface FileRoutesById {
   '/records_/fastest-goals': typeof RecordsFastestGoalsRoute
   '/records_/golden-ball': typeof RecordsGoldenBallRoute
   '/records_/golden-boot': typeof RecordsGoldenBootRoute
+  '/records_/golden-glove': typeof RecordsGoldenGloveRoute
   '/records_/most-appearances': typeof RecordsMostAppearancesRoute
   '/records_/most-assists': typeof RecordsMostAssistsRoute
   '/records_/most-decorated': typeof RecordsMostDecoratedRoute
@@ -394,6 +403,7 @@ export interface FileRouteTypes {
     | '/records/fastest-goals'
     | '/records/golden-ball'
     | '/records/golden-boot'
+    | '/records/golden-glove'
     | '/records/most-appearances'
     | '/records/most-assists'
     | '/records/most-decorated'
@@ -434,6 +444,7 @@ export interface FileRouteTypes {
     | '/records/fastest-goals'
     | '/records/golden-ball'
     | '/records/golden-boot'
+    | '/records/golden-glove'
     | '/records/most-appearances'
     | '/records/most-assists'
     | '/records/most-decorated'
@@ -474,6 +485,7 @@ export interface FileRouteTypes {
     | '/records_/fastest-goals'
     | '/records_/golden-ball'
     | '/records_/golden-boot'
+    | '/records_/golden-glove'
     | '/records_/most-appearances'
     | '/records_/most-assists'
     | '/records_/most-decorated'
@@ -515,6 +527,7 @@ export interface RootRouteChildren {
   RecordsFastestGoalsRoute: typeof RecordsFastestGoalsRoute
   RecordsGoldenBallRoute: typeof RecordsGoldenBallRoute
   RecordsGoldenBootRoute: typeof RecordsGoldenBootRoute
+  RecordsGoldenGloveRoute: typeof RecordsGoldenGloveRoute
   RecordsMostAppearancesRoute: typeof RecordsMostAppearancesRoute
   RecordsMostAssistsRoute: typeof RecordsMostAssistsRoute
   RecordsMostDecoratedRoute: typeof RecordsMostDecoratedRoute
@@ -736,6 +749,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecordsMostAppearancesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/records_/golden-glove': {
+      id: '/records_/golden-glove'
+      path: '/records/golden-glove'
+      fullPath: '/records/golden-glove'
+      preLoaderRoute: typeof RecordsGoldenGloveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/records_/golden-boot': {
       id: '/records_/golden-boot'
       path: '/records/golden-boot'
@@ -827,6 +847,7 @@ const rootRouteChildren: RootRouteChildren = {
   RecordsFastestGoalsRoute: RecordsFastestGoalsRoute,
   RecordsGoldenBallRoute: RecordsGoldenBallRoute,
   RecordsGoldenBootRoute: RecordsGoldenBootRoute,
+  RecordsGoldenGloveRoute: RecordsGoldenGloveRoute,
   RecordsMostAppearancesRoute: RecordsMostAppearancesRoute,
   RecordsMostAssistsRoute: RecordsMostAssistsRoute,
   RecordsMostDecoratedRoute: RecordsMostDecoratedRoute,

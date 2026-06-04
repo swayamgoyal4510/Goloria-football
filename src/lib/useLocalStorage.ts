@@ -40,11 +40,6 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
   };
 
   useEffect(() => {
-    setStoredValue(readValue());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
     const handleStorageChange = () => {
       setStoredValue(readValue());
     };

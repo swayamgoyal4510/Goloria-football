@@ -39,6 +39,7 @@ function RecordsHub() {
           if (cat.id === "fastest-goals") routePath = "/records/fastest-goals";
           if (cat.id === "youngest-players") routePath = "/records/youngest-players";
           if (cat.id === "oldest-players") routePath = "/records/oldest-players";
+          if (cat.id === "golden-glove") routePath = "/records/golden-glove";
 
           return (
             <Link

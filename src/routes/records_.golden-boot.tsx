@@ -113,7 +113,7 @@ function GoldenBootPage() {
             <div key={`${award.year}-${award.winner}`} className="relative rounded-2xl bg-[var(--card)] border border-border-subtle overflow-hidden flex flex-col p-4">
               <div className="flex items-start gap-3 mb-3">
                 <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 font-black text-sm shrink-0">
-                  {award.year}
+                  {sortBy === "goals-desc" ? `#${idx + 1}` : award.year}
                 </div>
                 
                 <div className="flex-1 min-w-0 pt-0.5">

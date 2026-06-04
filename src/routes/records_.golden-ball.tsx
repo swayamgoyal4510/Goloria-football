@@ -22,7 +22,7 @@ const GOLDEN_BALL_DATA = [
   { year: 1982, winner: "Paolo Rossi", country: "Italy", host: "Spain", summary: "Returned from suspension to score crucial goals and lead Italy to the title." }
 ];
 
-type SortOption = "year-desc" | "year-asc" | "nation-asc";
+type SortOption = "year-desc" | "year-asc";
 
 function GoldenBallPage() {
   const [sortBy, setSortBy] = useState<SortOption>("year-desc");
@@ -33,10 +33,6 @@ function GoldenBallPage() {
     list.sort((a, b) => {
       if (sortBy === "year-desc") return b.year - a.year;
       if (sortBy === "year-asc") return a.year - b.year;
-      if (sortBy === "nation-asc") {
-        if (a.country === b.country) return b.year - a.year;
-        return a.country.localeCompare(b.country);
-      }
       return 0;
     });
 
@@ -68,7 +64,7 @@ function GoldenBallPage() {
       </div>
 
       <div className="mb-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        {(["year-desc", "year-asc", "nation-asc"] as const).map((opt) => (
+        {(["year-desc", "year-asc"] as const).map((opt) => (
           <button
             key={opt}
             onClick={() => setSortBy(opt)}
@@ -78,7 +74,7 @@ function GoldenBallPage() {
                 : "bg-[var(--card)] border border-border-subtle text-muted-foreground hover:bg-hover hover:text-foreground"
             }`}
           >
-            {opt === "year-desc" ? "Newest" : opt === "year-asc" ? "Oldest" : "By Nation"}
+            {opt === "year-desc" ? "Newest" : "Oldest"}
           </button>
         ))}
       </div>

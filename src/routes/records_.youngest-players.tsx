@@ -47,7 +47,7 @@ function YoungestPlayersPage() {
     <PageShell>
       <PageHeader 
         title="Youngest Players" 
-        subtitle="The youngest talent to appear on the world stage" 
+        subtitle="Teenage prodigies who took the World Cup by storm" 
         hideSeasonSelector 
         backTo="/records" 
       />

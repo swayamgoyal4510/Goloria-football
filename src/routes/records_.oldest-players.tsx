@@ -47,7 +47,7 @@ function OldestPlayersPage() {
     <PageShell>
       <PageHeader 
         title="Oldest Players" 
-        subtitle="The greatest veterans to grace the World Cup" 
+        subtitle="Veterans who defied time on football's biggest stage" 
         hideSeasonSelector 
         backTo="/records" 
       />

@@ -54,7 +54,7 @@ function MostDecoratedPage() {
   }, []);
 
   const processedData = useMemo(() => {
-    let result = [...rawData];
+    const result = [...rawData];
 
     result.sort((a, b) => {
       if (sortBy === "total-desc") {
@@ -68,23 +68,9 @@ function MostDecoratedPage() {
       return 0;
     });
 
-    let fullSorted = [...rawData].sort((a, b) => {
-      if (sortBy === "total-desc") {
-        if (b.rawTotal !== a.rawTotal) return b.rawTotal - a.rawTotal;
-        return b.rawTitles - a.rawTitles;
-      }
-      if (sortBy === "titles-desc") {
-        if (b.rawTitles !== a.rawTitles) return b.rawTitles - a.rawTitles;
-        return b.rawTotal - a.rawTotal;
-      }
-      return 0;
-    });
-    
-    fullSorted.forEach((item, idx) => {
-      const inResult = result.find(r => r.id === item.id);
-      if (inResult) {
-        inResult.rank = idx + 1;
-      }
+    // Rank badges always reflect the active sort order
+    result.forEach((item, idx) => {
+      item.rank = idx + 1;
     });
 
     // Dynamically adjust mainStatValue and mainStatLabel based on the selected tab

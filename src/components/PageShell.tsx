@@ -34,7 +34,7 @@ export function SeasonSelector() {
         </button>
       </Drawer.Trigger>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
+        <Drawer.Overlay className="fixed inset-0 z-50 bg-black/60" />
         <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mt-24 flex h-[80vh] flex-col rounded-t-[32px] border-t border-border bg-card">
           <div className="mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-white/20" />
           <div className="flex flex-1 flex-col overflow-y-auto px-6 py-6 pb-12 no-scrollbar">

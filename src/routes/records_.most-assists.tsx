@@ -59,7 +59,7 @@ function MostAssistsPage() {
 
   // 2. Sort Data
   const processedData = useMemo(() => {
-    let result = [...rawData];
+    const result = [...rawData];
 
     result.sort((a, b) => {
       if (sortBy === "assists-desc") {
@@ -71,19 +71,23 @@ function MostAssistsPage() {
       return 0;
     });
 
-    let fullSorted = [...rawData].sort((a, b) => {
-      if (b.rawAssists !== a.rawAssists) return b.rawAssists - a.rawAssists;
-      return a.rawMatches - b.rawMatches;
-    });
-    
-    fullSorted.forEach((item, idx) => {
-      const inResult = result.find(r => r.id === item.id);
-      if (inResult) {
-        inResult.rank = idx + 1;
+    return result.map((item, idx) => {
+      let val: string | number = item.rawAssists;
+      let lbl = "Assists";
+      if (sortBy === "matches-desc") {
+        val = item.rawMatches;
+        lbl = "Matches";
+      } else if (sortBy === "apg-desc") {
+        val = item.rawApg.toFixed(2);
+        lbl = "APG";
       }
+      return {
+        ...item,
+        rank: idx + 1,
+        mainStatValue: val,
+        mainStatLabel: lbl
+      };
     });
-
-    return result;
   }, [rawData, sortBy]);
 
   const topApgPlayer = [...rawData].sort((a, b) => b.rawApg - a.rawApg)[0];

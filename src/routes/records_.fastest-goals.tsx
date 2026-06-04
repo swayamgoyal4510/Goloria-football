@@ -44,7 +44,7 @@ function FastestGoalsPage() {
     <PageShell>
       <PageHeader 
         title="Fastest Goals" 
-        subtitle="The quickest strikes in World Cup history" 
+        subtitle="Lightning-fast strikes that stunned the global stage" 
         hideSeasonSelector 
         backTo="/records" 
       />

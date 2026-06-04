@@ -63,7 +63,7 @@ function TopScorersPage() {
 
   // 2. Sort Data
   const processedData = useMemo(() => {
-    let result = [...rawData];
+    const result = [...rawData];
 
     // Sort
     result.sort((a, b) => {
@@ -76,20 +76,23 @@ function TopScorersPage() {
       return 0;
     });
 
-    // Assign rank based on goals
-    let fullSorted = [...rawData].sort((a, b) => {
-      if (b.rawGoals !== a.rawGoals) return b.rawGoals - a.rawGoals;
-      return a.rawMatches - b.rawMatches;
-    });
-    
-    fullSorted.forEach((item, idx) => {
-      const inResult = result.find(r => r.id === item.id);
-      if (inResult) {
-        inResult.rank = idx + 1;
+    return result.map((item, idx) => {
+      let val: string | number = item.rawGoals;
+      let lbl = "Goals";
+      if (sortBy === "matches-desc") {
+        val = item.rawMatches;
+        lbl = "Matches";
+      } else if (sortBy === "gpg-desc") {
+        val = item.rawGpg.toFixed(2);
+        lbl = "GPG";
       }
+      return {
+        ...item,
+        rank: idx + 1,
+        mainStatValue: val,
+        mainStatLabel: lbl
+      };
     });
-
-    return result;
   }, [rawData, sortBy]);
 
   // Quick Stats
