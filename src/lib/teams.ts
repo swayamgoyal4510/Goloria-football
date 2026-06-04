@@ -184,5 +184,10 @@ export const NATIONAL_TEAMS: Team[] = [
   { id: "bwa", name: "Botswana", code: "BOT" },
   { id: "lso", name: "Lesotho", code: "LES" },
   { id: "swz", name: "Eswatini", code: "SWZ" },
-  { id: "mwi", name: "Malawi", code: "MWI" }
+  { id: "mwi", name: "Malawi", code: "MWI" },
+  { id: "frg", name: "West Germany", code: "FRG" },
+  { id: "gdr", name: "East Germany", code: "GDR" },
+  { id: "urs", name: "Soviet Union", code: "URS" },
+  { id: "yug", name: "Yugoslavia", code: "YUG" },
+  { id: "tch", name: "Czechoslovakia", code: "TCH" }
 ].sort((a, b) => a.name.localeCompare(b.name));

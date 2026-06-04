@@ -3,7 +3,7 @@ export function LusailIcon({ size = 90, className = "" }: { size?: number; class
     <svg
       width={size}
       height={size * 0.8}
-      viewBox="0 0 100 80"
+      viewBox="-5 -4 110 88"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.2"

@@ -189,8 +189,8 @@ export const ICONIC_STADIUMS: IconicStadium[] = [
     hosted: "1950 & 2014 Finals",
     badge: "🏆 2×",
     statYears: "1950 & 2014",
-    gradient: "linear-gradient(135deg, #1a3a2a, #8B6914)",
-    accentColor: "#8B6914",
+    gradient: "linear-gradient(135deg, #111116 20%, #2b1b42 100%)",
+    accentColor: "#584282",
     stadiumKey: "maracana",
     description: "The spiritual home of Brazilian football. Held a record 199,854 spectators for the 1950 decider against Uruguay — a figure that will never be surpassed.",
     keyMoments: [
@@ -209,8 +209,8 @@ export const ICONIC_STADIUMS: IconicStadium[] = [
     hosted: "1970 & 1986 Finals",
     badge: "🏆 2×",
     statYears: "1970 & 1986",
-    gradient: "linear-gradient(135deg, #1d3a1a, #6b1a0a)",
-    accentColor: "#6b1a0a",
+    gradient: "linear-gradient(135deg, #0f121a 20%, #15223e 100%)",
+    accentColor: "#324873",
     stadiumKey: "azteca",
     description: "The only stadium in history to have hosted two World Cup finals. Witnessed Pelé's triumph in 1970 and Maradona's Hand of God and Goal of the Century in 1986.",
     keyMoments: [
@@ -229,8 +229,8 @@ export const ICONIC_STADIUMS: IconicStadium[] = [
     hosted: "1966 Final",
     badge: "🏆 '66",
     statYears: "1966",
-    gradient: "linear-gradient(135deg, #0e1a3a, #7a1020)",
-    accentColor: "#7a1020",
+    gradient: "linear-gradient(135deg, #111116 20%, #2b1b42 100%)",
+    accentColor: "#584282",
     stadiumKey: "wembley",
     description: "England's only World Cup triumph. Bobby Moore lifted the Jules Rimet Trophy in front of 96,924 fans on 30 July 1966, after a 4–2 victory over West Germany.",
     keyMoments: [
@@ -249,8 +249,8 @@ export const ICONIC_STADIUMS: IconicStadium[] = [
     hosted: "2022 Final",
     badge: "🏆 '22",
     statYears: "2022",
-    gradient: "linear-gradient(135deg, #2a0d1a, #8B6400)",
-    accentColor: "#8B6400",
+    gradient: "linear-gradient(135deg, #0f121a 20%, #15223e 100%)",
+    accentColor: "#324873",
     stadiumKey: "lusail",
     description: "The golden bowl that hosted arguably the greatest World Cup final ever played. Argentina beat France on penalties after a 3–3 draw in which Mbappé scored a hat-trick.",
     keyMoments: [

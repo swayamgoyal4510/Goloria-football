@@ -70,7 +70,7 @@ function PlayerProfilePage() {
             <StatCard 
               icon={<MapPin className="w-3.5 h-3.5 text-emerald-500" />} 
               label="World Cups" 
-              value={details?.career?.appearances ?? player.worldCups.length ?? "—"} 
+              value={details?.career?.appearances ?? "—"} 
             />
             <StatCard 
               icon={<Timer className="w-3.5 h-3.5 text-blue-500" />} 
@@ -180,7 +180,7 @@ function PlayerProfilePage() {
           <div className="bg-[var(--card)] border border-border-subtle rounded-2xl p-5 space-y-4">
             <div>
               <p className="text-[14px] leading-relaxed text-[#c0c0c0]">
-                {details?.legacy?.summary || `${player.name} is a World Cup legend who represented ${player.country} across ${player.worldCups.length} tournaments.`}
+                {details?.legacy?.summary || `${player.name} is a World Cup legend who represented ${player.country}.`}
               </p>
             </div>
             {details?.legacy?.rememberedFor && (

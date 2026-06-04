@@ -1,46 +1,59 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/PageShell";
 import { ChevronRight } from "lucide-react";
+import { 
+  HandOfGodIcon, 
+  ZidaneIcon, 
+  GoalOfCenturyIcon, 
+  IniestaIcon, 
+  JamesRodriguezIcon, 
+  MessiTrophyIcon 
+} from "@/components/moment-icons";
 
 export const Route = createFileRoute("/moments")({
   component: MomentsHub,
 });
 
+const PURPLE_GRADIENT = "linear-gradient(135deg, #111116 20%, #2b1b42 100%)";
+const NAVY_GRADIENT = "linear-gradient(135deg, #0f121a 20%, #15223e 100%)";
+
 const ALL_MOMENTS = [
-  { id: "hand-of-god", year: "1986", title: "Hand of God", image: "https://upload.wikimedia.org/wikipedia/commons/6/67/Maradona_vs_england.jpg" },
-  { id: "goal-of-century", year: "1986", title: "Goal of the Century", image: "/images/historic/wc_1998.jpg" }, // placeholder
-  { id: "zidane-headbutt", year: "2006", title: "Zidane Headbutt", image: "https://upload.wikimedia.org/wikipedia/commons/1/19/Zinedine_zidane_wcf_2006-edit.jpg" },
-  { id: "iniesta-wins-it", year: "2010", title: "Iniesta Wins It", image: "/images/historic/wc_2010.jpg" },
-  { id: "james-breakout", year: "2014", title: "James Rodriguez Breakout", image: "/images/historic/wc_2014.jpg" },
-  { id: "messi-lifts-trophy", year: "2022", title: "Messi Lifts The Trophy", image: "https://upload.wikimedia.org/wikipedia/commons/6/65/Argentina_3-3_Francia_-_Copa_Mundial_2022_-_Argentina_campe%C3%B3n.jpg" },
+  { id: "hand-of-god", year: "1986", title: "Hand of God", Icon: HandOfGodIcon, gradient: PURPLE_GRADIENT },
+  { id: "goal-of-century", year: "1986", title: "Goal of the Century", Icon: GoalOfCenturyIcon, gradient: NAVY_GRADIENT },
+  { id: "zidane-headbutt", year: "2006", title: "Zidane Headbutt", Icon: ZidaneIcon, gradient: PURPLE_GRADIENT },
+  { id: "iniesta-wins-it", year: "2010", title: "Iniesta Wins It", Icon: IniestaIcon, gradient: NAVY_GRADIENT },
+  { id: "james-breakout", year: "2014", title: "James Rodriguez Breakout", Icon: JamesRodriguezIcon, gradient: PURPLE_GRADIENT },
+  { id: "messi-lifts-trophy", year: "2022", title: "Messi Lifts The Trophy", Icon: MessiTrophyIcon, gradient: NAVY_GRADIENT },
 ];
 
 function MomentsHub() {
   return (
     <PageShell>
       <PageHeader title="Defining Moments" subtitle="Unforgettable flashes of World Cup brilliance" />
-      
+
       <div className="flex flex-col gap-4 mt-4">
         {ALL_MOMENTS.map((moment) => (
           <Link
             key={moment.id}
             to="/moments/$momentId"
             params={{ momentId: moment.id }}
-            className="group relative overflow-hidden rounded-2xl bg-[var(--card)] border border-border-subtle h-[90px] w-full flex items-end"
+            className="group relative overflow-hidden rounded-2xl border border-border-subtle h-[72px] w-full flex items-center transition-transform active:scale-[0.98]"
+            style={{ background: moment.gradient }}
           >
-            <img 
-              src={moment.image} 
-              alt={moment.title}
-              className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-80"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent z-10" />
-            <div className="relative z-20 p-4 w-full flex justify-between items-center">
+            {/* The illustration */}
+            <div className="absolute right-2 top-0 bottom-0 flex items-center justify-end opacity-90 group-hover:opacity-100 transition-opacity">
+              <moment.Icon size={96} className="text-white/85" />
+            </div>
+
+            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none" />
+
+            <div className="relative z-20 px-4 w-full flex justify-between items-center">
               <div>
-                <div className="text-lg font-bold text-foreground mb-0.5 leading-tight">{moment.title}</div>
-                <div className="text-[12px] font-semibold text-muted-foreground">{moment.year}</div>
+                <div className="text-[10px] font-bold text-white/50 mb-0.5 tracking-widest">{moment.year}</div>
+                <div className="text-[15px] font-bold text-white leading-tight">{moment.title}</div>
               </div>
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-hover-strong backdrop-blur-md transition-colors group-hover:bg-hover-strong border border-border-subtle">
-                <ChevronRight className="h-4 w-4 text-foreground" />
+              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 border border-white/10 group-hover:bg-white/20 transition-colors">
+                <ChevronRight className="h-3 w-3 text-white/80" />
               </div>
             </div>
           </Link>

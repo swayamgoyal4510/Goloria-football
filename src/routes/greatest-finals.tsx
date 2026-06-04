@@ -1,10 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader, Flag } from "@/components/PageShell";
 import { Trophy } from "lucide-react";
+import {
+  ArgentinaFranceIcon,
+  ZidaneIcon,
+  CrossbarIcon,
+  MaracanazoIcon,
+} from "@/components/moment-icons";
 
 export const Route = createFileRoute("/greatest-finals")({
   component: GreatestFinalsHub,
 });
+
+const PURPLE_GRADIENT = "linear-gradient(135deg, #111116 20%, #2b1b42 100%)";
+const NAVY_GRADIENT = "linear-gradient(135deg, #0f121a 20%, #15223e 100%)";
+const FALLBACK_GRADIENT = "linear-gradient(135deg, #18181b 20%, #000000 100%)";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const FINAL_ILLUSTRATIONS: Record<string, { Icon: any; gradient: string }> = {
+  "2022": { Icon: ArgentinaFranceIcon, gradient: PURPLE_GRADIENT },
+  "2006": { Icon: ZidaneIcon, gradient: NAVY_GRADIENT },
+  "1966": { Icon: CrossbarIcon, gradient: PURPLE_GRADIENT },
+  "1950": { Icon: MaracanazoIcon, gradient: NAVY_GRADIENT },
+};
 
 const FINALS = [
   {
@@ -110,31 +128,62 @@ const FINALS = [
 ];
 
 function FinalCard({ final }: { final: typeof FINALS[0] }) {
+  const editorial = FINAL_ILLUSTRATIONS[final.year];
+
   return (
     <div className="rounded-2xl bg-[var(--card)] border border-border-subtle overflow-hidden shadow-sm flex flex-col">
-      <div className="relative h-28 w-full overflow-hidden bg-gradient-to-br from-zinc-800 to-black flex items-center justify-between px-8">
-        <div className="absolute inset-0 flex items-center justify-center opacity-10">
-          <Trophy className="w-32 h-32 text-gold-text" strokeWidth={0.5} />
+      {editorial ? (
+        <div
+          className="relative h-[72px] w-full overflow-hidden flex items-center justify-between px-6"
+          style={{ background: editorial.gradient }}
+        >
+          {/* Illustration — centered, faded to not overpower the text */}
+          <div className="absolute inset-0 flex items-center justify-center opacity-[0.85]">
+            <editorial.Icon size={120} className="text-white/60" />
+          </div>
+          {/* Left: team + flag */}
+          <div className="relative z-10 flex flex-col items-center">
+            <Flag code={final.team1Code} className="!w-7 !h-7 shadow-xl ring-1 ring-white/20" />
+            <span className="mt-1 text-[8px] font-black text-white uppercase tracking-widest">{final.team1}</span>
+          </div>
+          {/* Center: year */}
+          <div className="relative z-10 flex flex-col items-center">
+            <span className="text-white/40 text-[8px] font-bold tracking-widest uppercase">Final</span>
+            <span className="text-xl font-black text-white/90 leading-none mt-0.5">{final.year}</span>
+          </div>
+          {/* Right: team + flag */}
+          <div className="relative z-10 flex flex-col items-center">
+            <Flag code={final.team2Code} className="!w-7 !h-7 shadow-xl ring-1 ring-white/20" />
+            <span className="mt-1 text-[8px] font-black text-white uppercase tracking-widest">{final.team2}</span>
+          </div>
         </div>
+      ) : (
+        <div 
+          className="relative h-[72px] w-full overflow-hidden flex items-center justify-between px-6"
+          style={{ background: FALLBACK_GRADIENT }}
+        >
+          <div className="absolute inset-0 flex items-center justify-center opacity-[0.08]">
+            <Trophy className="w-20 h-20 text-white" strokeWidth={1} />
+          </div>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.05)_0%,_transparent_60%)]" />
 
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/5 to-transparent opacity-50" />
-
-        <div className="relative z-10 flex flex-col items-center">
-          <Flag code={final.team1Code} className="!w-10 !h-10 shadow-xl ring-2 ring-white/10" />
-          <span className="mt-1.5 text-[9px] font-black text-white uppercase tracking-widest">{final.team1}</span>
+          {/* Left: team + flag */}
+          <div className="relative z-10 flex flex-col items-center">
+            <Flag code={final.team1Code} className="!w-7 !h-7 shadow-xl ring-1 ring-white/20" />
+            <span className="mt-1 text-[8px] font-black text-white uppercase tracking-widest">{final.team1}</span>
+          </div>
+          {/* Center: year */}
+          <div className="relative z-10 flex flex-col items-center">
+            <span className="text-white/30 text-[8px] font-bold tracking-widest uppercase">Final</span>
+            <span className="text-xl font-black text-white/70 leading-none mt-0.5">{final.year}</span>
+          </div>
+          {/* Right: team + flag */}
+          <div className="relative z-10 flex flex-col items-center">
+            <Flag code={final.team2Code} className="!w-7 !h-7 shadow-xl ring-1 ring-white/20" />
+            <span className="mt-1 text-[8px] font-black text-white uppercase tracking-widest">{final.team2}</span>
+          </div>
         </div>
-
-        <div className="relative z-10 flex flex-col items-center pb-2">
-          <span className="text-gold/50 text-[9px] font-bold tracking-widest uppercase mb-0.5">Final</span>
-          <span className="text-3xl font-black text-gold-text leading-none">{final.year}</span>
-          <span className="text-muted-foreground/50 text-[10px] font-black mt-1 uppercase">VS</span>
-        </div>
-
-        <div className="relative z-10 flex flex-col items-center">
-          <Flag code={final.team2Code} className="!w-10 !h-10 shadow-xl ring-2 ring-white/10" />
-          <span className="mt-1.5 text-[9px] font-black text-white uppercase tracking-widest">{final.team2}</span>
-        </div>
-      </div>
+      )}
 
       <div className="p-3.5 space-y-2.5 bg-[var(--card)]">
         <div className="mb-1.5 flex items-center justify-between">

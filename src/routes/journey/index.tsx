@@ -48,6 +48,9 @@ function JourneyHub() {
               src={j.image} 
               alt={`${j.year} World Cup`} 
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" 
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-10" />
             

@@ -52,7 +52,6 @@ export async function apiFootball<T>(path: string): Promise<T> {
   const key =
     (cfEnv as unknown as { API_FOOTBALL_KEY?: string }).API_FOOTBALL_KEY?.trim() ??
     process.env.API_FOOTBALL_KEY?.trim();
-  console.log("KEY FOUND =", !!key);
 
 if (!key || key === "YOUR_API_KEY_HERE") {
   throw new Error(

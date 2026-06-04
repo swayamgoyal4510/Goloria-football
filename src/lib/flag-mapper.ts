@@ -83,6 +83,11 @@ export const TLA_TO_ISO: Record<string, string> = {
   UAE: "ae",
   ARE: "ae",
   UZB: "uz",
+  FRG: "de",
+  GDR: "de",
+  URS: "ru",
+  YUG: "rs",
+  TCH: "cz",
 };
 
 export function getFlagUrl(tla: string): string | null {
