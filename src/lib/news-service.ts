@@ -203,7 +203,7 @@ export const getLiveNews = createServerFn({ method: "GET" })
       const ogPromises = [];
       
       for (const article of dedupedArticles) {
-        if (article.image.startsWith('placeholder:') && ogFetched < 3) {
+        if (article.image.startsWith('placeholder:') && ogFetched < 15) {
           ogFetched++;
           ogPromises.push(
             fetchOpenGraphImage(article.url).then(ogUrl => {

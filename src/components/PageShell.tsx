@@ -144,8 +144,6 @@ function hueFrom(code: string) {
 
 export const Flag = memo(function Flag({
   code,
-  // `crest` is accepted for API compatibility but intentionally NOT rendered —
-  // we use clean minimal monogram badges instead of official club/federation crests.
   crest: _crest,
   className = "",
 }: {
@@ -153,31 +151,37 @@ export const Flag = memo(function Flag({
   crest?: string;
   className?: string;
 }) {
+  const [error, setError] = useState(false);
   const label = (code || "?").slice(0, 3).toUpperCase();
   const flagUrl = getFlagUrl(label);
 
-  if (flagUrl) {
+  if (flagUrl && !error) {
     return (
       <img
         src={flagUrl}
         alt={label}
         className={"h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-border-subtle " + className}
+        onError={() => {
+           console.warn(`[Flag System] Failed to load flag image for: ${label}`);
+           setError(true);
+        }}
       />
     );
   }
 
-  const hue = hueFrom(label);
-  const bg = `linear-gradient(135deg, hsl(${hue} 45% 22%), hsl(${(hue + 30) % 360} 50% 14%))`;
+  // Generic country flag placeholder instead of CSS monogram
   return (
     <div
       aria-label={label}
       className={
-        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold tracking-wider text-foreground ring-1 ring-gold/25 " +
+        "flex shrink-0 items-center justify-center rounded-full bg-black/40 text-muted-foreground ring-1 ring-border-subtle h-10 w-10 " +
         className
       }
-      style={{ background: bg }}
     >
-      {label}
+      <svg xmlns="http://www.w3.org/2000/svg" width="50%" height="50%" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+        <line x1="4" y1="22" x2="4" y2="15"></line>
+      </svg>
     </div>
   );
 });

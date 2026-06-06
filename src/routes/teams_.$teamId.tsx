@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { PageShell, PageHeader, Flag, LoadingBlock, ErrorBlock } from "@/components/PageShell";
 import { getTeamProfile } from "@/lib/football.functions";
+import fifaRankings from "@/data/fifa-rankings.json";
 
 export const Route = createFileRoute("/teams_/$teamId")({
   component: TeamDetailsPage,
@@ -37,6 +38,12 @@ function TeamDetailsPage() {
   }
 
   const { team, coach, squad, stats } = query.data;
+
+  // Merge live ranking data
+  const liveRank = fifaRankings.find((r: any) => r.code === team.code);
+  const displayRank = liveRank?.rankingPosition ?? team.ranking;
+  const displayPoints = liveRank?.rankingPoints;
+  const lastUpdated = liveRank?.lastUpdated;
 
   // Group squad by position
   const goalkeepers = squad.filter(p => p.position === "Goalkeeper");
@@ -81,15 +88,13 @@ function TeamDetailsPage() {
           <Flag code={team.code} className="w-full h-full object-cover" />
         </div>
         <h1 className="text-2xl font-black text-foreground">{team.name}</h1>
-        <div className="flex items-center gap-2 mt-2">
-          {team.ranking && (
-            <span className="bg-gold/20 text-gold border border-gold/30 px-2.5 py-0.5 rounded text-xs font-bold tracking-wider">
-              FIFA Rank: {team.ranking}
-            </span>
-          )}
-          {team.confederation && (
-            <span className="bg-white/10 text-white/80 border border-white/10 px-2.5 py-0.5 rounded text-xs font-bold tracking-wider">
-              {team.confederation}
+        <div className="flex flex-col items-center gap-1 mt-2">
+          <span className="text-[14px] font-semibold text-muted-foreground">
+            {displayRank ? `Rank #${displayRank}` : "Unranked"}
+          </span>
+          {displayPoints && (
+            <span className="text-[13px] text-gold/90 font-medium">
+              {displayPoints} pts
             </span>
           )}
         </div>

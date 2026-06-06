@@ -1,0 +1,274 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState, useMemo } from "react";
+import { PageShell, PageHeader, Flag } from "@/components/PageShell";
+import { WC_2026_FIXTURES } from "@/data/wc2026-fixtures";
+import { WC_2026_GROUPS } from "@/data/wc2026-groups";
+import { CalendarDays, MapPin, Clock } from "lucide-react";
+
+export const Route = createFileRoute("/fixtures")({
+  component: FixturesPage,
+});
+
+function getCountdown(dateStr: string) {
+  const diffMs = new Date(dateStr).getTime() - Date.now();
+  if (diffMs <= 0) return "Live or Ended";
+
+  const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  if (days > 0) return `Starts in ${days} day${days > 1 ? 's' : ''}`;
+  
+  const hours = Math.floor(diffMs / (1000 * 60 * 60));
+  if (hours > 0) return `Starts in ${hours} hour${hours > 1 ? 's' : ''}`;
+
+  const mins = Math.floor(diffMs / (1000 * 60));
+  return `Starts in ${mins} min${mins > 1 ? 's' : ''}`;
+}
+
+const STAGES = [
+  "All",
+  "Group Stage",
+  "Round of 32",
+  "Round of 16",
+  "Quarter-finals",
+  "Semi-finals",
+  "Third-place Playoff",
+  "Final",
+];
+
+function isTla(str: string) {
+  return str.length === 3 && str === str.toUpperCase();
+}
+
+function FixtureCard({ match, showCountdown = false }: { match: any, showCountdown?: boolean }) {
+  const date = new Date(match.utcDate);
+  const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const dateStr = date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+
+  return (
+    <div className="rounded-2xl bg-[var(--card)] border border-border-subtle p-4 mb-3 flex flex-col relative overflow-hidden">
+      <div className="flex justify-between items-start mb-4">
+        <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest bg-[var(--card-2)] px-2 py-1 rounded-md">
+          {match.stage} {match.group ? `• ${match.group}` : ""}
+        </div>
+        <div className="text-right">
+          <div className="text-xs font-bold text-foreground flex items-center justify-end gap-1">
+            <CalendarDays className="w-3 h-3 text-muted-foreground" /> {dateStr}
+          </div>
+          <div className="text-[10px] text-muted-foreground flex items-center justify-end gap-1 mt-0.5">
+            <Clock className="w-3 h-3" /> {timeStr}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between mb-4">
+        {/* Home */}
+        <div className="flex flex-col items-center gap-2 flex-1">
+          {isTla(match.homeTeam) ? (
+            <Flag code={match.homeTeam} className="!w-12 !h-12 shadow-sm" />
+          ) : (
+            <div className="w-12 h-12 rounded-full border border-dashed border-border-subtle flex items-center justify-center bg-black/20 text-muted-foreground text-xs font-bold">?</div>
+          )}
+          <span className="text-xs font-bold text-center leading-tight min-h-[30px] flex items-center">{match.homeTeam}</span>
+        </div>
+
+        {/* Center VS */}
+        <div className="flex flex-col items-center justify-center px-4">
+          <div className="text-[10px] font-bold text-muted-foreground bg-black/30 px-2 py-1 rounded-full mb-1">VS</div>
+          {showCountdown && (
+            <div className="text-[10px] font-bold text-gold text-center whitespace-nowrap bg-gold/10 px-2 py-1 rounded-md">
+              {getCountdown(match.utcDate)}
+            </div>
+          )}
+        </div>
+
+        {/* Away */}
+        <div className="flex flex-col items-center gap-2 flex-1">
+          {isTla(match.awayTeam) ? (
+            <Flag code={match.awayTeam} className="!w-12 !h-12 shadow-sm" />
+          ) : (
+             <div className="w-12 h-12 rounded-full border border-dashed border-border-subtle flex items-center justify-center bg-black/20 text-muted-foreground text-xs font-bold">?</div>
+          )}
+          <span className="text-xs font-bold text-center leading-tight min-h-[30px] flex items-center">{match.awayTeam}</span>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground bg-[var(--card-2)] p-2 rounded-lg border border-border/50">
+        <MapPin className="w-3 h-3 shrink-0" />
+        <span className="truncate">{match.stadium}, {match.city}</span>
+      </div>
+    </div>
+  );
+}
+
+function FixturesPage() {
+  const [activeTab, setActiveTab] = useState<"Today" | "Upcoming" | "By Group" | "All Matches">("Upcoming");
+  const [filterStage, setFilterStage] = useState("All");
+  const [selectedGroup, setSelectedGroup] = useState("A");
+
+  const todayStr = new Date().toDateString();
+  
+  const todayMatches = useMemo(() => {
+    return WC_2026_FIXTURES.filter(m => new Date(m.utcDate).toDateString() === todayStr);
+  }, [todayStr]);
+
+  const upcomingMatches = useMemo(() => {
+    const now = Date.now();
+    return WC_2026_FIXTURES.filter(m => new Date(m.utcDate).getTime() > now).sort((a, b) => new Date(a.utcDate).getTime() - new Date(b.utcDate).getTime());
+  }, []);
+
+  const allFilteredMatches = useMemo(() => {
+    let matches = WC_2026_FIXTURES;
+    if (filterStage !== "All") {
+      matches = matches.filter(m => m.stage === filterStage);
+    }
+    return matches.sort((a, b) => new Date(a.utcDate).getTime() - new Date(b.utcDate).getTime());
+  }, [filterStage]);
+
+  return (
+    <PageShell>
+      <PageHeader title="Fixtures" showBackButton hideSeasonSelector />
+
+      {/* Tabs */}
+      <div className="flex overflow-x-auto gap-2 no-scrollbar mb-6 snap-x pb-2">
+        {["Today", "Upcoming", "By Group", "All Matches"].map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab as any)}
+            className={`snap-start shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-colors ${
+              activeTab === tab
+                ? "bg-foreground text-background"
+                : "bg-[var(--card-2)] text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+
+      {/* TODAY TAB */}
+      {activeTab === "Today" && (
+        <div className="animate-fade-in">
+          {todayMatches.length > 0 ? (
+            todayMatches.map(m => <FixtureCard key={m.matchId} match={m} />)
+          ) : (
+            <div className="flex flex-col items-center justify-center py-20 text-center glass-card rounded-3xl border border-border-subtle p-8 mt-4">
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                <CalendarDays className="w-8 h-8 text-primary" />
+              </div>
+              <h3 className="text-xl font-bold text-foreground mb-2">No matches today</h3>
+              <p className="text-sm text-muted-foreground max-w-[250px] leading-relaxed">
+                The FIFA World Cup 2026 begins on June 11, 2026.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* UPCOMING TAB */}
+      {activeTab === "Upcoming" && (
+        <div className="animate-fade-in">
+          {upcomingMatches.slice(0, 10).map((m) => (
+            <FixtureCard key={m.matchId} match={m} showCountdown={true} />
+          ))}
+        </div>
+      )}
+
+      {/* BY GROUP TAB */}
+      {activeTab === "By Group" && (
+        <div className="animate-fade-in flex flex-col">
+          {/* Group Selector */}
+          <div className="flex overflow-x-auto gap-2 no-scrollbar mb-6 snap-x pb-2">
+            {WC_2026_GROUPS.map((group) => (
+              <button
+                key={group.id}
+                onClick={() => setSelectedGroup(group.id)}
+                className={`snap-start shrink-0 w-12 h-12 flex items-center justify-center rounded-2xl font-black text-lg transition-colors border ${
+                  selectedGroup === group.id
+                    ? "bg-foreground text-background border-foreground shadow-md"
+                    : "bg-[var(--card)] text-muted-foreground border-border-subtle hover:border-foreground/30 hover:text-foreground"
+                }`}
+              >
+                {group.id}
+              </button>
+            ))}
+          </div>
+
+          {/* Selected Group Content */}
+          {WC_2026_GROUPS.filter(g => g.id === selectedGroup).map((group) => {
+            const groupFixtures = WC_2026_FIXTURES.filter(m => m.group === `Group ${group.id}`).sort((a, b) => new Date(a.utcDate).getTime() - new Date(b.utcDate).getTime());
+            
+            return (
+              <div key={group.id} className="animate-fade-in flex flex-col gap-6">
+                
+                {/* Future-proofed Teams Section (Ready for standings) */}
+                <div className="rounded-2xl bg-[var(--card)] border border-border-subtle p-5">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-black text-sm">
+                      {group.id}
+                    </div>
+                    <h2 className="text-lg font-bold">Group {group.id} Teams</h2>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 gap-3">
+                    {group.teams.map((t, i) => (
+                      <div key={t.id} className="flex items-center gap-3 bg-background/50 rounded-xl p-3 border border-border/50">
+                        <div className="w-6 text-center text-xs font-bold text-muted-foreground">{i + 1}</div>
+                        <Flag code={t.id} className="!w-8 !h-8 shadow-sm" />
+                        <span className="font-bold text-sm flex-1">{t.name}</span>
+                        {/* Placeholder for future points/stats */}
+                        <span className="text-[10px] font-medium text-muted-foreground bg-[var(--card-2)] px-2 py-1 rounded-md">0 Pts</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Group Fixtures */}
+                <div>
+                  <h3 className="text-base font-bold mb-3 px-1">Fixtures</h3>
+                  <div className="flex flex-col">
+                    {groupFixtures.map(m => <FixtureCard key={m.matchId} match={m} />)}
+                  </div>
+                </div>
+
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* ALL MATCHES TAB */}
+      {activeTab === "All Matches" && (
+        <div className="animate-fade-in">
+          <div className="flex items-center justify-between mb-4 px-1">
+            <div className="text-xs font-bold text-foreground">
+               <span className="text-primary">{WC_2026_FIXTURES.length}</span> Matches
+            </div>
+            <div className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest">
+               72 Group Matches
+            </div>
+          </div>
+
+          <div className="flex overflow-x-auto gap-2 no-scrollbar mb-4 snap-x">
+            {STAGES.map(stage => (
+              <button
+                key={stage}
+                onClick={() => setFilterStage(stage)}
+                className={`snap-start shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors border ${
+                  filterStage === stage
+                    ? "bg-foreground text-background border-foreground"
+                    : "bg-transparent text-muted-foreground border-border-subtle hover:border-foreground/30"
+                }`}
+              >
+                {stage}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-col">
+            {allFilteredMatches.map(m => <FixtureCard key={m.matchId} match={m} />)}
+          </div>
+        </div>
+      )}
+
+    </PageShell>
+  );
+}

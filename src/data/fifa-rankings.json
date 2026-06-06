@@ -1,0 +1,32 @@
+[
+  {
+    "team": "Argentina",
+    "code": "ARG",
+    "rankingPosition": 1,
+    "rankingPoints": 1874.81
+  },
+  {
+    "team": "Spain",
+    "code": "ESP",
+    "rankingPosition": 2,
+    "rankingPoints": 1873.01
+  },
+  {
+    "team": "France",
+    "code": "FRA",
+    "rankingPosition": 3,
+    "rankingPoints": 1869.43
+  },
+  {
+    "team": "England",
+    "code": "ENG",
+    "rankingPosition": 4,
+    "rankingPoints": 1820.44
+  },
+  {
+    "team": "Portugal",
+    "code": "POR",
+    "rankingPosition": 5,
+    "rankingPoints": 1779.55
+  }
+]

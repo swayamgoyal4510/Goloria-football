@@ -3,6 +3,7 @@ import { PageShell, PageHeader, Flag } from "@/components/PageShell";
 import { Search, Trophy } from "lucide-react";
 import { useState } from "react";
 import { NATIONAL_TEAMS, Team } from "@/lib/teams";
+import fifaRankings from "@/data/fifa-rankings.json";
 
 export const Route = createFileRoute("/teams-directory")({
   component: TeamsDirectoryPage,
@@ -11,9 +12,20 @@ export const Route = createFileRoute("/teams-directory")({
 function TeamsDirectoryPage() {
   const [searchQuery, setSearchQuery] = useState("");
 
+  // Merge teams.ts with fifa-rankings.json
+  const teamsWithRankings = NATIONAL_TEAMS.map(team => {
+    const liveRank = fifaRankings.find((r: any) => r.code === team.code);
+    return {
+      ...team,
+      ranking: liveRank?.rankingPosition ?? team.ranking,
+      rankingPoints: liveRank?.rankingPoints,
+      rankingLastUpdated: liveRank?.lastUpdated,
+    };
+  });
+
   const filteredTeams = searchQuery.trim() === ""
-    ? NATIONAL_TEAMS.filter(t => t.ranking).sort((a, b) => (a.ranking ?? 999) - (b.ranking ?? 999))
-    : NATIONAL_TEAMS.filter(t => t.name.toLowerCase().includes(searchQuery.toLowerCase()));
+    ? teamsWithRankings.sort((a, b) => (a.ranking ?? 999) - (b.ranking ?? 999))
+    : teamsWithRankings.filter(t => t.name.toLowerCase().includes(searchQuery.toLowerCase()));
 
   return (
     <PageShell>
@@ -40,29 +52,23 @@ function TeamsDirectoryPage() {
                 key={team.id}
                 to="/teams/$teamId"
                 params={{ teamId: team.id }}
-                className={`flex items-center justify-between px-5 py-4 transition-colors hover:bg-hover active:bg-hover-strong ${
+                className={`flex items-center gap-4 px-5 py-4 transition-colors hover:bg-hover active:bg-hover-strong ${
                   index !== filteredTeams.length - 1 ? "border-b border-border-subtle" : ""
                 }`}
               >
-                <div className="flex items-center gap-4 flex-1">
-                  <div className="w-10 h-10 rounded-full overflow-hidden shadow-md border border-border-subtle bg-[#222]">
-                    <Flag code={team.code} className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <span className="text-[16px] font-bold text-foreground block">{team.name}</span>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      {team.ranking && (
-                        <span className="text-[11px] font-semibold text-muted-foreground bg-black/30 px-1.5 py-0.5 rounded">
-                          FIFA Rank: {team.ranking}
-                        </span>
-                      )}
-                      {team.confederation && (
-                        <span className="text-[11px] font-semibold text-muted-foreground">
-                          {team.confederation}
-                        </span>
-                      )}
-                    </div>
-                  </div>
+                <div className="w-12 h-12 rounded-full overflow-hidden shadow-md border border-border-subtle bg-[#222] shrink-0">
+                  <Flag code={team.code} className="w-full h-full object-cover" />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <span className="text-[16px] font-bold text-foreground mb-1">{team.name}</span>
+                  <span className="text-[13px] font-semibold text-muted-foreground">
+                    {team.ranking ? `Rank #${team.ranking}` : "Unranked"}
+                  </span>
+                  {team.rankingPoints && (
+                    <span className="text-[12px] text-gold/90 font-medium mt-0.5">
+                      {team.rankingPoints} pts
+                    </span>
+                  )}
                 </div>
               </Link>
             ))

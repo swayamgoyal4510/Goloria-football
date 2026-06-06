@@ -1,0 +1,67 @@
+<USER_REQUEST>
+Stop working on the ranking scraper for now.
+
+The current objective is to display the correct rankings in the app immediately.
+
+Use the official FIFA Men's Ranking table (Last official update: 01 April 2026) as the source of truth and replace the current incorrect dataset.
+
+Requirements:
+
+1. Update the Teams page rankings using the official ranking list provided.
+
+2. Display ONLY:
+
+   * Rank
+   * Team Flag
+   * Team Name
+   * FIFA Points
+
+3. Remove:
+
+   * Upcoming match information
+   * Opponent names
+   * Match dates
+   * Ranking movement indicators
+   * Any extra ranking metadata from the list UI
+
+4. Example format:
+
+#1 Argentina — 1874.81
+#2 Spain — 1873.01
+#3 France — 1869.43
+
+(with flag shown)
+
+5. Verify:
+
+   * Argentina is #1
+   * Spain is #2
+   * France is #3
+   * England is #4
+   * Portugal is #5
+
+6. Use the exact official ranking order provided.
+
+7. Do not generate rankings.
+
+8. Do not estimate rankings.
+
+9. Do not use fallback rankings.
+
+10. Do not use the September 2025 dataset.
+
+Goal:
+The Teams page should show the exact official FIFA Men's Rankings (01 April 2026 release) with a clean, simple list containing only rank, flag, team name, and points.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-06T18:46:00+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Projects\WC26\globe-trotters-central-main\src\routes\news.tsx (LANGUAGE_TSX)
+Cursor is on line: 189
+Other open documents:
+- c:\Projects\WC26\globe-trotters-central-main\src\routes\news.tsx (LANGUAGE_TSX)
+Running terminal commands:
+- npm run dev (in c:\Projects\WC26\globe-trotters-central-main, running for 1h56m26s)
+</ADDITIONAL_METADATA>

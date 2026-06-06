@@ -23,6 +23,7 @@ import { Route as LanguageRouteImport } from './routes/language'
 import { Route as HostsRouteImport } from './routes/hosts'
 import { Route as GroupsRouteImport } from './routes/groups'
 import { Route as GreatestFinalsRouteImport } from './routes/greatest-finals'
+import { Route as FixturesRouteImport } from './routes/fixtures'
 import { Route as FavouriteTeamsRouteImport } from './routes/favourite-teams'
 import { Route as FavouritePlayersRouteImport } from './routes/favourite-players'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -122,6 +123,11 @@ const GroupsRoute = GroupsRouteImport.update({
 const GreatestFinalsRoute = GreatestFinalsRouteImport.update({
   id: '/greatest-finals',
   path: '/greatest-finals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixturesRoute = FixturesRouteImport.update({
+  id: '/fixtures',
+  path: '/fixtures',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FavouriteTeamsRoute = FavouriteTeamsRouteImport.update({
@@ -288,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/favourite-players': typeof FavouritePlayersRoute
   '/favourite-teams': typeof FavouriteTeamsRoute
+  '/fixtures': typeof FixturesRoute
   '/greatest-finals': typeof GreatestFinalsRoute
   '/groups': typeof GroupsRoute
   '/hosts': typeof HostsRoute
@@ -334,6 +341,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/favourite-players': typeof FavouritePlayersRoute
   '/favourite-teams': typeof FavouriteTeamsRoute
+  '/fixtures': typeof FixturesRoute
   '/greatest-finals': typeof GreatestFinalsRoute
   '/groups': typeof GroupsRoute
   '/hosts': typeof HostsRoute
@@ -381,6 +389,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/favourite-players': typeof FavouritePlayersRoute
   '/favourite-teams': typeof FavouriteTeamsRoute
+  '/fixtures': typeof FixturesRoute
   '/greatest-finals': typeof GreatestFinalsRoute
   '/groups': typeof GroupsRoute
   '/hosts': typeof HostsRoute
@@ -429,6 +438,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/favourite-players'
     | '/favourite-teams'
+    | '/fixtures'
     | '/greatest-finals'
     | '/groups'
     | '/hosts'
@@ -475,6 +485,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/favourite-players'
     | '/favourite-teams'
+    | '/fixtures'
     | '/greatest-finals'
     | '/groups'
     | '/hosts'
@@ -521,6 +532,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/favourite-players'
     | '/favourite-teams'
+    | '/fixtures'
     | '/greatest-finals'
     | '/groups'
     | '/hosts'
@@ -568,6 +580,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   FavouritePlayersRoute: typeof FavouritePlayersRoute
   FavouriteTeamsRoute: typeof FavouriteTeamsRoute
+  FixturesRoute: typeof FixturesRoute
   GreatestFinalsRoute: typeof GreatestFinalsRoute
   GroupsRoute: typeof GroupsRoute
   HostsRoute: typeof HostsRoute
@@ -700,6 +713,13 @@ declare module '@tanstack/react-router' {
       path: '/greatest-finals'
       fullPath: '/greatest-finals'
       preLoaderRoute: typeof GreatestFinalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixtures': {
+      id: '/fixtures'
+      path: '/fixtures'
+      fullPath: '/fixtures'
+      preLoaderRoute: typeof FixturesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/favourite-teams': {
@@ -928,6 +948,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   FavouritePlayersRoute: FavouritePlayersRoute,
   FavouriteTeamsRoute: FavouriteTeamsRoute,
+  FixturesRoute: FixturesRoute,
   GreatestFinalsRoute: GreatestFinalsRoute,
   GroupsRoute: GroupsRoute,
   HostsRoute: HostsRoute,

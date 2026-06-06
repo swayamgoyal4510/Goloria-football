@@ -1,4 +1,4 @@
-import { FIFA_RANKINGS } from "./rankings";
+// Legacy rankings import removed
 
 export interface Team {
   id: string;
@@ -200,7 +200,6 @@ export const NATIONAL_TEAMS: Team[] = [
 
 // Apply dynamic rankings
 NATIONAL_TEAMS.forEach(team => {
-  if (FIFA_RANKINGS[team.id]) {
-    team.ranking = FIFA_RANKINGS[team.id];
-  }
+  // Removed legacy FIFA_RANKINGS assignment
+  return team;
 });

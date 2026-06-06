@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PageShell, PageHeader, Flag, LoadingBlock, ErrorBlock } from "@/components/PageShell";
 import { getStandings, getMatches } from "@/lib/football.functions";
 import { formatGroup, ALL_MATCH_STATUSES } from "@/lib/wc.constants";
+import { WC_2026_GROUPS } from "@/data/wc2026-groups";
 
 export const Route = createFileRoute("/groups")({ component: GroupsPage });
 
@@ -84,13 +85,27 @@ function GroupsPage() {
       {standingsQuery.isLoading && <LoadingBlock label="Loading groups…" />}
       {standingsQuery.error && <ErrorBlock message={(standingsQuery.error as Error).message} />}
 
-      {/* Empty State */}
+      {/* 2026 Official Groups (No Standings Yet) */}
       {!standingsQuery.isLoading && !standingsQuery.error && groups.length === 0 && (
-        <div className="bg-blue-500/10 border border-blue-500/20 rounded-2xl p-8 text-center mt-4">
-          <div className="text-blue-500 font-bold mb-2">2026 Groups Not Finalized</div>
-          <div className="text-sm text-blue-500/80">
-            Official group draw and standings are not available yet for the 2026 World Cup. Check back later!
-          </div>
+        <div className="mt-4 flex flex-col gap-5">
+          {WC_2026_GROUPS.map((group) => (
+            <div key={group.id} className="bg-[var(--card)] border border-border-subtle rounded-[24px] overflow-hidden shadow-sm">
+              <div className="bg-black/20 px-5 py-3.5 border-b border-border-subtle flex items-center justify-between">
+                <h2 className="text-[14px] font-black tracking-widest uppercase text-muted-foreground">Group {group.id}</h2>
+              </div>
+              <div className="p-3 flex flex-col gap-1 sm:grid sm:grid-cols-2 sm:gap-2">
+                {group.teams.map((team) => (
+                  <div key={team.id} className="flex items-center gap-4 px-3 py-2.5 rounded-2xl hover:bg-white/5 transition-colors group cursor-default">
+                    <Flag code={team.id} className="!w-10 !h-10 shadow-sm transition-transform group-hover:scale-105" />
+                    <div className="flex flex-col flex-1 justify-center">
+                      <span className="font-bold text-foreground text-[15px] leading-snug">{team.name}</span>
+                      <span className="text-[11px] font-semibold text-white/40 uppercase tracking-widest">{team.id}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       )}
 

@@ -78,7 +78,7 @@ function Home() {
             <Grid className="h-5 w-5 text-foreground" />
             <span className="text-[10px] font-medium text-muted-foreground text-center">Groups</span>
           </Link>
-          <Link to="/bracket" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
+          <Link to="/fixtures" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
             <CalendarDays className="h-5 w-5 text-foreground" />
             <span className="text-[10px] font-medium text-muted-foreground text-center">Fixtures</span>
           </Link>

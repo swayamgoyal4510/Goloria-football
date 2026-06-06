@@ -1,5 +1,5 @@
 import { Flag } from "@/components/PageShell";
-import { NATIONAL_TEAMS } from "@/lib/teams";
+import { getCountryCodeByName } from "@/lib/flag-mapper";
 
 export interface RecordEntry {
   id: string;
@@ -16,11 +16,8 @@ export interface RecordEntry {
   profileSummary: string;
 }
 
-export function getCountryCode(countryName: string) {
-  if (countryName === "West Germany") return "GER";
-  if (countryName === "Soviet Union") return "RUS";
-  return NATIONAL_TEAMS.find(t => t.name === countryName)?.code || "UNK";
-}
+// Removed duplicate getCountryCode logic, wiring to centralized getCountryCodeByName
+export const getCountryCode = getCountryCodeByName;
 
 export function RecordCard({ entry }: { entry: RecordEntry }) {
   return (
