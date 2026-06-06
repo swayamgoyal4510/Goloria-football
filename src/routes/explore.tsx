@@ -22,7 +22,7 @@ const EXPLORE_CATEGORIES = [
   { id: "champions", title: "Champions", icon: Trophy, link: "/dynasties" },
   { id: "upsets", title: "Upsets", icon: Zap, link: "/biggest-upsets" },
   { id: "legends", title: "Legends", icon: Star, link: "/legends" },
-  { id: "finals", title: "Finals", icon: Medal, link: "/greatest-finals" },
+  { id: "finals", title: "Finals", icon: Medal, link: "/finals" },
   { id: "hosts", title: "Hosts", icon: MapPin, link: "/hosts" },
   { id: "records", title: "Records", icon: BarChart, link: "/records" },
 ];

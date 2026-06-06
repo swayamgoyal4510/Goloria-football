@@ -82,7 +82,7 @@ export function SeasonSelector() {
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto max-w-[480px] px-5 pt-5 pb-20">{children}</div>
+      <div className="mx-auto max-w-[480px] px-5 pt-2 pb-20">{children}</div>
       <BottomNav />
     </div>
   );
@@ -112,7 +112,7 @@ export function PageHeader({
   };
 
   return (
-    <header className="mb-6 pt-safe">
+    <header className="mb-3 pt-safe">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           {showBackButton ? (
@@ -130,7 +130,7 @@ export function PageHeader({
         </div>
         {!hideSeasonSelector && <SeasonSelector />}
       </div>
-      {subtitle && <p className={`mt-1.5 text-xs text-muted-foreground ${showBackButton ? 'ml-14' : 'ml-4'}`}>{subtitle}</p>}
+      {subtitle && <p className={`mt-0 text-xs text-muted-foreground ${showBackButton ? 'ml-14' : 'ml-4'}`}>{subtitle}</p>}
     </header>
   );
 }

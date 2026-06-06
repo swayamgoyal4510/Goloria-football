@@ -463,8 +463,12 @@ export const getTeamProfile = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     // 1. Find team basic info from NATIONAL_TEAMS
     const { NATIONAL_TEAMS } = await import("./teams");
+    const teamProfiles = await import("../data/team-profiles.json");
+    
     const teamBase = NATIONAL_TEAMS.find(t => t.id === data.teamId);
     if (!teamBase) throw new Error("Team not found");
+
+    const richProfile = (teamProfiles as any).default?.[teamBase.code] || (teamProfiles as any)[teamBase.code];
 
     const profile = {
       team: {
@@ -474,9 +478,16 @@ export const getTeamProfile = createServerFn({ method: "GET" })
         ranking: teamBase.ranking,
         confederation: teamBase.confederation,
       },
-      coach: null as { name: string; nationality: string; photo: string; age?: number } | null,
+      coach: richProfile?.coach || null as { name: string; photoUrl?: string; nationality?: string; photo?: string; age?: number } | null,
       squad: [] as { id: number; name: string; position: string; number: number; photo: string }[],
-      stats: null as { appearances: number; bestFinish: string; titlesWon: number } | null,
+      stats: richProfile ? { appearances: richProfile.appearances } : null,
+      overview: richProfile?.overview || null,
+      captain: richProfile?.captain || null,
+      topPlayers: richProfile?.topPlayers || null,
+      recentForm: richProfile?.recentForm || null,
+      statusBadge: richProfile?.statusBadge || null,
+      worldCupRecord: richProfile?.worldCupRecord || null,
+      accentGradient: richProfile?.accentGradient || null,
     };
 
     if (!LIVE_MODE) {

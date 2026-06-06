@@ -1,0 +1,206 @@
+{
+  "ARG": {
+    "appearances": 18,
+    "statusBadge": "🏆 Reigning Champions",
+    "worldCupRecord": {
+      "titles": 3,
+      "runnerUp": 3,
+      "bestFinish": "Champions",
+      "lastTitle": "2022"
+    },
+    "captain": {
+      "name": "Lionel Messi",
+      "number": 10,
+      "photoUrl": "https://media.api-sports.io/football/players/154.png"
+    },
+    "coach": {
+      "name": "Lionel Scaloni",
+      "photoUrl": "https://media.api-sports.io/football/coachs/15.png"
+    },
+    "topPlayers": [
+      { "name": "Lionel Messi", "position": "Forward", "photoUrl": "https://media.api-sports.io/football/players/154.png" },
+      { "name": "Emiliano Martínez", "position": "Goalkeeper", "photoUrl": "https://media.api-sports.io/football/players/17432.png" },
+      { "name": "Julián Álvarez", "position": "Forward", "photoUrl": "https://media.api-sports.io/football/players/162816.png" },
+      { "name": "Alexis Mac Allister", "position": "Midfielder", "photoUrl": "https://media.api-sports.io/football/players/520.png" }
+    ],
+    "recentForm": [
+      { "opponent": "Brazil", "opponentCode": "BRA", "result": "W", "score": "1-0", "date": "Nov 2023", "competition": "WCQ" },
+      { "opponent": "Uruguay", "opponentCode": "URU", "result": "L", "score": "0-1", "date": "Nov 2023", "competition": "WCQ" },
+      { "opponent": "Peru", "opponentCode": "PER", "result": "W", "score": "2-0", "date": "Oct 2023", "competition": "WCQ" },
+      { "opponent": "Paraguay", "opponentCode": "PAR", "result": "W", "score": "1-0", "date": "Oct 2023", "competition": "WCQ" },
+      { "opponent": "Bolivia", "opponentCode": "BOL", "result": "W", "score": "3-0", "date": "Sep 2023", "competition": "WCQ" }
+    ],
+    "overview": "Three-time world champions and reigning holders of the FIFA World Cup. Known for producing legendary players such as Maradona and Messi.",
+    "accentGradient": "from-[#43A1D5]/20 to-transparent"
+  },
+  "FRA": {
+    "appearances": 16,
+    "statusBadge": "🥈 Runner-up 2022",
+    "worldCupRecord": {
+      "titles": 2,
+      "runnerUp": 2,
+      "bestFinish": "Champions",
+      "lastTitle": "2018"
+    },
+    "captain": {
+      "name": "Kylian Mbappé",
+      "number": 10,
+      "photoUrl": "https://media.api-sports.io/football/players/278.png"
+    },
+    "coach": {
+      "name": "Didier Deschamps",
+      "photoUrl": "https://media.api-sports.io/football/coachs/20.png"
+    },
+    "topPlayers": [
+      { "name": "Kylian Mbappé", "position": "Forward", "photoUrl": "https://media.api-sports.io/football/players/278.png" },
+      { "name": "Antoine Griezmann", "position": "Midfielder", "photoUrl": "https://media.api-sports.io/football/players/259.png" },
+      { "name": "Eduardo Camavinga", "position": "Midfielder", "photoUrl": "https://media.api-sports.io/football/players/145464.png" },
+      { "name": "William Saliba", "position": "Defender", "photoUrl": "https://media.api-sports.io/football/players/22218.png" }
+    ],
+    "recentForm": [
+      { "opponent": "Gibraltar", "opponentCode": "GIB", "result": "W", "score": "14-0", "date": "Nov 2023", "competition": "Euro Q" },
+      { "opponent": "Scotland", "opponentCode": "SCO", "result": "W", "score": "4-1", "date": "Oct 2023", "competition": "Friendly" },
+      { "opponent": "Netherlands", "opponentCode": "NED", "result": "W", "score": "2-1", "date": "Oct 2023", "competition": "Euro Q" },
+      { "opponent": "Germany", "opponentCode": "GER", "result": "L", "score": "1-2", "date": "Sep 2023", "competition": "Friendly" },
+      { "opponent": "Rep. Ireland", "opponentCode": "IRL", "result": "W", "score": "2-0", "date": "Sep 2023", "competition": "Euro Q" }
+    ],
+    "overview": "Two-time world champions and one of the strongest modern football nations, consistently competing for major trophies.",
+    "accentGradient": "from-[#002654]/30 to-transparent"
+  },
+  "BRA": {
+    "appearances": 22,
+    "statusBadge": "⭐ 5x World Champions",
+    "worldCupRecord": {
+      "titles": 5,
+      "runnerUp": 2,
+      "bestFinish": "Champions",
+      "lastTitle": "2002"
+    },
+    "captain": {
+      "name": "Danilo",
+      "number": 2,
+      "photoUrl": "https://media.api-sports.io/football/players/853.png"
+    },
+    "coach": {
+      "name": "Dorival Júnior",
+      "photoUrl": "https://media.api-sports.io/football/coachs/30.png"
+    },
+    "topPlayers": [
+      { "name": "Vinícius Júnior", "position": "Forward", "photoUrl": "https://media.api-sports.io/football/players/738.png" },
+      { "name": "Rodrygo", "position": "Forward", "photoUrl": "https://media.api-sports.io/football/players/9971.png" },
+      { "name": "Alisson", "position": "Goalkeeper", "photoUrl": "https://media.api-sports.io/football/players/280.png" },
+      { "name": "Marquinhos", "position": "Defender", "photoUrl": "https://media.api-sports.io/football/players/274.png" }
+    ],
+    "recentForm": [
+      { "opponent": "Colombia", "opponentCode": "COL", "result": "L", "score": "1-2", "date": "Nov 2023", "competition": "WCQ" },
+      { "opponent": "Uruguay", "opponentCode": "URU", "result": "L", "score": "0-2", "date": "Oct 2023", "competition": "WCQ" },
+      { "opponent": "Venezuela", "opponentCode": "VEN", "result": "D", "score": "1-1", "date": "Oct 2023", "competition": "WCQ" },
+      { "opponent": "Peru", "opponentCode": "PER", "result": "W", "score": "1-0", "date": "Sep 2023", "competition": "WCQ" },
+      { "opponent": "Bolivia", "opponentCode": "BOL", "result": "W", "score": "5-1", "date": "Sep 2023", "competition": "WCQ" }
+    ],
+    "overview": "The most successful nation in World Cup history. The Seleção are renowned globally for bringing flair, unmatched skill, and 'Joga Bonito'.",
+    "accentGradient": "from-[#FFDF00]/20 to-transparent"
+  },
+  "ENG": {
+    "appearances": 16,
+    "statusBadge": "🦁 The Three Lions",
+    "worldCupRecord": {
+      "titles": 1,
+      "runnerUp": 0,
+      "bestFinish": "Champions",
+      "lastTitle": "1966"
+    },
+    "captain": {
+      "name": "Harry Kane",
+      "number": 9,
+      "photoUrl": "https://media.api-sports.io/football/players/184.png"
+    },
+    "coach": {
+      "name": "Gareth Southgate",
+      "photoUrl": "https://media.api-sports.io/football/coachs/24.png"
+    },
+    "topPlayers": [
+      { "name": "Jude Bellingham", "position": "Midfielder", "photoUrl": "https://media.api-sports.io/football/players/2887.png" },
+      { "name": "Harry Kane", "position": "Forward", "photoUrl": "https://media.api-sports.io/football/players/184.png" },
+      { "name": "Phil Foden", "position": "Forward", "photoUrl": "https://media.api-sports.io/football/players/636.png" },
+      { "name": "Declan Rice", "position": "Midfielder", "photoUrl": "https://media.api-sports.io/football/players/2930.png" }
+    ],
+    "recentForm": [
+      { "opponent": "Malta", "opponentCode": "MLT", "result": "W", "score": "2-0", "date": "Nov 2023", "competition": "Euro Q" },
+      { "opponent": "Italy", "opponentCode": "ITA", "result": "W", "score": "3-1", "date": "Oct 2023", "competition": "Euro Q" },
+      { "opponent": "Australia", "opponentCode": "AUS", "result": "W", "score": "1-0", "date": "Oct 2023", "competition": "Friendly" },
+      { "opponent": "Scotland", "opponentCode": "SCO", "result": "W", "score": "3-1", "date": "Sep 2023", "competition": "Friendly" },
+      { "opponent": "Ukraine", "opponentCode": "UKR", "result": "D", "score": "1-1", "date": "Sep 2023", "competition": "Euro Q" }
+    ],
+    "overview": "Inventors of the modern game, boasting one of the most talent-rich squads in the world, eager to end their decades-long wait for a second star.",
+    "accentGradient": "from-[#CF081F]/20 to-transparent"
+  },
+  "ESP": {
+    "appearances": 16,
+    "statusBadge": "👑 2010 Champions",
+    "worldCupRecord": {
+      "titles": 1,
+      "runnerUp": 0,
+      "bestFinish": "Champions",
+      "lastTitle": "2010"
+    },
+    "captain": {
+      "name": "Álvaro Morata",
+      "number": 7,
+      "photoUrl": "https://media.api-sports.io/football/players/629.png"
+    },
+    "coach": {
+      "name": "Luis de la Fuente",
+      "photoUrl": "https://media.api-sports.io/football/coachs/10.png"
+    },
+    "topPlayers": [
+      { "name": "Rodri", "position": "Midfielder", "photoUrl": "https://media.api-sports.io/football/players/174.png" },
+      { "name": "Pedri", "position": "Midfielder", "photoUrl": "https://media.api-sports.io/football/players/134200.png" },
+      { "name": "Lamine Yamal", "position": "Forward", "photoUrl": "https://media.api-sports.io/football/players/356139.png" },
+      { "name": "Dani Olmo", "position": "Midfielder", "photoUrl": "https://media.api-sports.io/football/players/135.png" }
+    ],
+    "recentForm": [
+      { "opponent": "Cyprus", "opponentCode": "CYP", "result": "W", "score": "3-1", "date": "Nov 2023", "competition": "Euro Q" },
+      { "opponent": "Norway", "opponentCode": "NOR", "result": "W", "score": "1-0", "date": "Oct 2023", "competition": "Euro Q" },
+      { "opponent": "Scotland", "opponentCode": "SCO", "result": "W", "score": "2-0", "date": "Oct 2023", "competition": "Euro Q" },
+      { "opponent": "Cyprus", "opponentCode": "CYP", "result": "W", "score": "6-0", "date": "Sep 2023", "competition": "Euro Q" },
+      { "opponent": "Georgia", "opponentCode": "GEO", "result": "W", "score": "7-1", "date": "Sep 2023", "competition": "Euro Q" }
+    ],
+    "overview": "La Roja reinvented modern football with tiki-taka, remaining a powerhouse characterized by flawless technical ability and elite midfield control.",
+    "accentGradient": "from-[#C60B1E]/20 to-transparent"
+  },
+  "POR": {
+    "appearances": 8,
+    "statusBadge": "🛡️ Euro 2016 Winners",
+    "worldCupRecord": {
+      "titles": 0,
+      "runnerUp": 0,
+      "bestFinish": "Third Place",
+      "lastTitle": "None"
+    },
+    "captain": {
+      "name": "Cristiano Ronaldo",
+      "number": 7,
+      "photoUrl": "https://media.api-sports.io/football/players/874.png"
+    },
+    "coach": {
+      "name": "Roberto Martínez",
+      "photoUrl": "https://media.api-sports.io/football/coachs/35.png"
+    },
+    "topPlayers": [
+      { "name": "Cristiano Ronaldo", "position": "Forward", "photoUrl": "https://media.api-sports.io/football/players/874.png" },
+      { "name": "Bruno Fernandes", "position": "Midfielder", "photoUrl": "https://media.api-sports.io/football/players/1485.png" },
+      { "name": "Bernardo Silva", "position": "Midfielder", "photoUrl": "https://media.api-sports.io/football/players/634.png" },
+      { "name": "Rúben Dias", "position": "Defender", "photoUrl": "https://media.api-sports.io/football/players/1486.png" }
+    ],
+    "recentForm": [
+      { "opponent": "Liechtenstein", "opponentCode": "LIE", "result": "W", "score": "2-0", "date": "Nov 2023", "competition": "Euro Q" },
+      { "opponent": "Bosnia & Herz.", "opponentCode": "BIH", "result": "W", "score": "5-0", "date": "Oct 2023", "competition": "Euro Q" },
+      { "opponent": "Slovakia", "opponentCode": "SVK", "result": "W", "score": "3-2", "date": "Oct 2023", "competition": "Euro Q" },
+      { "opponent": "Luxembourg", "opponentCode": "LUX", "result": "W", "score": "9-0", "date": "Sep 2023", "competition": "Euro Q" },
+      { "opponent": "Slovakia", "opponentCode": "SVK", "result": "W", "score": "1-0", "date": "Sep 2023", "competition": "Euro Q" }
+    ],
+    "overview": "A relentless attacking force blending a golden generation of creative playmakers with lethal finishing, always threatening to claim their first World Cup.",
+    "accentGradient": "from-[#FF0000]/20 to-transparent"
+  }
+}
