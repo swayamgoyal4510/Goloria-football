@@ -30,5 +30,8 @@ export default defineConfig({
   },
   vite: {
     plugins: devOnlyCloudflarePlugins,
+    preview: {
+      allowedHosts: ['.trycloudflare.com'],
+    },
   },
 });

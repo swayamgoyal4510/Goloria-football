@@ -58,13 +58,14 @@ function Home() {
       </div>
 
       {/* 2. LIVE MATCH CENTER HERO */}
-      <section className="mb-6">
-        {heroQ.isLoading ? (
-          <div className="h-[240px] w-full rounded-[24px] bg-[#111111] animate-pulse border border-border-subtle" />
-        ) : (
-          <HeroMatchCard match={heroData?.match ?? null} type={heroData?.type ?? null} />
-        )}
-      </section>
+      <div className="mb-8">
+        <div className="flex items-center justify-between mb-3 px-1">
+          <h2 className="text-[15px] font-black text-foreground tracking-wide flex items-center gap-2">
+            <Zap className="w-4 h-4 text-primary" /> Match Center
+          </h2>
+        </div>
+        <HeroMatchCard match={heroData?.match ?? null} type={heroData?.type ?? null} isLoading={heroQ.isLoading} />
+      </div>
 
       {/* 3. QUICK ACCESS (Replaced exact requested items) */}
       <section className="mb-4">
@@ -95,7 +96,7 @@ function Home() {
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-violet-500/15 dark:via-white/10 to-transparent w-[50%] h-full animate-exclusive-sweep pointer-events-none z-10" />
 
             <Crown className="h-5 w-5 text-violet-600 dark:text-violet-400 relative z-20" />
-            <span className="text-[10px] font-bold text-foreground dark:text-white text-center relative z-20">Exclusive</span>
+            <span className="text-[10px] font-bold text-foreground text-center relative z-20">Exclusive</span>
           </Link>
         </div>
       </section>
@@ -137,7 +138,7 @@ function Home() {
             <div className="text-[11px] text-muted-foreground mt-0.5">2002, 2006, 2010, 2014</div>
           </div>
           
-          <div className="relative z-10 w-[35%] shrink-0 h-28 overflow-hidden rounded-[20px] border border-border-subtle shadow-lg bg-[#111111]">
+          <div className="relative z-10 w-[35%] shrink-0 h-28 overflow-hidden rounded-[20px] border border-border-subtle shadow-lg bg-muted">
             <img 
               src="/images/players/miroslav_klose.webp" 
               alt="Miroslav Klose"

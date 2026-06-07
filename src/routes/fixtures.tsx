@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
+import { computeGroupStandings } from "@/lib/local-standings";
 import { PageShell, PageHeader, Flag } from "@/components/PageShell";
 import { WC_2026_FIXTURES } from "@/data/wc2026-fixtures";
 import { WC_2026_GROUPS } from "@/data/wc2026-groups";
@@ -65,14 +66,14 @@ function FixtureCard({ match, showCountdown = false }: { match: any, showCountdo
           {isTla(match.homeTeam) ? (
             <Flag code={match.homeTeam} className="!w-12 !h-12 shadow-sm" />
           ) : (
-            <div className="w-12 h-12 rounded-full border border-dashed border-border-subtle flex items-center justify-center bg-black/20 text-muted-foreground text-xs font-bold">?</div>
+            <div className="w-12 h-12 rounded-full border border-dashed border-border-subtle flex items-center justify-center bg-foreground/5 text-muted-foreground text-xs font-bold">?</div>
           )}
           <span className="text-xs font-bold text-center leading-tight min-h-[30px] flex items-center">{match.homeTeam}</span>
         </div>
 
         {/* Center VS */}
         <div className="flex flex-col items-center justify-center px-4">
-          <div className="text-[10px] font-bold text-muted-foreground bg-black/30 px-2 py-1 rounded-full mb-1">VS</div>
+          <div className="text-[10px] font-bold text-muted-foreground bg-foreground/10 px-2 py-1 rounded-full mb-1">VS</div>
           {showCountdown && (
             <div className="text-[10px] font-bold text-gold text-center whitespace-nowrap bg-gold/10 px-2 py-1 rounded-md">
               {getCountdown(match.utcDate)}
@@ -85,7 +86,7 @@ function FixtureCard({ match, showCountdown = false }: { match: any, showCountdo
           {isTla(match.awayTeam) ? (
             <Flag code={match.awayTeam} className="!w-12 !h-12 shadow-sm" />
           ) : (
-             <div className="w-12 h-12 rounded-full border border-dashed border-border-subtle flex items-center justify-center bg-black/20 text-muted-foreground text-xs font-bold">?</div>
+             <div className="w-12 h-12 rounded-full border border-dashed border-border-subtle flex items-center justify-center bg-foreground/5 text-muted-foreground text-xs font-bold">?</div>
           )}
           <span className="text-xs font-bold text-center leading-tight min-h-[30px] flex items-center">{match.awayTeam}</span>
         </div>
@@ -103,6 +104,9 @@ function FixturesPage() {
   const [activeTab, setActiveTab] = useState<"Today" | "Upcoming" | "By Group" | "All Matches">("Upcoming");
   const [filterStage, setFilterStage] = useState("All");
   const [selectedGroup, setSelectedGroup] = useState("A");
+
+  const ITEMS_PER_PAGE = 20;
+  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
 
   const todayStr = new Date().toDateString();
   
@@ -123,6 +127,23 @@ function FixturesPage() {
     return matches.sort((a, b) => new Date(a.utcDate).getTime() - new Date(b.utcDate).getTime());
   }, [filterStage]);
 
+  const groupFixtures = useMemo(() => {
+    if (!selectedGroup) return [];
+    return WC_2026_FIXTURES
+      .filter(m => m.group === `Group ${selectedGroup}`)
+      .sort((a, b) => new Date(a.utcDate).getTime() - new Date(b.utcDate).getTime());
+  }, [selectedGroup]);
+
+  const selectedGroupData = useMemo(
+    () => WC_2026_GROUPS.find(g => g.id === selectedGroup),
+    [selectedGroup]
+  );
+
+  const liveStandings = useMemo(() => {
+    if (!selectedGroup) return [];
+    return computeGroupStandings(selectedGroup);
+  }, [selectedGroup]);
+
   return (
     <PageShell>
       <PageHeader title="Fixtures" showBackButton hideSeasonSelector />
@@ -132,7 +153,10 @@ function FixturesPage() {
         {["Today", "Upcoming", "By Group", "All Matches"].map((tab) => (
           <button
             key={tab}
-            onClick={() => setActiveTab(tab as any)}
+            onClick={() => {
+              setActiveTab(tab as any);
+              setVisibleCount(ITEMS_PER_PAGE);
+            }}
             className={`snap-start shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-colors ${
               activeTab === tab
                 ? "bg-foreground text-background"
@@ -193,45 +217,24 @@ function FixturesPage() {
           </div>
 
           {/* Selected Group Content */}
-          {WC_2026_GROUPS.filter(g => g.id === selectedGroup).map((group) => {
-            const groupFixtures = WC_2026_FIXTURES.filter(m => m.group === `Group ${group.id}`).sort((a, b) => new Date(a.utcDate).getTime() - new Date(b.utcDate).getTime());
-            
-            return (
-              <div key={group.id} className="animate-fade-in flex flex-col gap-6">
-                
-                {/* Future-proofed Teams Section (Ready for standings) */}
-                <div className="rounded-2xl bg-[var(--card)] border border-border-subtle p-5">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-black text-sm">
-                      {group.id}
-                    </div>
-                    <h2 className="text-lg font-bold">Group {group.id} Teams</h2>
+          {selectedGroupData && (
+            <div className="animate-fade-in flex flex-col gap-6">
+              {/* Team list */}
+              <div className="rounded-2xl bg-[var(--card)] p-4 border border-border-subtle">
+                {selectedGroupData.teams.map((t, i) => ( 
+                  <div key={t.id} className="flex items-center gap-3 py-2">
+                     <span className="font-bold">{i + 1}</span>
+                     <span>{t.name}</span>
                   </div>
-                  
-                  <div className="grid grid-cols-1 gap-3">
-                    {group.teams.map((t, i) => (
-                      <div key={t.id} className="flex items-center gap-3 bg-background/50 rounded-xl p-3 border border-border/50">
-                        <div className="w-6 text-center text-xs font-bold text-muted-foreground">{i + 1}</div>
-                        <Flag code={t.id} className="!w-8 !h-8 shadow-sm" />
-                        <span className="font-bold text-sm flex-1">{t.name}</span>
-                        {/* Placeholder for future points/stats */}
-                        <span className="text-[10px] font-medium text-muted-foreground bg-[var(--card-2)] px-2 py-1 rounded-md">0 Pts</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Group Fixtures */}
-                <div>
-                  <h3 className="text-base font-bold mb-3 px-1">Fixtures</h3>
-                  <div className="flex flex-col">
-                    {groupFixtures.map(m => <FixtureCard key={m.matchId} match={m} />)}
-                  </div>
-                </div>
-
+                ))}
               </div>
-            );
-          })}
+              
+              {/* Fixtures */}
+              <div className="flex flex-col gap-4">
+                {groupFixtures.map(m => <FixtureCard key={m.matchId} match={m} />)}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -251,7 +254,10 @@ function FixturesPage() {
             {STAGES.map(stage => (
               <button
                 key={stage}
-                onClick={() => setFilterStage(stage)}
+                onClick={() => {
+                  setFilterStage(stage);
+                  setVisibleCount(ITEMS_PER_PAGE);
+                }}
                 className={`snap-start shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors border ${
                   filterStage === stage
                     ? "bg-foreground text-background border-foreground"
@@ -263,8 +269,23 @@ function FixturesPage() {
             ))}
           </div>
 
-          <div className="flex flex-col">
-            {allFilteredMatches.map(m => <FixtureCard key={m.matchId} match={m} />)}
+          <div className="animate-fade-in flex flex-col gap-4">
+            {/* Only render the visible slice of matches */}
+            <div className="flex flex-col gap-4">
+              {allFilteredMatches.slice(0, visibleCount).map(m => (
+                <FixtureCard key={m.matchId} match={m} />
+              ))}
+            </div>
+            
+            {/* Show More Button */}
+            {visibleCount < allFilteredMatches.length && (
+              <button
+                onClick={() => setVisibleCount(c => c + ITEMS_PER_PAGE)}
+                className="w-full py-4 mt-2 rounded-2xl bg-[var(--card)] border border-border-subtle text-sm font-bold text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Show More ({allFilteredMatches.length - visibleCount} remaining)
+              </button>
+            )}
           </div>
         </div>
       )}

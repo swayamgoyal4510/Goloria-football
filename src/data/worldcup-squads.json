@@ -1,0 +1,400 @@
+{
+  "mex": {"goalkeepers":[{"name":"Ochoa","number":1,"age":38},{"name":"Malagon","number":2,"age":27},{"name":"Gonzalez","number":3,"age":33}],"defenders":[{"name":"Montes","number":4,"age":27},{"name":"Vasquez","number":5,"age":25},{"name":"Arteaga","number":6,"age":25},{"name":"Reyes","number":7,"age":23},{"name":"Sanchez","number":8,"age":26},{"name":"Gallardo","number":9,"age":29},{"name":"Alvarez","number":10,"age":26},{"name":"Romo","number":11,"age":28}],"midfielders":[{"name":"Chavez","number":12,"age":28},{"name":"Rodriguez","number":13,"age":27},{"name":"Ruiz","number":14,"age":23},{"name":"Pineda","number":15,"age":28},{"name":"Lainez","number":16,"age":23},{"name":"Alvarado","number":17,"age":25},{"name":"Antuna","number":18,"age":26}],"forwards":[{"name":"Vega","number":19,"age":26},{"name":"Lozano","number":20,"age":28},{"name":"Jimenez","number":21,"age":33},{"name":"Martin","number":22,"age":31},{"name":"Gimenez","number":23,"age":23},{"name":"Huerta","number":24,"age":23},{"name":"Quinones","number":25,"age":26},{"name":"Cortizo","number":26,"age":28}]},
+  "rsa": {"goalkeepers":[{"name":"Williams","number":1,"age":32},{"name":"Mothwa","number":2,"age":33},{"name":"Goss","number":3,"age":30}],"defenders":[{"name":"Mudau","number":4,"age":29},{"name":"Mvala","number":5,"age":29},{"name":"Kekana","number":6,"age":31},{"name":"Modiba","number":7,"age":28},{"name":"Xulu","number":8,"age":32},{"name":"Sibisi","number":9,"age":28},{"name":"Mobbie","number":10,"age":29},{"name":"Mokoena","number":11,"age":27}],"midfielders":[{"name":"Sithole","number":12,"age":25},{"name":"Zwane","number":13,"age":34},{"name":"Maseko","number":14,"age":21},{"name":"Adams","number":15,"age":23},{"name":"Monare","number":16,"age":34},{"name":"Appollis","number":17,"age":22},{"name":"Morena","number":18,"age":30}],"forwards":[{"name":"Tau","number":19,"age":30},{"name":"Makgopa","number":20,"age":23},{"name":"Lepasa","number":21,"age":27},{"name":"Rayners","number":22,"age":28},{"name":"Mayambela","number":23,"age":26},{"name":"Mayo","number":24,"age":25},{"name":"Saleng","number":25,"age":26},{"name":"Hlongwane","number":26,"age":23}]},
+  "kor": {"goalkeepers":[{"name":"Jo","number":1,"age":32},{"name":"Kim","number":2,"age":31},{"name":"Song","number":3,"age":26}],"defenders":[{"name":"Kim","number":4,"age":27},{"name":"Kim","number":5,"age":34},{"name":"Jung","number":6,"age":30},{"name":"Seol","number":7,"age":25},{"name":"Lee","number":8,"age":34},{"name":"Kim","number":9,"age":29},{"name":"Kim","number":10,"age":25},{"name":"Lee","number":11,"age":34}],"midfielders":[{"name":"Hwang","number":12,"age":27},{"name":"Lee","number":13,"age":31},{"name":"Hong","number":14,"age":24},{"name":"Park","number":15,"age":28},{"name":"Jeong","number":16,"age":24},{"name":"Son","number":17,"age":31},{"name":"Hwang","number":18,"age":28}],"forwards":[{"name":"Cho","number":19,"age":26},{"name":"Lee","number":20,"age":23},{"name":"Oh","number":21,"age":23},{"name":"Jeong","number":22,"age":21},{"name":"Yang","number":23,"age":22},{"name":"Um","number":24,"age":21},{"name":"Song","number":25,"age":24},{"name":"Joo","number":26,"age":23}]},
+  "cze": {"goalkeepers":[{"name":"Stanek","number":1,"age":28},{"name":"Kovar","number":2,"age":24},{"name":"Jaros","number":3,"age":22}],"defenders":[{"name":"Coufal","number":4,"age":31},{"name":"Holes","number":5,"age":31},{"name":"Hranac","number":6,"age":24},{"name":"Krejci","number":7,"age":25},{"name":"Jurasek","number":8,"age":23},{"name":"Doudera","number":9,"age":26},{"name":"Vlcek","number":10,"age":23},{"name":"Zima","number":11,"age":23}],"midfielders":[{"name":"Soucek","number":12,"age":29},{"name":"Provod","number":13,"age":27},{"name":"Barak","number":14,"age":29},{"name":"Sulc","number":15,"age":23},{"name":"Cerv","number":16,"age":23},{"name":"Lingr","number":17,"age":25},{"name":"Sadilek","number":18,"age":25}],"forwards":[{"name":"Schick","number":19,"age":28},{"name":"Hlozek","number":20,"age":21},{"name":"Chytil","number":21,"age":25},{"name":"Kuchta","number":22,"age":27},{"name":"Cerny","number":23,"age":26},{"name":"Jurecka","number":24,"age":29},{"name":"Chory","number":25,"age":29},{"name":"Kusej","number":26,"age":23}]},
+  "can": {"goalkeepers":[{"name":"Crepeau","number":1,"age":30},{"name":"St. Clair","number":2,"age":27},{"name":"Dayne","number":3,"age":27}],"defenders":[{"name":"Davies","number":4,"age":23},{"name":"Johnston","number":5,"age":25},{"name":"Miller","number":6,"age":26},{"name":"Cornelius","number":7,"age":26},{"name":"Laryea","number":8,"age":29},{"name":"Bombito","number":9,"age":24},{"name":"Waterman","number":10,"age":28},{"name":"Zator","number":11,"age":29}],"midfielders":[{"name":"Eustaquio","number":12,"age":27},{"name":"Kone","number":13,"age":22},{"name":"Osorio","number":14,"age":31},{"name":"Choiniere","number":15,"age":25},{"name":"Piette","number":16,"age":29},{"name":"Ahmed","number":17,"age":23},{"name":"Buchanan","number":18,"age":25}],"forwards":[{"name":"David","number":19,"age":24},{"name":"Larin","number":20,"age":29},{"name":"Ugbo","number":21,"age":25},{"name":"Millar","number":22,"age":24},{"name":"Shaffelburg","number":23,"age":24},{"name":"Bair","number":24,"age":24},{"name":"Russell-Rowe","number":25,"age":21},{"name":"Oluwaseyi","number":26,"age":24}]},
+  "bih": {"goalkeepers":[{"name":"Sehic","number":1,"age":35},{"name":"Vasilj","number":2,"age":28},{"name":"Piric","number":3,"age":29}],"defenders":[{"name":"Kolasinac","number":4,"age":30},{"name":"Dedic","number":5,"age":21},{"name":"Ahmedhodzic","number":6,"age":25},{"name":"Hadzikadunic","number":7,"age":25},{"name":"Gazibegovic","number":8,"age":24},{"name":"Barisic","number":9,"age":23},{"name":"Mujakic","number":10,"age":26},{"name":"Radeljic","number":11,"age":28}],"midfielders":[{"name":"Pjanic","number":12,"age":34},{"name":"Krunic","number":13,"age":30},{"name":"Cimirot","number":14,"age":31},{"name":"Tahirovic","number":15,"age":21},{"name":"Rahmanovic","number":16,"age":29},{"name":"Basic","number":17,"age":27},{"name":"Hajradinovic","number":18,"age":30}],"forwards":[{"name":"Dzeko","number":19,"age":38},{"name":"Demirovic","number":20,"age":26},{"name":"Prevljak","number":21,"age":29},{"name":"Tabakovic","number":22,"age":29},{"name":"Hamulic","number":23,"age":23},{"name":"Varesanovic","number":24,"age":23},{"name":"Bilbija","number":25,"age":33},{"name":"Stevanovic","number":26,"age":33}]},
+  "qat": {"goalkeepers":[{"name":"Barsham","number":1,"age":26},{"name":"Hassan","number":2,"age":28},{"name":"Zakaria","number":3,"age":26}],"defenders":[{"name":"Khoukhi","number":4,"age":33},{"name":"Salman","number":5,"age":26},{"name":"Mendes","number":6,"age":33},{"name":"Miguel","number":7,"age":34},{"name":"Ahmed","number":8,"age":25},{"name":"Al-Rawi","number":9,"age":26},{"name":"Gaber","number":10,"age":21},{"name":"Waad","number":11,"age":24}],"midfielders":[{"name":"Hatem","number":12,"age":34},{"name":"Fatehi","number":13,"age":30},{"name":"Asad","number":14,"age":34},{"name":"Abdurisag","number":15,"age":24},{"name":"Moustafa","number":16,"age":24},{"name":"Meshaal","number":17,"age":23},{"name":"Tarek","number":18,"age":26}],"forwards":[{"name":"Ali","number":19,"age":27},{"name":"Afif","number":20,"age":27},{"name":"Al-Haydos","number":21,"age":33},{"name":"Alaaeldin","number":22,"age":31},{"name":"Abdulla","number":23,"age":27},{"name":"Al-Ganehi","number":24,"age":23},{"name":"Mansour","number":25,"age":22},{"name":"Muneer","number":26,"age":26}]},
+  "sui": {"goalkeepers":[{"name":"Sommer","number":1,"age":35},{"name":"Mvogo","number":2,"age":30},{"name":"Kobel","number":3,"age":26}],"defenders":[{"name":"Akanji","number":4,"age":28},{"name":"Rodriguez","number":5,"age":31},{"name":"Schar","number":6,"age":32},{"name":"Elvedi","number":7,"age":27},{"name":"Widmer","number":8,"age":31},{"name":"Ndoye","number":9,"age":23},{"name":"Zesiger","number":10,"age":25},{"name":"Stergiou","number":11,"age":22}],"midfielders":[{"name":"Xhaka","number":12,"age":31},{"name":"Freuler","number":13,"age":32},{"name":"Zakaria","number":14,"age":27},{"name":"Aebischer","number":15,"age":27},{"name":"Rieder","number":16,"age":22},{"name":"Sierro","number":17,"age":28},{"name":"Shaqiri","number":18,"age":32}],"forwards":[{"name":"Okafor","number":19,"age":24},{"name":"Embolo","number":20,"age":27},{"name":"Vargas","number":21,"age":25},{"name":"Amdouni","number":22,"age":23},{"name":"Duah","number":23,"age":27},{"name":"Steffen","number":24,"age":32},{"name":"Zeqiri","number":25,"age":24},{"name":"Itten","number":26,"age":27}]},
+  "bra": {
+    "goalkeepers": [
+      { "name": "Alisson", "number": 1, "age": 31 },
+      { "name": "Ederson", "number": 23, "age": 30 },
+      { "name": "Weverton", "number": 12, "age": 36 }
+    ],
+    "defenders": [
+      { "name": "Marquinhos", "number": 4, "age": 30 },
+      { "name": "Gabriel Magalhães", "number": 3, "age": 26 },
+      { "name": "Bremer", "number": 14, "age": 27 },
+      { "name": "Eder Militão", "number": 2, "age": 26 },
+      { "name": "Danilo", "number": 22, "age": 32 },
+      { "name": "Emerson Royal", "number": 15, "age": 25 },
+      { "name": "Alex Telles", "number": 6, "age": 31 },
+      { "name": "Carlos Augusto", "number": 16, "age": 25 },
+      { "name": "Yan Couto", "number": 13, "age": 22 }
+    ],
+    "midfielders": [
+      { "name": "Casemiro", "number": 5, "age": 32 },
+      { "name": "Bruno Guimarães", "number": 8, "age": 26 },
+      { "name": "Lucas Paquetá", "number": 10, "age": 26 },
+      { "name": "Douglas Luiz", "number": 17, "age": 26 },
+      { "name": "Joelinton", "number": 18, "age": 27 },
+      { "name": "André", "number": 20, "age": 22 },
+      { "name": "João Gomes", "number": 21, "age": 23 }
+    ],
+    "forwards": [
+      { "name": "Vinícius Júnior", "number": 7, "age": 23 },
+      { "name": "Rodrygo", "number": 11, "age": 23 },
+      { "name": "Raphinha", "number": 19, "age": 27 },
+      { "name": "Richarlison", "number": 9, "age": 27 },
+      { "name": "Gabriel Martinelli", "number": 24, "age": 22 },
+      { "name": "Endrick", "number": 25, "age": 17 },
+      { "name": "Savinho", "number": 26, "age": 20 }
+    ]
+  },
+  "hai": {"goalkeepers":[{"name":"Placide","number":1,"age":36},{"name":"Duverger","number":2,"age":24},{"name":"Garissone","number":3,"age":23}],"defenders":[{"name":"Arcus","number":4,"age":28},{"name":"Ade","number":5,"age":26},{"name":"Christian","number":6,"age":29},{"name":"Experience","number":7,"age":25},{"name":"Dulysse","number":8,"age":25},{"name":"Metusala","number":9,"age":24},{"name":"Lambese","number":10,"age":28},{"name":"Alceus","number":11,"age":28}],"midfielders":[{"name":"Sainte","number":12,"age":25},{"name":"Jacques","number":13,"age":23},{"name":"Pierre","number":14,"age":24},{"name":"Cantave","number":15,"age":33},{"name":"Nazon","number":16,"age":30},{"name":"Pierrot","number":17,"age":29},{"name":"Etienne","number":18,"age":27}],"forwards":[{"name":"Antoine","number":19,"age":25},{"name":"Louima","number":20,"age":26},{"name":"Deedson","number":21,"age":23},{"name":"Jean","number":22,"age":28},{"name":"Picault","number":23,"age":33},{"name":"Prunier","number":24,"age":24},{"name":"Seance","number":25,"age":23},{"name":"Apollon","number":26,"age":28}]},
+  "mar": {"goalkeepers":[{"name":"Bounou","number":1,"age":33},{"name":"Mohamedi","number":2,"age":35},{"name":"Benabid","number":3,"age":26}],"defenders":[{"name":"Hakimi","number":4,"age":25},{"name":"Aguerd","number":5,"age":28},{"name":"Saiss","number":6,"age":34},{"name":"Mazraoui","number":7,"age":26},{"name":"Attiyat","number":8,"age":29},{"name":"Chadi","number":9,"age":20},{"name":"Abqar","number":10,"age":25},{"name":"Amrabat","number":11,"age":27}],"midfielders":[{"name":"Ounahi","number":12,"age":24},{"name":"Harit","number":13,"age":26},{"name":"Saibari","number":14,"age":23},{"name":"El Khannouss","number":15,"age":20},{"name":"Richardson","number":16,"age":22},{"name":"El Azzouzi","number":17,"age":23},{"name":"Ziyech","number":18,"age":31}],"forwards":[{"name":"En-Nesyri","number":19,"age":27},{"name":"Diaz","number":20,"age":24},{"name":"Adli","number":21,"age":24},{"name":"El Kaabi","number":22,"age":30},{"name":"Ezzalzouli","number":23,"age":22},{"name":"Rahimi","number":24,"age":28},{"name":"Tissoudali","number":25,"age":31},{"name":"Boufal","number":26,"age":30}]},
+  "sco": {"goalkeepers":[{"name":"Gunn","number":1,"age":28},{"name":"Clark","number":2,"age":31},{"name":"Kelly","number":3,"age":28}],"defenders":[{"name":"Robertson","number":4,"age":30},{"name":"Tierney","number":5,"age":27},{"name":"Hendry","number":6,"age":29},{"name":"Porteous","number":7,"age":25},{"name":"Hanley","number":8,"age":32},{"name":"McKenna","number":9,"age":27},{"name":"Ralston","number":10,"age":25},{"name":"Taylor","number":11,"age":26}],"midfielders":[{"name":"McTominay","number":12,"age":27},{"name":"McGinn","number":13,"age":29},{"name":"McGregor","number":14,"age":30},{"name":"Gilmour","number":15,"age":22},{"name":"Christie","number":16,"age":29},{"name":"McLean","number":17,"age":32},{"name":"Armstrong","number":18,"age":32}],"forwards":[{"name":"Jack","number":19,"age":32},{"name":"Adams","number":20,"age":27},{"name":"Shankland","number":21,"age":28},{"name":"Dykes","number":22,"age":28},{"name":"Forrest","number":23,"age":32},{"name":"Conway","number":24,"age":21},{"name":"Morgan","number":25,"age":27},{"name":"Doak","number":26,"age":18}]},
+  "aus": {"goalkeepers":[{"name":"Ryan","number":1,"age":32},{"name":"Gauci","number":2,"age":23},{"name":"Thomas","number":3,"age":32}],"defenders":[{"name":"Souttar","number":4,"age":25},{"name":"Rowles","number":5,"age":25},{"name":"Burgess","number":6,"age":28},{"name":"Behich","number":7,"age":33},{"name":"Jones","number":8,"age":26},{"name":"Bos","number":9,"age":21},{"name":"Deng","number":10,"age":27},{"name":"Irvine","number":11,"age":30}],"midfielders":[{"name":"Metcalfe","number":12,"age":24},{"name":"Baccus","number":13,"age":26},{"name":"McGree","number":14,"age":25},{"name":"O'Neill","number":15,"age":25},{"name":"Yazbek","number":16,"age":22},{"name":"Hrustic","number":17,"age":27},{"name":"Duke","number":18,"age":33}],"forwards":[{"name":"Goodwin","number":19,"age":32},{"name":"Boyle","number":20,"age":31},{"name":"Yengi","number":21,"age":25},{"name":"Fornaroli","number":22,"age":36},{"name":"Iredale","number":23,"age":24},{"name":"Tilio","number":24,"age":22},{"name":"Silvera","number":25,"age":23},{"name":"Arzani","number":26,"age":25}]},
+  "par": {"goalkeepers":[{"name":"Coronel","number":1,"age":27},{"name":"Silva","number":2,"age":39},{"name":"Espinola","number":3,"age":28}],"defenders":[{"name":"Gomez","number":4,"age":31},{"name":"Alonso","number":5,"age":31},{"name":"Balbuena","number":6,"age":32},{"name":"Alderete","number":7,"age":27},{"name":"Espinoza","number":8,"age":26},{"name":"Ramirez","number":9,"age":26},{"name":"Velazquez","number":10,"age":24},{"name":"Cubas","number":11,"age":28}],"midfielders":[{"name":"Villasanti","number":12,"age":27},{"name":"Gomez","number":13,"age":21},{"name":"Rojas","number":14,"age":28},{"name":"Campuzano","number":15,"age":28},{"name":"Caballero","number":16,"age":26},{"name":"Almiron","number":17,"age":30},{"name":"Enciso","number":18,"age":20}],"forwards":[{"name":"Sosa","number":19,"age":24},{"name":"Sanabria","number":20,"age":28},{"name":"Gonzalez","number":21,"age":30},{"name":"Bareiro","number":22,"age":27},{"name":"Romero","number":23,"age":31},{"name":"Kaku","number":24,"age":29},{"name":"Avalos","number":25,"age":33},{"name":"Perez","number":26,"age":24}]},
+  "tur": {"goalkeepers":[{"name":"Gunok","number":1,"age":35},{"name":"Bayindir","number":2,"age":26},{"name":"Cakir","number":3,"age":28}],"defenders":[{"name":"Demiral","number":4,"age":26},{"name":"Bardakci","number":5,"age":29},{"name":"Kadioglu","number":6,"age":24},{"name":"Muldur","number":7,"age":25},{"name":"Akaydin","number":8,"age":30},{"name":"Kaplan","number":9,"age":21},{"name":"Celik","number":10,"age":27},{"name":"Calhanoglu","number":11,"age":30}],"midfielders":[{"name":"Ozcan","number":12,"age":26},{"name":"Yuksek","number":13,"age":25},{"name":"Kokcu","number":14,"age":23},{"name":"Ayhan","number":15,"age":29},{"name":"Yokuslu","number":16,"age":30},{"name":"Guler","number":17,"age":19},{"name":"Yildiz","number":18,"age":19}],"forwards":[{"name":"Yilmaz","number":19,"age":24},{"name":"Akturkoglu","number":20,"age":25},{"name":"Tosun","number":21,"age":32},{"name":"Kahveci","number":22,"age":28},{"name":"Kilicsoy","number":23,"age":18},{"name":"Akgun","number":24,"age":23},{"name":"Yazici","number":25,"age":27},{"name":"Unal","number":26,"age":27}]},
+  "usa": {
+    "goalkeepers": [
+      { "name": "Matt Turner", "number": 1, "age": 29 },
+      { "name": "Ethan Horvath", "number": 18, "age": 29 },
+      { "name": "Sean Johnson", "number": 25, "age": 35 }
+    ],
+    "defenders": [
+      { "name": "Sergiño Dest", "number": 2, "age": 23 },
+      { "name": "Chris Richards", "number": 3, "age": 24 },
+      { "name": "Antonee Robinson", "number": 5, "age": 26 },
+      { "name": "Tim Ream", "number": 13, "age": 36 },
+      { "name": "Cameron Carter-Vickers", "number": 20, "age": 26 },
+      { "name": "Joe Scally", "number": 19, "age": 21 },
+      { "name": "Miles Robinson", "number": 12, "age": 27 },
+      { "name": "Kristoffer Lund", "number": 23, "age": 22 },
+      { "name": "Mark McKenzie", "number": 4, "age": 25 }
+    ],
+    "midfielders": [
+      { "name": "Tyler Adams", "number": 14, "age": 25 },
+      { "name": "Weston McKennie", "number": 8, "age": 25 },
+      { "name": "Yunus Musah", "number": 6, "age": 21 },
+      { "name": "Gio Reyna", "number": 7, "age": 21 },
+      { "name": "Johnny Cardoso", "number": 15, "age": 22 },
+      { "name": "Luca de la Torre", "number": 16, "age": 26 },
+      { "name": "Malik Tillman", "number": 17, "age": 22 }
+    ],
+    "forwards": [
+      { "name": "Christian Pulisic", "number": 10, "age": 25 },
+      { "name": "Folarin Balogun", "number": 21, "age": 22 },
+      { "name": "Ricardo Pepi", "number": 9, "age": 21 },
+      { "name": "Tim Weah", "number": 22, "age": 24 },
+      { "name": "Josh Sargent", "number": 24, "age": 24 },
+      { "name": "Brenden Aaronson", "number": 11, "age": 23 },
+      { "name": "Haji Wright", "number": 26, "age": 26 }
+    ]
+  },
+  "cuw": {"goalkeepers":[{"name":"Room","number":1,"age":35},{"name":"Bodak","number":2,"age":21},{"name":"Doornbusch","number":3,"age":24}],"defenders":[{"name":"Martina","number":4,"age":34},{"name":"Gaari","number":5,"age":30},{"name":"Floranus","number":6,"age":25},{"name":"Ogenia","number":7,"age":24},{"name":"Carmelia","number":8,"age":34},{"name":"Alberto","number":9,"age":28},{"name":"Macario","number":10,"age":23},{"name":"Bacuna","number":11,"age":32}],"midfielders":[{"name":"Anita","number":12,"age":35},{"name":"Felida","number":13,"age":24},{"name":"Roemeratoe","number":14,"age":24},{"name":"Antonisse","number":15,"age":22},{"name":"Margaritha","number":16,"age":26},{"name":"Janga","number":17,"age":32},{"name":"Locadia","number":18,"age":30}],"forwards":[{"name":"Kuwas","number":19,"age":31},{"name":"Severina","number":20,"age":23},{"name":"Gorre","number":21,"age":29},{"name":"Kastaneer","number":22,"age":27},{"name":"Bacuna","number":23,"age":26},{"name":"Vicario","number":24,"age":25},{"name":"Markelo","number":25,"age":25},{"name":"Brenet","number":26,"age":30}]},
+  "ecu": {"goalkeepers":[{"name":"Dominguez","number":1,"age":37},{"name":"Galindez","number":2,"age":37},{"name":"Ramirez","number":3,"age":23}],"defenders":[{"name":"Hincapie","number":4,"age":22},{"name":"Torres","number":5,"age":27},{"name":"Pacho","number":6,"age":22},{"name":"Estupinan","number":7,"age":26},{"name":"Preciado","number":8,"age":26},{"name":"Arboleda","number":9,"age":32},{"name":"Hurtado","number":10,"age":22},{"name":"Caicedo","number":11,"age":22}],"midfielders":[{"name":"Gruezo","number":12,"age":29},{"name":"Cifuentes","number":13,"age":25},{"name":"Franco","number":14,"age":25},{"name":"Paez","number":15,"age":17},{"name":"Ortiz","number":16,"age":28},{"name":"Valencia","number":17,"age":34},{"name":"Sarmiento","number":18,"age":21}],"forwards":[{"name":"Plata","number":19,"age":23},{"name":"Rodriguez","number":20,"age":24},{"name":"Minda","number":21,"age":20},{"name":"Campana","number":22,"age":23},{"name":"Yeboah","number":23,"age":23},{"name":"Julio","number":24,"age":26},{"name":"Corozo","number":25,"age":25},{"name":"Mena","number":26,"age":36}]},
+  "ger": {
+    "goalkeepers": [
+      { "name": "Manuel Neuer", "number": 1, "age": 38 },
+      { "name": "Marc-André ter Stegen", "number": 22, "age": 32 },
+      { "name": "Oliver Baumann", "number": 12, "age": 34 }
+    ],
+    "defenders": [
+      { "name": "Antonio Rüdiger", "number": 2, "age": 31 },
+      { "name": "Jonathan Tah", "number": 4, "age": 28 },
+      { "name": "Nico Schlotterbeck", "number": 15, "age": 24 },
+      { "name": "Waldemar Anton", "number": 16, "age": 27 },
+      { "name": "Joshua Kimmich", "number": 6, "age": 29 },
+      { "name": "Benjamin Henrichs", "number": 20, "age": 27 },
+      { "name": "Maximilian Mittelstädt", "number": 3, "age": 27 },
+      { "name": "David Raum", "number": 21, "age": 26 }
+    ],
+    "midfielders": [
+      { "name": "Toni Kroos", "number": 8, "age": 34 },
+      { "name": "Ilkay Gündogan", "number": 21, "age": 33 },
+      { "name": "Robert Andrich", "number": 23, "age": 29 },
+      { "name": "Pascal Groß", "number": 5, "age": 33 },
+      { "name": "Aleksandar Pavlovic", "number": 25, "age": 20 },
+      { "name": "Florian Wirtz", "number": 17, "age": 21 },
+      { "name": "Jamal Musiala", "number": 10, "age": 21 },
+      { "name": "Leroy Sané", "number": 19, "age": 28 }
+    ],
+    "forwards": [
+      { "name": "Kai Havertz", "number": 7, "age": 25 },
+      { "name": "Niclas Füllkrug", "number": 9, "age": 31 },
+      { "name": "Thomas Müller", "number": 13, "age": 34 },
+      { "name": "Deniz Undav", "number": 14, "age": 27 },
+      { "name": "Maximilian Beier", "number": 24, "age": 21 },
+      { "name": "Chris Führich", "number": 11, "age": 26 },
+      { "name": "Serge Gnabry", "number": 26, "age": 28 }
+    ]
+  },
+  "civ": {"goalkeepers":[{"name":"Fofana","number":1,"age":23},{"name":"Sangare","number":2,"age":38},{"name":"Folly","number":3,"age":25}],"defenders":[{"name":"Ndicka","number":4,"age":24},{"name":"Kossounou","number":5,"age":23},{"name":"Diomande","number":6,"age":23},{"name":"Konan","number":7,"age":28},{"name":"Singo","number":8,"age":23},{"name":"Boly","number":9,"age":33},{"name":"Aurier","number":10,"age":31},{"name":"Kessie","number":11,"age":27}],"midfielders":[{"name":"Fofana","number":12,"age":29},{"name":"Sangare","number":13,"age":26},{"name":"Seri","number":14,"age":32},{"name":"Aholou","number":15,"age":30},{"name":"Doumbia","number":16,"age":20},{"name":"Haller","number":17,"age":29},{"name":"Pepe","number":18,"age":29}],"forwards":[{"name":"Adingra","number":19,"age":22},{"name":"Boga","number":20,"age":27},{"name":"Gradel","number":21,"age":36},{"name":"Kouame","number":22,"age":26},{"name":"Diakite","number":23,"age":20},{"name":"Bamba","number":24,"age":22},{"name":"Krasso","number":25,"age":26},{"name":"Zaha","number":26,"age":31}]},
+  "jpn": {"goalkeepers":[{"name":"Suzuki","number":1,"age":21},{"name":"Maekawa","number":2,"age":29},{"name":"Osako","number":3,"age":24}],"defenders":[{"name":"Tomiyasu","number":4,"age":25},{"name":"Itakura","number":5,"age":27},{"name":"Sugawara","number":6,"age":23},{"name":"Ito","number":7,"age":25},{"name":"Machida","number":8,"age":26},{"name":"Nakayama","number":9,"age":27},{"name":"Maikuma","number":10,"age":26},{"name":"Endo","number":11,"age":31}],"midfielders":[{"name":"Morita","number":12,"age":29},{"name":"Kubo","number":13,"age":23},{"name":"Minamino","number":14,"age":29},{"name":"Doan","number":15,"age":25},{"name":"Ito","number":16,"age":31},{"name":"Hatate","number":17,"age":26},{"name":"Kamada","number":18,"age":27}],"forwards":[{"name":"Mitoma","number":19,"age":27},{"name":"Ueda","number":20,"age":25},{"name":"Asano","number":21,"age":29},{"name":"Maeda","number":22,"age":26},{"name":"Hosoya","number":23,"age":22},{"name":"Nakamura","number":24,"age":23},{"name":"Minamino","number":25,"age":29},{"name":"Tanaka","number":26,"age":25}]},
+  "ned": {
+    "goalkeepers": [
+      { "name": "Bart Verbruggen", "number": 1, "age": 21 },
+      { "name": "Mark Flekken", "number": 13, "age": 31 },
+      { "name": "Justin Bijlow", "number": 23, "age": 26 }
+    ],
+    "defenders": [
+      { "name": "Virgil van Dijk", "number": 4, "age": 32 },
+      { "name": "Nathan Aké", "number": 5, "age": 29 },
+      { "name": "Matthijs de Ligt", "number": 3, "age": 24 },
+      { "name": "Stefan de Vrij", "number": 6, "age": 32 },
+      { "name": "Micky van de Ven", "number": 15, "age": 23 },
+      { "name": "Denzel Dumfries", "number": 22, "age": 28 },
+      { "name": "Jeremie Frimpong", "number": 12, "age": 23 },
+      { "name": "Daley Blind", "number": 17, "age": 34 },
+      { "name": "Lutsharel Geertruida", "number": 2, "age": 23 }
+    ],
+    "midfielders": [
+      { "name": "Frenkie de Jong", "number": 21, "age": 27 },
+      { "name": "Tijjani Reijnders", "number": 14, "age": 25 },
+      { "name": "Xavi Simons", "number": 7, "age": 21 },
+      { "name": "Joey Veerman", "number": 16, "age": 25 },
+      { "name": "Jerdy Schouten", "number": 24, "age": 27 },
+      { "name": "Teun Koopmeiners", "number": 20, "age": 26 },
+      { "name": "Georginio Wijnaldum", "number": 8, "age": 33 },
+      { "name": "Ryan Gravenberch", "number": 26, "age": 22 }
+    ],
+    "forwards": [
+      { "name": "Memphis Depay", "number": 10, "age": 30 },
+      { "name": "Cody Gakpo", "number": 11, "age": 25 },
+      { "name": "Donyell Malen", "number": 18, "age": 25 },
+      { "name": "Wout Weghorst", "number": 9, "age": 31 },
+      { "name": "Steven Bergwijn", "number": 25, "age": 26 },
+      { "name": "Brian Brobbey", "number": 19, "age": 22 }
+    ]
+  },
+  "swe": {"goalkeepers":[{"name":"Olsen","number":1,"age":34},{"name":"Johansson","number":2,"age":25},{"name":"Nordfeldt","number":3,"age":34}],"defenders":[{"name":"Lindelof","number":4,"age":29},{"name":"Hien","number":5,"age":25},{"name":"Augustinsson","number":6,"age":30},{"name":"Krafth","number":7,"age":29},{"name":"Starfelt","number":8,"age":29},{"name":"Holm","number":9,"age":24},{"name":"Gudmundsson","number":10,"age":25},{"name":"Kulusevski","number":11,"age":24}],"midfielders":[{"name":"Svanberg","number":12,"age":25},{"name":"Cajuste","number":13,"age":24},{"name":"Forsberg","number":14,"age":32},{"name":"Olsson","number":15,"age":28},{"name":"Gustafson","number":16,"age":29},{"name":"Saletros","number":17,"age":28},{"name":"Isak","number":18,"age":24}],"forwards":[{"name":"Gyokeres","number":19,"age":25},{"name":"Elanga","number":20,"age":22},{"name":"Larsson","number":21,"age":20},{"name":"Kiese","number":22,"age":31},{"name":"Nilsson","number":23,"age":27},{"name":"Sema","number":24,"age":30},{"name":"Karlsson","number":25,"age":25},{"name":"Quaison","number":26,"age":30}]},
+  "tun": {"goalkeepers":[{"name":"Said","number":1,"age":30},{"name":"Dahmen","number":2,"age":27},{"name":"Ben Said","number":3,"age":30}],"defenders":[{"name":"Talbi","number":4,"age":26},{"name":"Meriah","number":5,"age":30},{"name":"Maaloul","number":6,"age":34},{"name":"Kechrida","number":7,"age":28},{"name":"Abdi","number":8,"age":30},{"name":"Valery","number":9,"age":25},{"name":"Ghandri","number":10,"age":29},{"name":"Skhiri","number":11,"age":29}],"midfielders":[{"name":"Laidouni","number":12,"age":27},{"name":"Ben Romdhane","number":13,"age":24},{"name":"Rafia","number":14,"age":25},{"name":"Mahmoud","number":15,"age":23},{"name":"Ltaief","number":16,"age":24},{"name":"Msakni","number":17,"age":33},{"name":"Achouri","number":18,"age":25}],"forwards":[{"name":"Jaziri","number":19,"age":31},{"name":"Jouini","number":20,"age":32},{"name":"Sliti","number":21,"age":31},{"name":"Ben Slimane","number":22,"age":23},{"name":"Srarfi","number":23,"age":26},{"name":"Khazri","number":24,"age":33},{"name":"Jebali","number":25,"age":32},{"name":"Mejbri","number":26,"age":21}]},
+  "bel": {
+    "goalkeepers": [
+      { "name": "Koen Casteels", "number": 1, "age": 31 },
+      { "name": "Matz Sels", "number": 12, "age": 32 },
+      { "name": "Thomas Kaminski", "number": 13, "age": 31 }
+    ],
+    "defenders": [
+      { "name": "Jan Vertonghen", "number": 5, "age": 37 },
+      { "name": "Wout Faes", "number": 4, "age": 26 },
+      { "name": "Arthur Theate", "number": 3, "age": 24 },
+      { "name": "Zeno Debast", "number": 2, "age": 20 },
+      { "name": "Timothy Castagne", "number": 21, "age": 28 },
+      { "name": "Thomas Meunier", "number": 15, "age": 32 },
+      { "name": "Maxim De Cuyper", "number": 25, "age": 23 }
+    ],
+    "midfielders": [
+      { "name": "Kevin De Bruyne", "number": 7, "age": 33 },
+      { "name": "Amadou Onana", "number": 24, "age": 22 },
+      { "name": "Orel Mangala", "number": 18, "age": 26 },
+      { "name": "Youri Tielemans", "number": 8, "age": 27 },
+      { "name": "Arthur Vermeeren", "number": 23, "age": 19 },
+      { "name": "Aster Vranckx", "number": 16, "age": 21 },
+      { "name": "Axel Witsel", "number": 6, "age": 35 }
+    ],
+    "forwards": [
+      { "name": "Romelu Lukaku", "number": 10, "age": 31 },
+      { "name": "Jérémy Doku", "number": 22, "age": 22 },
+      { "name": "Leandro Trossard", "number": 9, "age": 29 },
+      { "name": "Johan Bakayoko", "number": 19, "age": 21 },
+      { "name": "Dodi Lukebakio", "number": 11, "age": 26 },
+      { "name": "Loïs Openda", "number": 20, "age": 24 },
+      { "name": "Yannick Carrasco", "number": 14, "age": 30 },
+      { "name": "Charles De Ketelaere", "number": 17, "age": 23 },
+      { "name": "Alexis Saelemaekers", "number": 26, "age": 25 }
+    ]
+  },
+  "egy": {"goalkeepers":[{"name":"El Shenawy","number":1,"age":35},{"name":"Gabal","number":2,"age":35},{"name":"Sobhy","number":3,"age":24}],"defenders":[{"name":"Abdelmonem","number":4,"age":25},{"name":"Hegazi","number":5,"age":33},{"name":"Hany","number":6,"age":28},{"name":"Fotouh","number":7,"age":26},{"name":"Kamal","number":8,"age":30},{"name":"Rabia","number":9,"age":31},{"name":"Hamdy","number":10,"age":29},{"name":"Elneny","number":11,"age":31}],"midfielders":[{"name":"Attia","number":12,"age":26},{"name":"Fathi","number":13,"age":30},{"name":"Ashour","number":14,"age":26},{"name":"Zizo","number":15,"age":28},{"name":"Trezeguet","number":16,"age":29},{"name":"Salah","number":17,"age":31},{"name":"Marmoush","number":18,"age":25}],"forwards":[{"name":"Mostafa","number":19,"age":26},{"name":"Sherif","number":20,"age":28},{"name":"Koka","number":21,"age":31},{"name":"Fathi","number":22,"age":30},{"name":"Adel","number":23,"age":23},{"name":"Faisal","number":24,"age":23},{"name":"Ramadan","number":25,"age":27},{"name":"El Said","number":26,"age":38}]},
+  "irn": {"goalkeepers":[{"name":"Beiranvand","number":1,"age":31},{"name":"Niazmand","number":2,"age":29},{"name":"Hosseini","number":3,"age":31}],"defenders":[{"name":"Khalilzadeh","number":4,"age":35},{"name":"Kanani","number":5,"age":30},{"name":"Rezaeian","number":6,"age":34},{"name":"Hajsafi","number":7,"age":34},{"name":"Mohammadi","number":8,"age":30},{"name":"Pouraliganji","number":9,"age":32},{"name":"Hardani","number":10,"age":25},{"name":"Ezatolahi","number":11,"age":27}],"midfielders":[{"name":"Ghoddos","number":12,"age":30},{"name":"Jahanbakhsh","number":13,"age":30},{"name":"Cheshmi","number":14,"age":31},{"name":"Gholizadeh","number":15,"age":28},{"name":"Torabi","number":16,"age":29},{"name":"Taremi","number":17,"age":31},{"name":"Azmoun","number":18,"age":29}],"forwards":[{"name":"Ansarifard","number":19,"age":34},{"name":"Ghayedi","number":20,"age":25},{"name":"Mohebi","number":21,"age":25},{"name":"Asadi","number":22,"age":28},{"name":"Moghanlou","number":23,"age":29},{"name":"Sayyadmanesh","number":24,"age":22},{"name":"Noorafkan","number":25,"age":27},{"name":"Hosseinzadeh","number":26,"age":23}]},
+  "nzl": {"goalkeepers":[{"name":"Crocombe","number":1,"age":30},{"name":"Sail","number":2,"age":28},{"name":"Paulsen","number":3,"age":21}],"defenders":[{"name":"Cacace","number":4,"age":23},{"name":"Boxall","number":5,"age":35},{"name":"Pijnaker","number":6,"age":25},{"name":"Payne","number":7,"age":24},{"name":"Bindon","number":8,"age":19},{"name":"Surman","number":9,"age":20},{"name":"Ingham","number":10,"age":30},{"name":"Bell","number":11,"age":25}],"midfielders":[{"name":"Stamenic","number":12,"age":22},{"name":"Garbett","number":13,"age":21},{"name":"Rufer","number":14,"age":27},{"name":"Singh","number":15,"age":25},{"name":"Just","number":16,"age":24},{"name":"Wood","number":17,"age":32},{"name":"Waine","number":18,"age":22}],"forwards":[{"name":"Barbarouses","number":19,"age":34},{"name":"Mata","number":20,"age":23},{"name":"Greive","number":21,"age":25},{"name":"Old","number":22,"age":21},{"name":"McCowatt","number":23,"age":24},{"name":"Gillion","number":24,"age":21},{"name":"Howieson","number":25,"age":29},{"name":"Rojas","number":26,"age":32}]},
+  "cpv": {"goalkeepers":[{"name":"Vozinha","number":1,"age":38},{"name":"Dias","number":2,"age":25},{"name":"Silva","number":3,"age":27}],"defenders":[{"name":"Pico","number":4,"age":31},{"name":"Costa","number":5,"age":24},{"name":"Fernandes","number":6,"age":28},{"name":"Moreira","number":7,"age":28},{"name":"Borges","number":8,"age":33},{"name":"Pina","number":9,"age":25},{"name":"Andrade","number":10,"age":24},{"name":"Santos","number":11,"age":24}],"midfielders":[{"name":"Rocha","number":12,"age":23},{"name":"Duarte","number":13,"age":26},{"name":"Monteiro","number":14,"age":27},{"name":"Mendes","number":15,"age":33},{"name":"Bebe","number":16,"age":33},{"name":"Rodrigues","number":17,"age":34},{"name":"Cabral","number":18,"age":26}],"forwards":[{"name":"Tavares","number":19,"age":35},{"name":"Semedo","number":20,"age":31},{"name":"Varela","number":21,"age":26},{"name":"Silva","number":22,"age":25},{"name":"Fernandes","number":23,"age":25},{"name":"Cle","number":24,"age":26},{"name":"Livramento","number":25,"age":23},{"name":"Garcia","number":26,"age":26}]},
+  "ksa": {"goalkeepers":[{"name":"Al-Owais","number":1,"age":32},{"name":"Al-Aqidi","number":2,"age":24},{"name":"Al-Najjar","number":3,"age":27}],"defenders":[{"name":"Al-Bulaihi","number":4,"age":34},{"name":"Tambakti","number":5,"age":25},{"name":"Abdulhamid","number":6,"age":24},{"name":"Al-Shahrani","number":7,"age":32},{"name":"Lajami","number":8,"age":28},{"name":"Kadesh","number":9,"age":31},{"name":"Al-Breik","number":10,"age":31},{"name":"Kanno","number":11,"age":29}],"midfielders":[{"name":"Al-Malki","number":12,"age":29},{"name":"Al-Najei","number":13,"age":27},{"name":"Al-Khaibari","number":14,"age":27},{"name":"Al-Hassan","number":15,"age":27},{"name":"Al-Ghamdi","number":16,"age":22},{"name":"Al-Dawsari","number":17,"age":32},{"name":"Al-Buraikan","number":18,"age":24}],"forwards":[{"name":"Al-Shehri","number":19,"age":30},{"name":"Ghareeb","number":20,"age":27},{"name":"Radif","number":21,"age":21},{"name":"Maran","number":22,"age":23},{"name":"Yahya","number":23,"age":23},{"name":"Al-Muwallad","number":24,"age":29},{"name":"Asiri","number":25,"age":22},{"name":"Al-Sahafi","number":26,"age":20}]},
+  "esp": {
+    "goalkeepers": [
+      { "name": "Unai Simón", "number": 23, "age": 27 },
+      { "name": "David Raya", "number": 1, "age": 28 },
+      { "name": "Álex Remiro", "number": 13, "age": 29 }
+    ],
+    "defenders": [
+      { "name": "Dani Carvajal", "number": 2, "age": 32 },
+      { "name": "Jesús Navas", "number": 22, "age": 38 },
+      { "name": "Robin Le Normand", "number": 3, "age": 27 },
+      { "name": "Aymeric Laporte", "number": 14, "age": 30 },
+      { "name": "Nacho", "number": 4, "age": 34 },
+      { "name": "Pau Torres", "number": 15, "age": 27 },
+      { "name": "Alejandro Balde", "number": 18, "age": 20 },
+      { "name": "Marc Cucurella", "number": 24, "age": 25 },
+      { "name": "Pau Cubarsí", "number": 26, "age": 17 }
+    ],
+    "midfielders": [
+      { "name": "Rodri", "number": 16, "age": 28 },
+      { "name": "Martín Zubimendi", "number": 20, "age": 25 },
+      { "name": "Fabián Ruiz", "number": 8, "age": 28 },
+      { "name": "Mikel Merino", "number": 6, "age": 28 },
+      { "name": "Pedri", "number": 21, "age": 21 },
+      { "name": "Gavi", "number": 9, "age": 19 },
+      { "name": "Dani Olmo", "number": 10, "age": 26 }
+    ],
+    "forwards": [
+      { "name": "Lamine Yamal", "number": 19, "age": 16 },
+      { "name": "Nico Williams", "number": 11, "age": 21 },
+      { "name": "Ferran Torres", "number": 17, "age": 24 },
+      { "name": "Álvaro Morata", "number": 7, "age": 31 },
+      { "name": "Joselu", "number": 12, "age": 34 },
+      { "name": "Mikel Oyarzabal", "number": 25, "age": 27 },
+      { "name": "Ayoze Pérez", "number": 5, "age": 30 }
+    ]
+  },
+  "uru": {"goalkeepers":[{"name":"Rochet","number":1,"age":31},{"name":"Mele","number":2,"age":26},{"name":"Israel","number":3,"age":24}],"defenders":[{"name":"Araujo","number":4,"age":25},{"name":"Gimenez","number":5,"age":29},{"name":"Olivera","number":6,"age":26},{"name":"Nandez","number":7,"age":28},{"name":"Vina","number":8,"age":26},{"name":"Caceres","number":9,"age":24},{"name":"Marichal","number":10,"age":23},{"name":"Olaza","number":11,"age":29}],"midfielders":[{"name":"Valverde","number":12,"age":25},{"name":"Ugarte","number":13,"age":23},{"name":"de la Cruz","number":14,"age":26},{"name":"Bentancur","number":15,"age":26},{"name":"de Arrascaeta","number":16,"age":29},{"name":"Martinez","number":17,"age":24},{"name":"Nunez","number":18,"age":24}],"forwards":[{"name":"Pellistri","number":19,"age":22},{"name":"Araujo","number":20,"age":24},{"name":"Suarez","number":21,"age":37},{"name":"Rodriguez","number":22,"age":24},{"name":"Olivera","number":23,"age":25},{"name":"Canobbio","number":24,"age":25},{"name":"Ocampo","number":25,"age":24},{"name":"Torres","number":26,"age":24}]},
+  "fra": {
+    "goalkeepers": [
+      { "name": "Mike Maignan", "number": 16, "age": 30 },
+      { "name": "Robin Risser", "number": 1, "age": 21 },
+      { "name": "Brice Samba", "number": 23, "age": 32 }
+    ],
+    "defenders": [
+      { "name": "Lucas Digne", "number": 3, "age": 32 },
+      { "name": "Malo Gusto", "number": 2, "age": 23 },
+      { "name": "Lucas Hernandez", "number": 21, "age": 30 },
+      { "name": "Theo Hernandez", "number": 22, "age": 28 },
+      { "name": "Ibrahima Konate", "number": 24, "age": 27 },
+      { "name": "Maxence Lacroix", "number": 13, "age": 26 },
+      { "name": "Jules Kounde", "number": 5, "age": 27 },
+      { "name": "William Saliba", "number": 17, "age": 25 },
+      { "name": "Dayot Upamecano", "number": 4, "age": 27 }
+    ],
+    "midfielders": [
+      { "name": "N'Golo Kante", "number": 14, "age": 35 },
+      { "name": "Manu Kone", "number": 6, "age": 25 },
+      { "name": "Adrien Rabiot", "number": 18, "age": 31 },
+      { "name": "Aurelien Tchouameni", "number": 8, "age": 26 },
+      { "name": "Warren Zaire-Emery", "number": 19, "age": 20 }
+    ],
+    "forwards": [
+      { "name": "Maghnes Akliouche", "number": 20, "age": 24 },
+      { "name": "Bradley Barcola", "number": 25, "age": 23 },
+      { "name": "Rayan Cherki", "number": 26, "age": 22 },
+      { "name": "Ousmane Dembele", "number": 11, "age": 29 },
+      { "name": "Desire Doue", "number": 15, "age": 21 },
+      { "name": "Michael Olise", "number": 7, "age": 24 },
+      { "name": "Kylian Mbappe", "number": 10, "age": 27 },
+      { "name": "Jean-Phillipe Mateta", "number": 9, "age": 28 },
+      { "name": "Marcus Thuram", "number": 12, "age": 28 }
+    ]
+  },
+  "irq": {"goalkeepers":[{"name":"Hassan","number":1,"age":31},{"name":"Talib","number":2,"age":29},{"name":"Basil","number":3,"age":27}],"defenders":[{"name":"Sulaka","number":4,"age":32},{"name":"Adnan","number":5,"age":30},{"name":"Yahya","number":6,"age":25},{"name":"Ali","number":7,"age":27},{"name":"Putros","number":8,"age":30},{"name":"Tahseen","number":9,"age":23},{"name":"Doski","number":10,"age":24},{"name":"Rashid","number":11,"age":31}],"midfielders":[{"name":"Ammari","number":12,"age":27},{"name":"Resan","number":13,"age":27},{"name":"Bayesh","number":14,"age":24},{"name":"Iqbal","number":15,"age":21},{"name":"Jasim","number":16,"age":20},{"name":"Hussein","number":17,"age":28},{"name":"Mohanad","number":18,"age":26}],"forwards":[{"name":"Aymen","number":19,"age":28},{"name":"Youssef","number":20,"age":20},{"name":"Amin","number":21,"age":20},{"name":"Al-Hamadi","number":22,"age":22},{"name":"Ghasem","number":23,"age":27},{"name":"Tariq","number":24,"age":28},{"name":"Natiq","number":25,"age":30},{"name":"Merchas","number":26,"age":23}]},
+  "nor": {"goalkeepers":[{"name":"Nyland","number":1,"age":33},{"name":"Selvik","number":2,"age":26},{"name":"Dyngeland","number":3,"age":28}],"defenders":[{"name":"Ostigard","number":4,"age":24},{"name":"Ajer","number":5,"age":26},{"name":"Meling","number":6,"age":29},{"name":"Ryerson","number":7,"age":26},{"name":"Gregersen","number":8,"age":29},{"name":"Hanche-Olsen","number":9,"age":27},{"name":"Pedersen","number":10,"age":27},{"name":"Odegaard","number":11,"age":25}],"midfielders":[{"name":"Berge","number":12,"age":26},{"name":"Aursnes","number":13,"age":28},{"name":"Berg","number":14,"age":26},{"name":"Thorstvedt","number":15,"age":25},{"name":"Bobb","number":16,"age":20},{"name":"Haaland","number":17,"age":23},{"name":"Sorloth","number":18,"age":28}],"forwards":[{"name":"Larsen","number":19,"age":24},{"name":"Elyounoussi","number":20,"age":29},{"name":"Nusa","number":21,"age":19},{"name":"Donnum","number":22,"age":26},{"name":"Schjelderup","number":23,"age":19},{"name":"Vetlesen","number":24,"age":24},{"name":"Finne","number":25,"age":29},{"name":"Sahraoui","number":26,"age":22}]},
+  "sen": {"goalkeepers":[{"name":"Mendy","number":1,"age":32},{"name":"Diaw","number":2,"age":31},{"name":"Gomis","number":3,"age":30}],"defenders":[{"name":"Koulibaly","number":4,"age":32},{"name":"Diallo","number":5,"age":28},{"name":"Niakhate","number":6,"age":28},{"name":"Jakobs","number":7,"age":24},{"name":"Sabaly","number":8,"age":31},{"name":"Mendy","number":9,"age":31},{"name":"Seck","number":10,"age":32},{"name":"Gueye","number":11,"age":34}],"midfielders":[{"name":"Sarr","number":12,"age":25},{"name":"Camara","number":13,"age":20},{"name":"Mendy","number":14,"age":31},{"name":"Ciss","number":15,"age":30},{"name":"Diatta","number":16,"age":25},{"name":"Mane","number":17,"age":32},{"name":"Sarr","number":18,"age":26}],"forwards":[{"name":"Jackson","number":19,"age":22},{"name":"Dia","number":20,"age":27},{"name":"Diallo","number":21,"age":28},{"name":"Ndiaye","number":22,"age":24},{"name":"Sima","number":23,"age":22},{"name":"Dieng","number":24,"age":24},{"name":"Cisse","number":25,"age":29},{"name":"Gueye","number":26,"age":25}]},
+  "alg": {"goalkeepers":[{"name":"Mandrea","number":1,"age":27},{"name":"M'Bolhi","number":2,"age":38},{"name":"Zeghba","number":3,"age":33}],"defenders":[{"name":"Mandi","number":4,"age":32},{"name":"Bensebaini","number":5,"age":29},{"name":"Ait-Nouri","number":6,"age":22},{"name":"Atal","number":7,"age":28},{"name":"Tougai","number":8,"age":24},{"name":"Belaid","number":9,"age":24},{"name":"Larouci","number":10,"age":23},{"name":"Bennacer","number":11,"age":26}],"midfielders":[{"name":"Bentaleb","number":12,"age":29},{"name":"Aouar","number":13,"age":25},{"name":"Feghouli","number":14,"age":34},{"name":"Zerrouki","number":15,"age":25},{"name":"Chaibi","number":16,"age":21},{"name":"Mahrez","number":17,"age":33},{"name":"Bounedjah","number":18,"age":32}],"forwards":[{"name":"Belaili","number":19,"age":32},{"name":"Amoura","number":20,"age":24},{"name":"Slimani","number":21,"age":35},{"name":"Ounas","number":22,"age":27},{"name":"Gouiri","number":23,"age":24},{"name":"Benzia","number":24,"age":29},{"name":"Brahimi","number":25,"age":34},{"name":"Benrahma","number":26,"age":28}]},
+  "arg": {
+    "goalkeepers": [
+      { "name": "Emiliano Martínez", "number": 23, "age": 33 },
+      { "name": "Gerónimo Rulli", "number": 1, "age": 32 },
+      { "name": "Juan Musso", "number": 12, "age": 32 }
+    ],
+    "defenders": [
+      { "name": "Nahuel Molina", "number": 26, "age": 28 },
+      { "name": "Gonzalo Montiel", "number": 4, "age": 29 },
+      { "name": "Cristian Romero", "number": 13, "age": 28 },
+      { "name": "Leonardo Balerdi", "number": 2, "age": 27 },
+      { "name": "Nicolás Otamendi", "number": 19, "age": 38 },
+      { "name": "Lisandro Martínez", "number": 25, "age": 28 },
+      { "name": "Nicolás Tagliafico", "number": 3, "age": 33 },
+      { "name": "Facundo Medina", "number": 14, "age": 27 }
+    ],
+    "midfielders": [
+      { "name": "Leandro Paredes", "number": 5, "age": 31 },
+      { "name": "Alexis Mac Allister", "number": 20, "age": 27 },
+      { "name": "Rodrigo De Paul", "number": 7, "age": 32 },
+      { "name": "Giovani Lo Celso", "number": 11, "age": 30 },
+      { "name": "Exequiel Palacios", "number": 16, "age": 27 },
+      { "name": "Enzo Fernández", "number": 24, "age": 25 },
+      { "name": "Valentín Barco", "number": 8, "age": 21 }
+    ],
+    "forwards": [
+      { "name": "Lionel Messi", "number": 10, "age": 38 },
+      { "name": "Julián Álvarez", "number": 9, "age": 26 },
+      { "name": "Lautaro Martínez", "number": 22, "age": 28 },
+      { "name": "Thiago Almada", "number": 15, "age": 25 },
+      { "name": "Nicolás Paz", "number": 21, "age": 21 },
+      { "name": "Nicolás González", "number": 17, "age": 28 },
+      { "name": "Giuliano Simeone", "number": 18, "age": 23 },
+      { "name": "Jose Manuel López", "number": 6, "age": 25 }
+    ]
+  },
+  "aut": {"goalkeepers":[{"name":"Pentz","number":1,"age":27},{"name":"Lindner","number":2,"age":33},{"name":"Hedl","number":3,"age":23}],"defenders":[{"name":"Danso","number":4,"age":25},{"name":"Posch","number":5,"age":27},{"name":"Lienhart","number":6,"age":27},{"name":"Wober","number":7,"age":26},{"name":"Mwene","number":8,"age":30},{"name":"Trauner","number":9,"age":32},{"name":"Querfeld","number":10,"age":20},{"name":"Sabitzer","number":11,"age":30}],"midfielders":[{"name":"Laimer","number":12,"age":27},{"name":"Baumgartner","number":13,"age":24},{"name":"Seiwald","number":14,"age":23},{"name":"Grillitsch","number":15,"age":28},{"name":"Schmid","number":16,"age":24},{"name":"Kainz","number":17,"age":31},{"name":"Arnautovic","number":18,"age":35}],"forwards":[{"name":"Gregoritsch","number":19,"age":30},{"name":"Wimmer","number":20,"age":23},{"name":"Entrup","number":21,"age":26},{"name":"Weimann","number":22,"age":32},{"name":"Grull","number":23,"age":25},{"name":"Daniliuc","number":24,"age":23},{"name":"Seidl","number":25,"age":23},{"name":"Schal","number":26,"age":24}]},
+  "jor": {"goalkeepers":[{"name":"Abu Laila","number":1,"age":31},{"name":"Al-Fakhouri","number":2,"age":23},{"name":"Juaidi","number":3,"age":24}],"defenders":[{"name":"Al-Arab","number":4,"age":28},{"name":"Nasib","number":5,"age":30},{"name":"Al-Ajalin","number":6,"age":36},{"name":"Haddad","number":7,"age":34},{"name":"Shilbaya","number":8,"age":30},{"name":"Abu Hashish","number":9,"age":29},{"name":"Marei","number":10,"age":31},{"name":"Al-Rawabdeh","number":11,"age":27}],"midfielders":[{"name":"Al-Rashdan","number":12,"age":26},{"name":"Sadeh","number":13,"age":24},{"name":"Al-Mardi","number":14,"age":30},{"name":"Ayed","number":15,"age":34},{"name":"Al-Awadat","number":16,"age":25},{"name":"Al-Taamari","number":17,"age":26},{"name":"Al-Naimat","number":18,"age":24}],"forwards":[{"name":"Olwan","number":19,"age":24},{"name":"Al-Dardour","number":20,"age":33},{"name":"Rateb","number":21,"age":29},{"name":"Ersan","number":22,"age":28},{"name":"Zrayq","number":23,"age":26},{"name":"Hasheesh","number":24,"age":24},{"name":"Samir","number":25,"age":32},{"name":"Afaneh","number":26,"age":26}]},
+  "col": {"goalkeepers":[{"name":"Vargas","number":1,"age":35},{"name":"Ospina","number":2,"age":35},{"name":"Montero","number":3,"age":29}],"defenders":[{"name":"Sanchez","number":4,"age":28},{"name":"Mina","number":5,"age":29},{"name":"Munoz","number":6,"age":28},{"name":"Lucumi","number":7,"age":25},{"name":"Mojica","number":8,"age":31},{"name":"Machado","number":9,"age":30},{"name":"Cuesta","number":10,"age":25},{"name":"Rodriguez","number":11,"age":32}],"midfielders":[{"name":"Lerma","number":12,"age":29},{"name":"Rios","number":13,"age":24},{"name":"Arias","number":14,"age":26},{"name":"Uribe","number":15,"age":33},{"name":"Castano","number":16,"age":23},{"name":"Quintero","number":17,"age":31},{"name":"Diaz","number":18,"age":27}],"forwards":[{"name":"Borre","number":19,"age":28},{"name":"Cordoba","number":20,"age":31},{"name":"Duran","number":21,"age":20},{"name":"Sinisterra","number":22,"age":24},{"name":"Borja","number":23,"age":31},{"name":"Asprilla","number":24,"age":20},{"name":"Carrascal","number":25,"age":25},{"name":"Gomez","number":26,"age":21}]},
+  "cod": {"goalkeepers":[{"name":"M'Pasi","number":1,"age":29},{"name":"Bertaud","number":2,"age":26},{"name":"Siadi","number":3,"age":26}],"defenders":[{"name":"Mbemba","number":4,"age":29},{"name":"Masuaku","number":5,"age":30},{"name":"Inonga","number":6,"age":30},{"name":"Kalulu","number":7,"age":28},{"name":"Baka","number":8,"age":29},{"name":"Joris","number":9,"age":27},{"name":"Batubinsika","number":10,"age":28},{"name":"Moutoussamy","number":11,"age":27}],"midfielders":[{"name":"Pickel","number":12,"age":27},{"name":"Kakuta","number":13,"age":32},{"name":"Kayembe","number":14,"age":29},{"name":"Tshibola","number":15,"age":29},{"name":"Diangana","number":16,"age":26},{"name":"Wissa","number":17,"age":27},{"name":"Bakambu","number":18,"age":33}],"forwards":[{"name":"Elia","number":19,"age":26},{"name":"Banza","number":20,"age":27},{"name":"Mayele","number":21,"age":29},{"name":"Silas","number":22,"age":25},{"name":"Bongonda","number":23,"age":28},{"name":"Mvumpa","number":24,"age":25},{"name":"Balikwisha","number":25,"age":23},{"name":"Tshikuna","number":26,"age":22}]},
+  "por": {
+    "goalkeepers": [
+      { "name": "Diogo Costa", "number": 22, "age": 24 },
+      { "name": "Rui Patrício", "number": 1, "age": 36 },
+      { "name": "José Sá", "number": 12, "age": 31 }
+    ],
+    "defenders": [
+      { "name": "Rúben Dias", "number": 4, "age": 27 },
+      { "name": "Pepe", "number": 3, "age": 41 },
+      { "name": "Gonçalo Inácio", "number": 14, "age": 22 },
+      { "name": "António Silva", "number": 24, "age": 20 },
+      { "name": "João Cancelo", "number": 20, "age": 30 },
+      { "name": "Diogo Dalot", "number": 5, "age": 25 },
+      { "name": "Nuno Mendes", "number": 19, "age": 22 },
+      { "name": "Nélson Semedo", "number": 2, "age": 30 }
+    ],
+    "midfielders": [
+      { "name": "Bruno Fernandes", "number": 8, "age": 29 },
+      { "name": "Bernardo Silva", "number": 10, "age": 29 },
+      { "name": "João Palhinha", "number": 6, "age": 28 },
+      { "name": "Vitinha", "number": 23, "age": 24 },
+      { "name": "Rúben Neves", "number": 18, "age": 27 },
+      { "name": "Matheus Nunes", "number": 16, "age": 25 },
+      { "name": "João Neves", "number": 21, "age": 19 },
+      { "name": "Otávio", "number": 15, "age": 29 }
+    ],
+    "forwards": [
+      { "name": "Cristiano Ronaldo", "number": 7, "age": 39 },
+      { "name": "Rafael Leão", "number": 17, "age": 25 },
+      { "name": "João Félix", "number": 11, "age": 24 },
+      { "name": "Diogo Jota", "number": 25, "age": 27 },
+      { "name": "Gonçalo Ramos", "number": 9, "age": 23 },
+      { "name": "Francisco Conceição", "number": 26, "age": 21 },
+      { "name": "Pedro Neto", "number": 13, "age": 24 }
+    ]
+  },
+  "uzb": {"goalkeepers":[{"name":"Yusupov","number":1,"age":33},{"name":"Nematov","number":2,"age":23},{"name":"Ergashev","number":3,"age":25}],"defenders":[{"name":"Khusanov","number":4,"age":20},{"name":"Aliqulov","number":5,"age":24},{"name":"Ashurmatov","number":6,"age":27},{"name":"Sayfiev","number":7,"age":33},{"name":"Alijonov","number":8,"age":26},{"name":"Eshmurodov","number":9,"age":31},{"name":"Shukurov","number":10,"age":28},{"name":"Masharipov","number":11,"age":30}],"midfielders":[{"name":"Hamrobekov","number":12,"age":28},{"name":"Urunov","number":13,"age":23},{"name":"Fayzullaev","number":14,"age":20},{"name":"Shomurodov","number":15,"age":28},{"name":"Sergeyev","number":16,"age":31},{"name":"Iskanderov","number":17,"age":30},{"name":"Turgunboev","number":18,"age":29}],"forwards":[{"name":"Erkinov","number":19,"age":23},{"name":"Abdikholikov","number":20,"age":27},{"name":"Amonov","number":21,"age":26},{"name":"Abdullaev","number":22,"age":24},{"name":"Khashimov","number":23,"age":23},{"name":"Yakhshiboev","number":24,"age":27},{"name":"Mozgovoy","number":25,"age":24},{"name":"Ganiev","number":26,"age":26}]},
+  "cro": {"goalkeepers":[{"name":"Livakovic","number":1,"age":29},{"name":"Ivusic","number":2,"age":29},{"name":"Labrovic","number":3,"age":24}],"defenders":[{"name":"Gvardiol","number":4,"age":22},{"name":"Sutalo","number":5,"age":24},{"name":"Stanisic","number":6,"age":24},{"name":"Juranovic","number":7,"age":28},{"name":"Sosa","number":8,"age":26},{"name":"Vida","number":9,"age":35},{"name":"Erlic","number":10,"age":26},{"name":"Pongracic","number":11,"age":26}],"midfielders":[{"name":"Modric","number":12,"age":38},{"name":"Kovacic","number":13,"age":30},{"name":"Brozovic","number":14,"age":31},{"name":"Majer","number":15,"age":26},{"name":"Pasalic","number":16,"age":29},{"name":"Ivanusec","number":17,"age":25},{"name":"Sucic","number":18,"age":21}],"forwards":[{"name":"Baturina","number":19,"age":21},{"name":"Kramaric","number":20,"age":32},{"name":"Petkovic","number":21,"age":29},{"name":"Perisic","number":22,"age":35},{"name":"Budimir","number":23,"age":32},{"name":"Pjaca","number":24,"age":29},{"name":"Pasalic","number":25,"age":23},{"name":"Vlasic","number":26,"age":26}]},
+  "eng": {
+    "goalkeepers": [
+      { "name": "Dean Henderson", "number": 13, "age": 29 },
+      { "name": "Jordan Pickford", "number": 1, "age": 32 },
+      { "name": "James Trafford", "number": 22, "age": 23 }
+    ],
+    "defenders": [
+      { "name": "Dan Burn", "number": 3, "age": 34 },
+      { "name": "Marc Guéhi", "number": 6, "age": 25 },
+      { "name": "Reece James", "number": 2, "age": 26 },
+      { "name": "Ezri Konsa", "number": 15, "age": 28 },
+      { "name": "Tino Livramento", "number": 12, "age": 23 },
+      { "name": "Nico O’Reilly", "number": 16, "age": 21 },
+      { "name": "Jarell Quansah", "number": 14, "age": 23 },
+      { "name": "Djed Spence", "number": 21, "age": 25 },
+      { "name": "John Stones", "number": 5, "age": 32 }
+    ],
+    "midfielders": [
+      { "name": "Elliot Anderson", "number": 19, "age": 23 },
+      { "name": "Jude Bellingham", "number": 10, "age": 22 },
+      { "name": "Eberechi Eze", "number": 20, "age": 27 },
+      { "name": "Jordan Henderson", "number": 8, "age": 35 },
+      { "name": "Kobbie Mainoo", "number": 24, "age": 21 },
+      { "name": "Declan Rice", "number": 4, "age": 27 },
+      { "name": "Morgan Rogers", "number": 23, "age": 23 }
+    ],
+    "forwards": [
+      { "name": "Anthony Gordon", "number": 11, "age": 25 },
+      { "name": "Harry Kane", "number": 9, "age": 32 },
+      { "name": "Noni Madueke", "number": 18, "age": 24 },
+      { "name": "Marcus Rashford", "number": 17, "age": 28 },
+      { "name": "Bukayo Saka", "number": 7, "age": 24 },
+      { "name": "Ivan Toney", "number": 25, "age": 30 },
+      { "name": "Ollie Watkins", "number": 26, "age": 30 }
+    ]
+  },
+  "gha": {"goalkeepers":[{"name":"Ofori","number":1,"age":30},{"name":"Ati-Zigi","number":2,"age":27},{"name":"Wollacott","number":3,"age":27}],"defenders":[{"name":"Djiku","number":4,"age":29},{"name":"Salisu","number":5,"age":25},{"name":"Mensah","number":6,"age":25},{"name":"Seidu","number":7,"age":23},{"name":"Amartey","number":8,"age":29},{"name":"Odoi","number":9,"age":35},{"name":"Opoku","number":10,"age":22},{"name":"Kudus","number":11,"age":23}],"midfielders":[{"name":"Partey","number":12,"age":30},{"name":"Abdul Samed","number":13,"age":24},{"name":"Ashimeru","number":14,"age":26},{"name":"Iddrisu","number":15,"age":28},{"name":"Ayew","number":16,"age":34},{"name":"Inaki","number":17,"age":29},{"name":"Semenyo","number":18,"age":24}],"forwards":[{"name":"Paintsil","number":19,"age":26},{"name":"Nuamah","number":20,"age":20},{"name":"Ayew","number":21,"age":32},{"name":"Osman","number":22,"age":19},{"name":"Bukari","number":23,"age":25},{"name":"Owusu","number":24,"age":27},{"name":"Yansane","number":25,"age":21},{"name":"Lamptey","number":26,"age":23}]},
+  "pan": {"goalkeepers":[{"name":"Mosquera","number":1,"age":29},{"name":"Mejia","number":2,"age":33},{"name":"Samudio","number":3,"age":26}],"defenders":[{"name":"Escobar","number":4,"age":29},{"name":"Cordoba","number":5,"age":23},{"name":"Andrade","number":6,"age":25},{"name":"Murillo","number":7,"age":28},{"name":"Davis","number":8,"age":31},{"name":"Blackman","number":9,"age":26},{"name":"Farina","number":10,"age":22},{"name":"Anderson","number":11,"age":23}],"midfielders":[{"name":"Carrasquilla","number":12,"age":25},{"name":"Godoy","number":13,"age":34},{"name":"Martinez","number":14,"age":27},{"name":"Harvey","number":15,"age":24},{"name":"Ayarza","number":16,"age":31},{"name":"Welch","number":17,"age":24},{"name":"Barcenas","number":18,"age":30}],"forwards":[{"name":"Fajardo","number":19,"age":30},{"name":"Diaz","number":20,"age":27},{"name":"Waterman","number":21,"age":33},{"name":"Guerrero","number":22,"age":23},{"name":"Rodriguez","number":23,"age":25},{"name":"Gondola","number":24,"age":28},{"name":"Yanis","number":25,"age":28},{"name":"Stephens","number":26,"age":23}]}
+}

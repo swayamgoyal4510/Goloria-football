@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHeader, Flag } from "@/components/PageShell";
 import { Search, Trophy } from "lucide-react";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { NATIONAL_TEAMS, Team } from "@/lib/teams";
 import fifaRankings from "@/data/fifa-rankings.json";
 
@@ -14,19 +14,23 @@ function TeamsDirectoryPage() {
   const [displayLimit, setDisplayLimit] = useState(30);
 
   // Merge teams.ts with fifa-rankings.json
-  const teamsWithRankings = NATIONAL_TEAMS.map(team => {
-    const liveRank = fifaRankings.find((r: any) => r.code === team.code);
-    return {
-      ...team,
-      ranking: liveRank?.rankingPosition ?? liveRank?.rank ?? team.ranking,
-      rankingPoints: liveRank?.rankingPoints ?? liveRank?.points,
-      rankingLastUpdated: liveRank?.lastUpdated,
-    };
-  });
+  const teamsWithRankings = useMemo(() => 
+    NATIONAL_TEAMS.map(team => {
+      const liveRank = fifaRankings.find((r: any) => r.code === team.code);
+      return {
+        ...team,
+        ranking: liveRank?.rankingPosition ?? liveRank?.rank ?? team.ranking,
+        rankingPoints: liveRank?.rankingPoints ?? liveRank?.points,
+        rankingLastUpdated: liveRank?.lastUpdated,
+      };
+    }).sort((a, b) => (a.ranking ?? 999) - (b.ranking ?? 999)),
+  []);
 
-  const filteredTeams = searchQuery.trim() === ""
-    ? teamsWithRankings.sort((a, b) => (a.ranking ?? 999) - (b.ranking ?? 999))
-    : teamsWithRankings.filter(t => t.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  const filteredTeams = useMemo(() => {
+    return searchQuery.trim() === ""
+      ? teamsWithRankings
+      : teamsWithRankings.filter(t => t.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  }, [teamsWithRankings, searchQuery]);
 
   return (
     <PageShell>
@@ -61,7 +65,7 @@ function TeamsDirectoryPage() {
                 }`}
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-full overflow-hidden shadow-sm border border-border-subtle bg-[#222] shrink-0">
+                  <div className="w-10 h-10 rounded-full overflow-hidden shadow-sm border border-border-subtle bg-muted shrink-0">
                     <Flag code={team.code} className="w-full h-full object-cover" />
                   </div>
                   <span className="text-[16px] font-bold text-foreground">{team.name}</span>

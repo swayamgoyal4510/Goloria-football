@@ -9,6 +9,17 @@ import { WC_2026_GROUPS } from "@/data/wc2026-groups";
 
 export const Route = createFileRoute("/groups")({ component: GroupsPage });
 
+const timeFormatter = new Intl.DateTimeFormat(typeof navigator !== 'undefined' ? navigator.language : 'en-US', {
+  hour: "numeric",
+  minute: "2-digit",
+});
+
+const dateFormatter = new Intl.DateTimeFormat(typeof navigator !== 'undefined' ? navigator.language : 'en-US', {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+});
+
 function GroupsPage() {
   const seasonId = "wc-2026";
   const [activeGroup, setActiveGroup] = useState<string | null>(null);
@@ -47,14 +58,9 @@ function GroupsPage() {
     return matchesQuery.data.matches.filter(m => m.group === currentGroupData.group);
   }, [matchesQuery.data, currentGroupData]);
 
-  // Use Intl.DateTimeFormat for localization
   const formatTime = (utcStr: string) => {
     try {
-      const date = new Date(utcStr);
-      return new Intl.DateTimeFormat(navigator.language, {
-        hour: "numeric",
-        minute: "2-digit",
-      }).format(date);
+      return timeFormatter.format(new Date(utcStr));
     } catch {
       return "TBD";
     }
@@ -62,12 +68,7 @@ function GroupsPage() {
 
   const formatDate = (utcStr: string) => {
     try {
-      const date = new Date(utcStr);
-      return new Intl.DateTimeFormat(navigator.language, {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-      }).format(date);
+      return dateFormatter.format(new Date(utcStr));
     } catch {
       return "TBD";
     }
@@ -95,11 +96,11 @@ function GroupsPage() {
               </div>
               <div className="p-3 flex flex-col gap-1 sm:grid sm:grid-cols-2 sm:gap-2">
                 {group.teams.map((team) => (
-                  <div key={team.id} className="flex items-center gap-4 px-3 py-2.5 rounded-2xl hover:bg-white/5 transition-colors group cursor-default">
+                  <div key={team.id} className="flex items-center gap-4 px-3 py-2.5 rounded-2xl hover:bg-hover transition-colors group cursor-default">
                     <Flag code={team.id} className="!w-10 !h-10 shadow-sm transition-transform group-hover:scale-105" />
                     <div className="flex flex-col flex-1 justify-center">
                       <span className="font-bold text-foreground text-[15px] leading-snug">{team.name}</span>
-                      <span className="text-[11px] font-semibold text-white/40 uppercase tracking-widest">{team.id}</span>
+                      <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest">{team.id}</span>
                     </div>
                   </div>
                 ))}
@@ -219,7 +220,7 @@ function GroupsPage() {
                     </div>
                     <div className={`text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider ${
                       match.status.match(/LIVE|1H|2H|HT|ET|PT/i) ? "bg-red-500 text-white animate-pulse" :
-                      match.status.match(/FT|AET|PEN/i) ? "bg-white/10 text-white/60" :
+                      match.status.match(/FT|AET|PEN/i) ? "bg-muted text-muted-foreground" :
                       "bg-gold/20 text-gold"
                     }`}>
                       {match.status.match(/LIVE|1H|2H|HT|ET|PT/i) ? "LIVE" : match.status}
@@ -232,7 +233,7 @@ function GroupsPage() {
                       <span className="font-bold text-[15px]">{match.homeTeam.name}</span>
                     </div>
                     
-                    <div className="px-4 font-black text-lg text-white/40 whitespace-nowrap">
+                    <div className="px-4 font-black text-lg text-muted-foreground/50 whitespace-nowrap">
                       {match.score.fullTime.home !== null ? `${match.score.fullTime.home} - ${match.score.fullTime.away}` : "vs"}
                     </div>
 

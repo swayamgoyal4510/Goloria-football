@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { PageShell } from "@/components/PageShell";
 import { useQuery } from "@tanstack/react-query";
 import { getLiveNews } from "@/lib/news-service";
@@ -25,7 +25,7 @@ function SectionDivider({ title }: { title: string }) {
   return (
     <div className="flex items-center gap-4 mt-6 mb-4">
       <h2 className="text-[14px] font-bold uppercase tracking-wider text-muted-foreground/80">{title}</h2>
-      <div className="h-px bg-white/5 flex-1" />
+      <div className="h-px bg-border-subtle flex-1" />
     </div>
   );
 }
@@ -37,9 +37,9 @@ function StandardArticleCard({ article }: { article: any }) {
       params={{ articleId: article.id }}
       className="block active:scale-[0.98] transition-transform group"
     >
-      <article className="flex gap-4 p-4 rounded-[20px] bg-[var(--card)] border border-white/5 shadow-sm hover:shadow-md hover:bg-white/5 transition-all cursor-pointer items-center">
+      <article className="flex gap-4 p-4 rounded-[20px] bg-[var(--card)] border border-border-subtle shadow-sm hover:shadow-md hover:bg-hover transition-all cursor-pointer items-center">
         {!article.image.startsWith("placeholder:") && (
-          <div className="h-[84px] w-[120px] shrink-0 overflow-hidden rounded-[14px] bg-[#111111] relative">
+          <div className="h-[84px] w-[120px] shrink-0 overflow-hidden rounded-[14px] bg-muted relative">
             <ArticleImage
               image={article.image}
               headline={article.headline}
@@ -56,8 +56,8 @@ function StandardArticleCard({ article }: { article: any }) {
 
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-medium text-muted-foreground">{article.time}</span>
-            <span className="h-1 w-1 rounded-full bg-white/20" />
-            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-[4px] bg-white/10 text-white">{article.source}</span>
+            <span className="h-1 w-1 rounded-full bg-border" />
+            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-[4px] bg-foreground/5 text-foreground">{article.source}</span>
           </div>
         </div>
       </article>
@@ -72,8 +72,8 @@ function LargeArticleCard({ article }: { article: any }) {
       params={{ articleId: article.id }}
       className="block active:scale-[0.98] transition-transform group"
     >
-      <article className="flex flex-col overflow-hidden rounded-[20px] bg-[var(--card)] border border-white/5 shadow-sm hover:shadow-md hover:bg-white/5 transition-all cursor-pointer h-full">
-        <div className="h-[140px] w-full shrink-0 overflow-hidden relative bg-[#111111]">
+      <article className="flex flex-col overflow-hidden rounded-[20px] bg-[var(--card)] border border-border-subtle shadow-sm hover:shadow-md hover:bg-hover transition-all cursor-pointer h-full">
+        <div className="h-[140px] w-full shrink-0 overflow-hidden relative bg-muted">
           <ArticleImage
             image={article.image}
             headline={article.headline}
@@ -87,8 +87,8 @@ function LargeArticleCard({ article }: { article: any }) {
           </h3>
           <div className="flex items-center gap-2 mt-auto">
             <span className="text-[10px] font-medium text-muted-foreground">{article.time}</span>
-            <span className="h-1 w-1 rounded-full bg-white/20" />
-            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-[4px] bg-white/10 text-white truncate max-w-[100px]">{article.source}</span>
+            <span className="h-1 w-1 rounded-full bg-border" />
+            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-[4px] bg-foreground/5 text-foreground truncate max-w-[100px]">{article.source}</span>
           </div>
         </div>
       </article>
@@ -111,45 +111,35 @@ function NewsPage() {
 
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const filteredArticles = articles?.filter(a => {
-    if (selectedCategory === 'All') return true;
+  const filteredArticles = useMemo(() => {
+    if (!articles) return [];
+    if (selectedCategory === 'All') return articles;
 
-    const searchStr = (a.headline + ' ' + a.content).toLowerCase();
+    return articles.filter(a => {
+      const searchStr = `${a.headline} ${a.content}`.toLowerCase();
+      
+      const patterns: Record<string, string[]> = {
+        'World Cup': ['world cup', 'wc 2026', 'fifa world cup', 'host', 'qualifier', 'stadium'],
+        'International': [
+          'national team', 'fifa ranking', 'friendly', 'friendlies', 'nations league', 'copa america', 'euros', 'afcon', 'asian cup', 'concacaf',
+          'england', 'brazil', 'argentina', 'france', 'germany', 'spain', 'portugal', 'italy', 'netherlands'
+        ],
+        'Club Football': [
+          'premier league', 'champions league', 'europa league', 'conference league', 'la liga', 'serie a', 'bundesliga', 'ligue 1',
+          'arsenal', 'liverpool', 'manchester city', 'manchester united', 'man city', 'man utd', 'chelsea', 'barcelona', 'real madrid',
+          'bayern munich', 'psg', 'inter milan', 'ac milan', 'juventus', 'tottenham', 'spurs', 'manager'
+        ],
+        'Transfers': ['transfer', 'signing', 'loan', 'contract', 'bid', 'release clause', 'market'],
+      };
 
-    if (selectedCategory === 'World Cup') {
-      const wcTerms = ['world cup', 'wc 2026', 'fifa world cup', 'host', 'qualifier', 'stadium'];
-      return wcTerms.some(term => searchStr.includes(term));
-    }
-
-    if (selectedCategory === 'International') {
-      const intlTerms = [
-        'national team', 'fifa ranking', 'friendly', 'friendlies', 'nations league', 'copa america', 'euros', 'afcon', 'asian cup', 'concacaf',
-        'england', 'brazil', 'argentina', 'france', 'germany', 'spain', 'portugal', 'italy', 'netherlands'
-      ];
-      return intlTerms.some(term => searchStr.includes(term));
-    }
-
-    if (selectedCategory === 'Club Football') {
-      const clubTerms = [
-        'premier league', 'champions league', 'europa league', 'conference league', 'la liga', 'serie a', 'bundesliga', 'ligue 1',
-        'arsenal', 'liverpool', 'manchester city', 'manchester united', 'man city', 'man utd', 'chelsea', 'barcelona', 'real madrid',
-        'bayern munich', 'psg', 'inter milan', 'ac milan', 'juventus', 'tottenham', 'spurs', 'manager'
-      ];
-      return clubTerms.some(term => searchStr.includes(term));
-    }
-
-    if (selectedCategory === 'Transfers') {
-      const transferTerms = ['transfer', 'signing', 'loan', 'contract', 'bid', 'release clause', 'market'];
-      return transferTerms.some(term => searchStr.includes(term));
-    }
-
-    return true;
-  }) || [];
+      return (patterns[selectedCategory] ?? []).some(term => searchStr.includes(term));
+    });
+  }, [articles, selectedCategory]);
 
   return (
     <PageShell>
       {/* 1. HEADER */}
-      <header className="-mt-4 mb-1.5 pt-safe">
+      <header className="mb-3 pt-safe">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold tracking-tight">News</h1>
         </div>
@@ -157,15 +147,15 @@ function NewsPage() {
 
       {/* FILTER BAR */}
       {!isLoading && !isError && articles && articles.length > 0 && (
-        <div className="sticky top-0 z-40 bg-background/90 backdrop-blur-md -mx-5 px-5 py-1.5 mb-2 border-b border-white/5">
+        <div className="sticky top-0 z-40 bg-background/90 backdrop-blur-md -mx-5 px-5 py-1.5 mb-2 border-b border-border-subtle">
           <div className="flex gap-2 overflow-x-auto hide-scrollbar">
             {['All', 'World Cup', 'International', 'Club Football', 'Transfers'].map(category => (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
                 className={`whitespace-nowrap px-4 py-1.5 rounded-full text-[13px] font-semibold transition-all ${selectedCategory === category
-                    ? 'bg-white text-black'
-                    : 'bg-white/5 text-white/70 hover:bg-white/10 hover:text-white'
+                  ? 'bg-foreground text-background'
+                  : 'bg-muted text-muted-foreground hover:bg-hover hover:text-foreground'
                   }`}
               >
                 {category}
@@ -176,22 +166,24 @@ function NewsPage() {
       )}
 
       {isLoading ? (
-        <div className="flex flex-col gap-8 pb-8">
-          <div className="h-[180px] w-full rounded-[26px] bg-white/5 animate-pulse" />
-          <div>
-            <div className="h-4 w-32 bg-white/5 rounded animate-pulse mb-4" />
-            <div className="flex gap-4 overflow-x-hidden">
-              <div className="h-[260px] w-[240px] rounded-[22px] bg-white/5 animate-pulse shrink-0" />
-              <div className="h-[260px] w-[240px] rounded-[22px] bg-white/5 animate-pulse shrink-0" />
+        <div className="flex flex-col gap-4 w-full pb-8">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="animate-pulse bg-[var(--card)] border border-border-subtle rounded-2xl p-4 h-32 w-full flex flex-col justify-between">
+              <div className="h-4 bg-muted rounded w-3/4"></div>
+              <div className="h-3 bg-muted rounded w-1/2"></div>
+              <div className="flex justify-between items-center mt-4">
+                 <div className="h-3 bg-muted rounded w-1/4"></div>
+                 <div className="h-8 w-8 bg-muted rounded-full"></div>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       ) : isError ? (
         <div className="flex flex-col items-center justify-center py-20 text-center gap-4">
           <AlertCircle className="w-12 h-12 text-red-500" />
           <h3 className="text-lg font-bold">Failed to load news</h3>
           <p className="text-sm text-muted-foreground">We couldn't reach the news servers at this time.</p>
-          <button onClick={() => refetch()} className="mt-4 px-4 py-2 bg-white/10 rounded-full text-sm font-medium hover:bg-white/20 transition-colors">
+          <button onClick={() => refetch()} className="mt-4 px-4 py-2 bg-secondary rounded-full text-sm font-medium hover:bg-hover-strong transition-colors">
             Try Again
           </button>
         </div>
@@ -212,7 +204,7 @@ function NewsPage() {
                 params={{ articleId: filteredArticles[0].id }}
                 className="block active:scale-[0.98] transition-transform"
               >
-                <article className="relative flex flex-col overflow-hidden rounded-[26px] border border-white/5 shadow-2xl bg-[#111111] cursor-pointer group">
+                <article className="relative flex flex-col overflow-hidden rounded-[26px] border border-border-subtle shadow-2xl bg-muted cursor-pointer group">
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-10 pointer-events-none" />
                   <div className="h-[180px] w-full shrink-0 overflow-hidden relative">
                     <ArticleImage

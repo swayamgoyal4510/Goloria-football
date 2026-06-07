@@ -71,10 +71,10 @@ function ExplorePage() {
             <Link
               key={cat.id}
               to={cat.link}
-              className="flex flex-col items-center justify-center gap-2 py-4 rounded-2xl bg-[var(--card)] border border-border-subtle transition-colors hover:bg-white/5 active:scale-[0.98]"
+              className="flex flex-col items-center justify-center gap-2 py-4 rounded-2xl bg-[var(--card)] border border-border-subtle transition-colors hover:bg-hover active:scale-[0.98]"
             >
-              <cat.icon className="w-5 h-5 text-white/70" />
-              <span className="text-[11px] font-bold text-white/90">{cat.title}</span>
+              <cat.icon className="w-5 h-5 text-muted-foreground" />
+              <span className="text-[11px] font-bold text-foreground">{cat.title}</span>
             </Link>
           ))}
         </div>

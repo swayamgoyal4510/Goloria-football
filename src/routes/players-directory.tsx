@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/PageShell";
 import { Search, Star } from "lucide-react";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { PLAYERS } from "@/lib/players";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
@@ -20,12 +20,14 @@ function PlayersDirectoryPage() {
     );
   };
 
-  const filteredPlayers = searchQuery.trim() === ""
-    ? PLAYERS.filter(p => p.isMajor)
-    : PLAYERS.filter(p => 
-        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.country.toLowerCase().includes(searchQuery.toLowerCase())
-      );
+  const filteredPlayers = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return PLAYERS.filter(p => p.isMajor);
+    return PLAYERS.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.country.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
 
   return (
     <PageShell>

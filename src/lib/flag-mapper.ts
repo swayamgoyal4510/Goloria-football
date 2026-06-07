@@ -32,11 +32,8 @@ export const TLA_TO_ISO: Record<string, string> = {
 
 export function getFlagUrl(tla: string): string | null {
   const iso = TLA_TO_ISO[tla?.toUpperCase()];
-  if (!iso) {
-    console.warn(`[Flag System] Missing ISO mapping for FIFA code: ${tla}`);
-    return null;
-  }
-  return `https://flagcdn.com/${iso}.svg`;
+  if (!iso) return null;
+  return `/images/flags/${iso}.svg`;
 }
 
 export function getCountryCodeByName(countryName: string): string {

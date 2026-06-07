@@ -36,7 +36,7 @@ export function SeasonSelector() {
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 z-50 bg-black/60" />
         <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mt-24 flex h-[80vh] flex-col rounded-t-[32px] border-t border-border bg-card">
-          <div className="mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-white/20" />
+          <div className="mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-muted-foreground/30" />
           <div className="flex flex-1 flex-col overflow-y-auto px-6 py-6 pb-12 no-scrollbar">
             <Drawer.Title className="mb-6 text-xl font-bold tracking-tight">
               Select Tournament
@@ -161,8 +161,9 @@ export const Flag = memo(function Flag({
         src={flagUrl}
         alt={label}
         className={"h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-border-subtle " + className}
+        loading="lazy"
+        decoding="async"
         onError={() => {
-           console.warn(`[Flag System] Failed to load flag image for: ${label}`);
            setError(true);
         }}
       />
@@ -174,7 +175,7 @@ export const Flag = memo(function Flag({
     <div
       aria-label={label}
       className={
-        "flex shrink-0 items-center justify-center rounded-full bg-black/40 text-muted-foreground ring-1 ring-border-subtle h-10 w-10 " +
+        "flex shrink-0 items-center justify-center rounded-full bg-foreground/5 text-muted-foreground ring-1 ring-border-subtle h-10 w-10 " +
         className
       }
     >

@@ -55,7 +55,7 @@ function MatchDetailsPage() {
 
       <div className="bg-[var(--card)] rounded-[24px] border border-border-subtle overflow-hidden mt-2">
         {/* MATCH HERO */}
-        <div className="relative pt-8 pb-10 px-5 bg-gradient-to-b from-[#1a1c23] to-transparent border-b border-border-subtle">
+        <div className="relative pt-8 pb-10 px-5 bg-gradient-to-b from-muted to-transparent border-b border-border-subtle">
           
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-2">
@@ -74,7 +74,7 @@ function MatchDetailsPage() {
           <div className="flex items-center justify-between">
             {/* Home */}
             <div className="flex flex-col items-center gap-3 flex-1 w-0">
-              <div className="w-16 h-16 rounded-full overflow-hidden shadow-lg border border-border-subtle bg-[#222]">
+              <div className="w-16 h-16 rounded-full overflow-hidden shadow-lg border border-border-subtle bg-muted">
                 <Flag code={match.homeTeam.tla} crest={match.homeTeam.crest} className="w-full h-full object-cover" />
               </div>
               <h2 className="text-sm md:text-base font-bold text-foreground text-center truncate w-full" title={match.homeTeam.name}>
@@ -104,7 +104,7 @@ function MatchDetailsPage() {
 
             {/* Away */}
             <div className="flex flex-col items-center gap-3 flex-1 w-0">
-              <div className="w-16 h-16 rounded-full overflow-hidden shadow-lg border border-border-subtle bg-[#222]">
+              <div className="w-16 h-16 rounded-full overflow-hidden shadow-lg border border-border-subtle bg-muted">
                 <Flag code={match.awayTeam.tla} crest={match.awayTeam.crest} className="w-full h-full object-cover" />
               </div>
               <h2 className="text-sm md:text-base font-bold text-foreground text-center truncate w-full" title={match.awayTeam.name}>

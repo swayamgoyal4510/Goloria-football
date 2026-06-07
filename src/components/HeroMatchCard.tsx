@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect } from "react";
+
 import { Flag } from "@/components/PageShell";
 import type { ApiMatch } from "@/lib/football.functions";
 import { formatKickoff } from "@/lib/match-display";
@@ -7,16 +7,18 @@ import { formatKickoff } from "@/lib/match-display";
 interface HeroMatchCardProps {
   match: ApiMatch | null;
   type: "live" | "upcoming" | "recent" | null;
+  isLoading?: boolean;
 }
 
-export function HeroMatchCard({ match, type }: HeroMatchCardProps) {
-  if (!match) {
+export function HeroMatchCard({ match, type, isLoading }: HeroMatchCardProps) {
+  if (isLoading || !match) {
     return (
-      <div className="relative flex flex-col justify-center items-center h-[240px] w-full rounded-[24px] bg-[#111111] border border-border-subtle overflow-hidden p-6 text-center">
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10" />
-        <div className="relative z-20 flex flex-col items-center">
-          <div className="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-2">World Cup 2026</div>
-          <div className="text-xl font-bold text-white">Match schedule coming soon</div>
+      <div className="animate-pulse bg-[var(--card)] border border-border-subtle rounded-3xl p-6 w-full h-48 flex flex-col justify-between items-center">
+        <div className="h-4 bg-muted rounded w-1/3 mb-4"></div>
+        <div className="w-full flex justify-between items-center px-4">
+          <div className="h-16 w-16 bg-muted rounded-full"></div>
+          <div className="h-8 bg-muted rounded w-1/5"></div>
+          <div className="h-16 w-16 bg-muted rounded-full"></div>
         </div>
       </div>
     );
@@ -39,11 +41,6 @@ export function HeroMatchCard({ match, type }: HeroMatchCardProps) {
     day: "numeric",
   });
 
-  useEffect(() => {
-    if (match && type) {
-      console.log(`[HeroMatchCard] Selected fixture data source: ${type.toUpperCase()} fixture (${match.homeTeam.name} vs ${match.awayTeam.name})`);
-    }
-  }, [match, type]);
 
   return (
     <Link 
