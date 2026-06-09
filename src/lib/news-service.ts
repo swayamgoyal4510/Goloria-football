@@ -1,6 +1,7 @@
 import { XMLParser } from "fast-xml-parser";
-import { formatDistanceToNow } from "date-fns";
 import { createServerFn } from "@tanstack/react-start";
+import type { KVNamespace } from "@cloudflare/workers-types";
+import { env as cfEnv } from "cloudflare:workers";
 
 async function fetchOpenGraphImage(url: string): Promise<string | null> {
   try {
@@ -20,31 +21,11 @@ export type NewsArticle = {
   id: string;
   headline: string;
   source: string;
-  time: string;
   image: string;
   content: string;
   url: string;
   pubDateUnix: number;
 };
-
-// Simple Jaccard similarity for deduplication
-function getWords(text: string): Set<string> {
-  const normalized = text.toLowerCase().replace(/[^\w\s]/g, "");
-  const words = normalized.split(/\s+/).filter(w => w.length > 2);
-  return new Set(words);
-}
-
-function isSimilar(s1: string, s2: string): boolean {
-  const w1 = getWords(s1);
-  const w2 = getWords(s2);
-  let intersection = 0;
-  for (const word of w1) {
-    if (w2.has(word)) intersection++;
-  }
-  const union = w1.size + w2.size - intersection;
-  if (union === 0) return false;
-  return intersection / union > 0.45; // 45% word overlap threshold
-}
 
 async function fetchFeed(url: string, sourceName: string): Promise<NewsArticle[]> {
   try {
@@ -63,12 +44,22 @@ async function fetchFeed(url: string, sourceName: string): Promise<NewsArticle[]
     });
     const jsonObj = parser.parse(text);
 
+    interface RssItem {
+      title?: string;
+      link?: string;
+      pubDate?: string | string[];
+      description?: string;
+      enclosure?: { "@_url"?: string };
+      "media:thumbnail"?: { "@_url"?: string };
+      "media:content"?: { "@_url"?: string; "@_width"?: string } | Array<{ "@_url"?: string; "@_width"?: string }>;
+    }
+
     let items = jsonObj?.rss?.channel?.item || [];
     if (!Array.isArray(items)) {
       items = [items];
     }
 
-    const parsed = items.map((item: any, index: number) => {
+    const parsed = items.map((item: RssItem, index: number) => {
       let pubStr = typeof item.pubDate === 'string' ? item.pubDate : (Array.isArray(item.pubDate) ? item.pubDate[0] : "");
       if (pubStr && pubStr.includes('BST')) {
          pubStr = pubStr.replace('BST', '+0100');
@@ -78,9 +69,9 @@ async function fetchFeed(url: string, sourceName: string): Promise<NewsArticle[]
          pubStr = pubStr.replace('EDT', '-0400');
       }
 
-      const pubDateUnix = pubStr ? new Date(pubStr).getTime() : 0;
+      let pubDateUnix = pubStr ? new Date(pubStr).getTime() : Date.now();
       if (!pubDateUnix || isNaN(pubDateUnix)) {
-        return null;
+        pubDateUnix = Date.now();
       }
       
       const content = typeof item.description === 'string' ? item.description.replace(/<[^>]+>/g, '') : '';
@@ -96,7 +87,7 @@ async function fetchFeed(url: string, sourceName: string): Promise<NewsArticle[]
         const mediaArr = Array.isArray(item["media:content"]) ? item["media:content"] : [item["media:content"]];
         let bestMedia = mediaArr[0];
         for (const m of mediaArr) {
-          if (m['@_width'] && parseInt(m['@_width']) > (parseInt(bestMedia['@_width']) || 0)) {
+          if (m['@_width'] && parseInt(m['@_width']) > (parseInt(bestMedia['@_width'] ?? '') || 0)) {
             bestMedia = m;
           }
         }
@@ -150,17 +141,16 @@ async function fetchFeed(url: string, sourceName: string): Promise<NewsArticle[]
       }
 
       return {
-        id: Buffer.from(item.link || index.toString()).toString('base64').replace(/=/g, ''),
+        id: btoa(item.link || index.toString()).replace(/=/g, ''),
         headline: item.title || "No Title",
         source: sourceName,
-        time: formatDistanceToNow(pubDate, { addSuffix: true }),
         pubDateUnix: pubDateUnix,
         image: imageUrl,
         content: content,
         url: item.link || "#",
         link: item.link || "#"
       };
-    }).filter((a: any): a is NewsArticle => a !== null);
+    }).filter((a: unknown): a is NewsArticle => a !== null);
 
     return parsed;
   } catch (error) {
@@ -169,15 +159,25 @@ async function fetchFeed(url: string, sourceName: string): Promise<NewsArticle[]
   }
 }
 
-// In-memory cache for the server function
-let cache: { timestamp: number; articles: NewsArticle[] } | null = null;
-const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
+function getKv(): KVNamespace | null {
+  try {
+    const env = cfEnv as { WC_CACHE?: KVNamespace };
+    return env.WC_CACHE ?? null;
+  } catch {
+    return null;
+  }
+}
 
 export const getLiveNews = createServerFn({ method: "GET" })
   .handler(async () => {
-    const now = Date.now();
-    if (cache && now - cache.timestamp < CACHE_TTL_MS) {
-      return cache.articles;
+    const kv = getKv();
+    if (kv) {
+      try {
+        const cached = await kv.get('news-cache', 'json');
+        if (cached) return cached as NewsArticle[];
+      } catch (e) {
+        console.warn("Failed to read from KV cache", e);
+      }
     }
 
     try {
@@ -219,15 +219,36 @@ export const getLiveNews = createServerFn({ method: "GET" })
         await Promise.allSettled(ogPromises);
       }
 
-      cache = {
-        timestamp: now,
-        articles: dedupedArticles,
-      };
+      if (kv) {
+        try {
+          await kv.put('news-cache', JSON.stringify(dedupedArticles), { expirationTtl: 900 });
+        } catch (e) {
+          console.warn("Failed to write KV cache", e);
+        }
+      }
 
       return dedupedArticles;
     } catch (error) {
       console.error("Failed to fetch live news", error);
       return [];
     }
+  });
+
+export const getNewsArticle = createServerFn({ method: "GET" })
+  .inputValidator((d: { articleId: string }) => ({ articleId: d.articleId }))
+  .handler(async ({ data }) => {
+    // Dedicated KV lookup proxy for fetching a single article
+    // We leverage getLiveNews() which already checks KV and acts as a single source of truth
+    const articles = await getLiveNews();
+    
+    const article = articles.find((a: NewsArticle) => a.id === data.articleId);
+    if (!article) return null;
+    
+    const otherArticles = articles.filter((a: NewsArticle) => a.id !== data.articleId);
+    const differentSource = otherArticles.filter((a: NewsArticle) => a.source !== article.source);
+    const sameSource = otherArticles.filter((a: NewsArticle) => a.source === article.source);
+    const relatedArticles = [...differentSource, ...sameSource].slice(0, 4);
+    
+    return { article, relatedArticles };
   });
 

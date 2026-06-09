@@ -1,15 +1,25 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { PageShell, PageHeader, Flag } from "@/components/PageShell";
-import { Search, Trophy } from "lucide-react";
+import { Search, Trophy, Star } from "lucide-react";
 import { useState, useMemo } from "react";
 import { NATIONAL_TEAMS, Team } from "@/lib/teams";
 import fifaRankings from "@/data/fifa-rankings.json";
+import { useLocalStorage } from "@/lib/useLocalStorage";
 
 export const Route = createFileRoute("/teams-directory")({
+  validateSearch: (search: Record<string, unknown>) => {
+    return {
+      favorites: search.favorites === 'true' || search.favorites === true,
+    };
+  },
   component: TeamsDirectoryPage,
 });
 
 function TeamsDirectoryPage() {
+  const search = useSearch({ from: "/teams-directory" });
+  const showFavorites = search.favorites;
+  const [favouriteTeams] = useLocalStorage<string[]>("favourite-teams", []);
+
   const [searchQuery, setSearchQuery] = useState("");
   const [displayLimit, setDisplayLimit] = useState(30);
 
@@ -27,14 +37,23 @@ function TeamsDirectoryPage() {
   []);
 
   const filteredTeams = useMemo(() => {
+    let result = teamsWithRankings;
+    if (showFavorites) {
+      result = result.filter(t => favouriteTeams.includes(t.id));
+    }
     return searchQuery.trim() === ""
-      ? teamsWithRankings
-      : teamsWithRankings.filter(t => t.name.toLowerCase().includes(searchQuery.toLowerCase()));
-  }, [teamsWithRankings, searchQuery]);
+      ? result
+      : result.filter(t => t.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  }, [teamsWithRankings, searchQuery, showFavorites, favouriteTeams]);
 
   return (
     <PageShell>
-      <PageHeader title="Teams Directory" subtitle="All national teams" showBackButton hideSeasonSelector />
+      <PageHeader 
+        title={showFavorites ? "Favourite Teams" : "Teams Directory"} 
+        subtitle={showFavorites ? "Your followed national teams" : "All national teams"} 
+        showBackButton 
+        hideSeasonSelector 
+      />
       
       <div className="pb-2">
         <div className="relative mb-4">
@@ -83,6 +102,14 @@ function TeamsDirectoryPage() {
                 </div>
               </Link>
             ))
+          ) : showFavorites && searchQuery.trim() === "" ? (
+            <div className="py-16 text-center flex flex-col items-center px-6">
+              <Star className="h-12 w-12 text-muted-foreground/30 mb-4" />
+              <div className="text-foreground text-lg font-bold mb-2">No favourite teams yet</div>
+              <div className="text-muted-foreground text-sm font-medium">
+                You haven't added any teams to your favourites. Head back and explore all teams to add some!
+              </div>
+            </div>
           ) : (
             <div className="py-12 text-center flex flex-col items-center">
               <Trophy className="h-10 w-10 text-muted-foreground/30 mb-3" />

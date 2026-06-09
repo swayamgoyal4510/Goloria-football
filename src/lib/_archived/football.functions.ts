@@ -141,8 +141,11 @@ export const getMatches = createServerFn({ method: "GET" })
     limit: d.limit ?? 20,
   }))
   .handler(async ({ data }) => {
-    const rows = await apiFootballCached<ApiFixtureResponse[]>(
-      `/fixtures?${wcQuery({ status: data.status! })}`,
+    const api = await getApiFootball();
+    const apiState = api.createApiState();
+    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+      apiState,
+      `/fixtures?${api.wcQuery({ status: data.status! }, apiState)}`,
       data.status === LIVE_STATUSES ? 30_000 : 120_000,
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
@@ -155,8 +158,11 @@ export const getUpcomingMatches = createServerFn({ method: "GET" })
     limit: d.limit ?? 10,
   }))
   .handler(async ({ data }) => {
-    const rows = await apiFootballCached<ApiFixtureResponse[]>(
-      `/fixtures?${wcQuery({ status: UPCOMING_STATUSES })}`,
+    const api = await getApiFootball();
+    const apiState = api.createApiState();
+    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+      apiState,
+      `/fixtures?${api.wcQuery({ status: UPCOMING_STATUSES }, apiState)}`,
       180_000,
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
@@ -169,8 +175,11 @@ export const getLiveMatches = createServerFn({ method: "GET" })
     limit: d.limit ?? 10,
   }))
   .handler(async ({ data }) => {
-    const rows = await apiFootballCached<ApiFixtureResponse[]>(
-      `/fixtures?${wcQuery({ status: LIVE_STATUSES })}`,
+    const api = await getApiFootball();
+    const apiState = api.createApiState();
+    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+      apiState,
+      `/fixtures?${api.wcQuery({ status: LIVE_STATUSES }, apiState)}`,
       30_000,
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
@@ -183,8 +192,11 @@ export const getRecentMatches = createServerFn({ method: "GET" })
     limit: d.limit ?? 15,
   }))
   .handler(async ({ data }) => {
-    const rows = await apiFootballCached<ApiFixtureResponse[]>(
-      `/fixtures?${wcQuery({ status: FINISHED_STATUSES })}`,
+    const api = await getApiFootball();
+    const apiState = api.createApiState();
+    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+      apiState,
+      `/fixtures?${api.wcQuery({ status: FINISHED_STATUSES }, apiState)}`,
       180_000,
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch))
@@ -198,8 +210,11 @@ export const getStandings = createServerFn({ method: "GET" })
     competition: d.competition,
   }))
   .handler(async () => {
-    const rows = await apiFootballCached<StandingsLeagueBlock[]>(
-      `/standings?${wcQuery({})}`,
+    const api = await getApiFootball();
+    const apiState = api.createApiState();
+    const rows = await api.apiFootballCached<StandingsLeagueBlock[]>(
+      apiState,
+      `/standings?${api.wcQuery({}, apiState)}`,
       300_000,
     );
     const league = rows[0]?.league;
@@ -231,7 +246,7 @@ export const getStandings = createServerFn({ method: "GET" })
       flatGroups.push({ group: groupName, table });
     }
 
-    const season = getWcSeason();
+    const season = apiState.currentSeason;
     const totalTable = flatGroups.flatMap((g) => g.table);
     return {
       competition: {
@@ -255,7 +270,9 @@ export const getScorers = createServerFn({ method: "GET" })
     limit: d.limit ?? 10,
   }))
   .handler(async ({ data }) => {
-    const rows = await apiFootballCached<
+    const api = await getApiFootball();
+    const apiState = api.createApiState();
+    const rows = await api.apiFootballCached<
       Array<{
         player: { id: number; name: string; nationality: string | null };
         statistics: Array<{
@@ -264,7 +281,7 @@ export const getScorers = createServerFn({ method: "GET" })
           games: { played: number | null };
         }>;
       }>
-    >(`/players/topscorers?${wcQuery({})}`, 300_000);
+    >(apiState, `/players/topscorers?${api.wcQuery({}, apiState)}`, 300_000);
 
     const scorers: ApiScorer[] = rows
       .map((row) => {
@@ -301,9 +318,12 @@ export const getKnockoutBracket = createServerFn({ method: "GET" })
     competition: d.competition,
   }))
   .handler(async () => {
-    const rows = await apiFootballCached<ApiFixtureResponse[]>(
-      `/fixtures?${wcQuery({ status: ALL_MATCH_STATUSES })}`,
-      120_000,
+    const api = await getApiFootball();
+    const apiState = api.createApiState();
+    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+      apiState,
+      `/fixtures?${api.wcQuery({ status: ALL_MATCH_STATUSES }, apiState)}`,
+      180_000,
     );
     const allMatches = rows.map(mapFixtureToMatch);
     const knockout = sortByKickoff(
@@ -333,12 +353,14 @@ export const getCompetitionTeams = createServerFn({ method: "GET" })
     competition: d.competition,
   }))
   .handler(async () => {
-    const rows = await apiFootballCached<
+    const api = await getApiFootball();
+    const apiState = api.createApiState();
+    const rows = await api.apiFootballCached<
       Array<{
         team: { id: number; name: string; code: string | null; logo: string | null };
         venue: { name: string | null } | null;
       }>
-    >(`/teams?${wcQuery({})}`, 300_000);
+    >(apiState, `/teams?${api.wcQuery({}, apiState)}`, 300_000);
 
     const teams: ApiTeam[] = rows.map((row) => ({
       id: row.team.id,

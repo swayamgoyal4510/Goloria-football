@@ -28,18 +28,18 @@ const EXPLORE_CATEGORIES = [
 ];
 
 const DEFINING_MOMENTS = [
-  { year: "1986", title: "Hand of God", Icon: HandOfGodIcon, gradient: PURPLE_GRADIENT, link: "/moments/hand-of-god" },
-  { year: "2006", title: "Zidane Headbutt", Icon: ZidaneIcon, gradient: NAVY_GRADIENT, link: "/moments/zidane-headbutt" },
-  { year: "2010", title: "Iniesta Wins It", Icon: IniestaIcon, gradient: PURPLE_GRADIENT, link: "/moments/iniesta-wins-it" },
-  { year: "2022", title: "Messi Lifts The Trophy", Icon: MessiTrophyIcon, gradient: NAVY_GRADIENT, link: "/moments/messi-lifts-trophy" },
-];
+  { year: "1986", title: "Hand of God", Icon: HandOfGodIcon, gradient: PURPLE_GRADIENT, link: "/moments/$momentId", params: { momentId: "hand-of-god" } },
+  { year: "2006", title: "Zidane Headbutt", Icon: ZidaneIcon, gradient: NAVY_GRADIENT, link: "/moments/$momentId", params: { momentId: "zidane-headbutt" } },
+  { year: "2010", title: "Iniesta Wins It", Icon: IniestaIcon, gradient: PURPLE_GRADIENT, link: "/moments/$momentId", params: { momentId: "iniesta-wins-it" } },
+  { year: "2022", title: "Messi Lifts The Trophy", Icon: MessiTrophyIcon, gradient: NAVY_GRADIENT, link: "/moments/$momentId", params: { momentId: "messi-lifts-trophy" } },
+] as const;
 
 const FINALS_CAROUSEL = [
   { year: "2022", title: "Argentina vs France", score: "3-3 (4-2 pens)", Icon: ArgentinaFranceIcon, gradient: PURPLE_GRADIENT, link: "/greatest-finals" },
   { year: "2006", title: "Italy vs France", score: "1-1 (5-3 pens)", Icon: ZidaneIcon, gradient: NAVY_GRADIENT, link: "/greatest-finals" },
   { year: "1966", title: "England vs West Germany", score: "4-2 (a.e.t)", Icon: CrossbarIcon, gradient: PURPLE_GRADIENT, link: "/greatest-finals" },
   { year: "1950", title: "Uruguay vs Brazil", score: "2-1", Icon: MaracanazoIcon, gradient: NAVY_GRADIENT, link: "/greatest-finals" },
-];
+] as const;
 
 function ExplorePage() {
   return (
@@ -92,7 +92,8 @@ function ExplorePage() {
           {DEFINING_MOMENTS.map((moment, idx) => (
             <Link
               key={idx}
-              to={moment.link as any}
+              to={moment.link}
+              params={moment.params}
               className="group relative overflow-hidden rounded-[20px] bg-[var(--card)] border border-border-subtle h-[72px] w-full flex items-center transition-transform active:scale-[0.98]"
               style={{ background: moment.gradient }}
             >
@@ -129,7 +130,7 @@ function ExplorePage() {
           {FINALS_CAROUSEL.map((final, idx) => (
             <Link
               key={idx}
-              to={final.link as any}
+              to={final.link}
               className="group relative block overflow-hidden rounded-[24px] bg-[var(--card)] border border-border-subtle h-[140px] min-w-[260px] snap-center shrink-0 transition-transform active:scale-[0.98]"
               style={{ background: final.gradient }}
             >

@@ -1,4 +1,4 @@
-export const ENABLE_LIVE = false;
-export const LIVE_MODE = false;
+export const ENABLE_LIVE = true;
+export const LIVE_MODE = true;
 
-export const ENABLE_KNOCKOUT = false;
+export const ENABLE_KNOCKOUT = true;

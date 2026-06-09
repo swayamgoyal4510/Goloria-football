@@ -37,15 +37,6 @@ function FAQPage() {
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="item-3" className="border-b border-border-subtle px-2">
-              <AccordionTrigger className="text-sm font-medium text-foreground hover:no-underline hover:text-foreground transition-colors py-4 text-left">
-                What does Premium include?
-              </AccordionTrigger>
-              <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-4">
-                Currently, upgrading to Goloria Premium unlocks a completely Ad-Free experience across the entire application. More exclusive features are planned for the future.
-              </AccordionContent>
-            </AccordionItem>
-
             <AccordionItem value="item-4" className="border-none px-2">
               <AccordionTrigger className="text-sm font-medium text-foreground hover:no-underline hover:text-foreground transition-colors py-4 text-left">
                 How do I report a bug?

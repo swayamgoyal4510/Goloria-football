@@ -5,6 +5,7 @@
 /* Inter is loaded via <link> in __root.tsx (faster than CSS @import on mobile). */
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant hover (&:hover, &:active);
 
 @theme inline {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
@@ -103,6 +104,7 @@
     border-color: var(--color-border);
     /* Faster, snappier tap response */
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
     /* Hide scrollbars globally */
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -130,7 +132,6 @@
   a,
   button,
   [role="button"] {
-    touch-action: manipulation;
     -webkit-user-select: none;
     user-select: none;
   }

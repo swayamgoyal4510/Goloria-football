@@ -29,7 +29,6 @@ export const FINISHED_STATUSES = "FT,AET,PEN";
 export const ALL_MATCH_STATUSES = `${LIVE_STATUSES},${UPCOMING_STATUSES},${FINISHED_STATUSES}`;
 
 export const KNOCKOUT_STAGES = [
-  "LAST_16",
   "ROUND_OF_16",
   "QUARTER_FINALS",
   "SEMI_FINALS",
@@ -41,7 +40,6 @@ export type KnockoutStage = (typeof KNOCKOUT_STAGES)[number];
 
 export const KNOCKOUT_STAGE_ORDER: KnockoutStage[] = [
   "ROUND_OF_16",
-  "LAST_16",
   "QUARTER_FINALS",
   "SEMI_FINALS",
   "THIRD_PLACE",

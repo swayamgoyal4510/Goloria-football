@@ -26,20 +26,36 @@ import { KNOCKOUT_STAGE_ORDER, isKnockoutStage } from "./wc.constants";
 // Internal helpers
 // ─────────────────────────────────────────────
 
-/** Cache team rows per request to avoid repeated queries. */
-let teamCache: Map<string, TeamRow> | null = null;
+/** Cache team rows with a 5-minute TTL to avoid stale memory and repeated queries. */
+let teamCache: { data: Map<string, TeamRow>; expiresAt: number } | null = null;
 
 async function loadTeams(): Promise<Map<string, TeamRow>> {
-  if (teamCache) return teamCache;
+  if (teamCache && Date.now() < teamCache.expiresAt) return teamCache.data;
   const rows = await queryAll<TeamRow>("SELECT * FROM teams");
-  teamCache = new Map(rows.map((t) => [t.id, t]));
-  return teamCache;
+  teamCache = {
+    data: new Map(rows.map((t) => [t.id, t])),
+    expiresAt: Date.now() + 5 * 60 * 1000,
+  };
+  return teamCache.data;
+}
+
+/** Robust fallback for team lookups to avoid null assertions */
+function safeTeam(teamId: string, teams: Map<string, TeamRow>) {
+  const team = teams.get(teamId);
+  if (team) return toApiTeam(team);
+  return { id: 0, name: teamId, shortName: teamId, tla: "???", crest: "" };
 }
 
 /** Convert a D1 TeamRow into the ApiMatch team shape. */
 function toApiTeam(t: TeamRow) {
+  let id = 0;
+  if (t.tla) {
+    for (let i = 0; i < t.tla.length; i++) {
+      id = (id * 31 + t.tla.charCodeAt(i)) | 0;
+    }
+  }
   return {
-    id: 0, // numeric ID not used by UI — it uses tla/name/crest
+    id: Math.abs(id) || 1,
     name: t.name,
     shortName: t.short_name,
     tla: t.tla,
@@ -57,8 +73,6 @@ async function getDefaultSeasonId(): Promise<string> {
 
 /** Convert a D1 MatchRow + team data into an ApiMatch. */
 function toApiMatch(m: MatchRow, teams: Map<string, TeamRow>): ApiMatch {
-  const home = teams.get(m.home_team_id);
-  const away = teams.get(m.away_team_id);
 
   let winner: string | null = null;
   if (m.winner === "HOME") winner = "HOME_TEAM";
@@ -94,8 +108,8 @@ function toApiMatch(m: MatchRow, teams: Map<string, TeamRow>): ApiMatch {
       code: "WC",
       emblem: "",
     },
-    homeTeam: home ? toApiTeam(home) : { id: 0, name: m.home_team_id, shortName: m.home_team_id, tla: "???", crest: "" },
-    awayTeam: away ? toApiTeam(away) : { id: 0, name: m.away_team_id, shortName: m.away_team_id, tla: "???", crest: "" },
+    homeTeam: safeTeam(m.home_team_id, teams),
+    awayTeam: safeTeam(m.away_team_id, teams),
     score: {
       fullTime: { home: m.home_score, away: m.away_score },
       winner,
@@ -210,12 +224,9 @@ export async function getStandingsFromD1(opts: {
   for (const g of groups) {
     const groupStandings = standingsByGroup.get(g.id) ?? [];
     const table: ApiStanding[] = groupStandings.map((s) => {
-      const team = teams.get(s.team_id);
       return {
         position: s.position,
-        team: team
-          ? toApiTeam(team)
-          : { id: 0, name: s.team_id, shortName: s.team_id, tla: "???", crest: "" },
+        team: safeTeam(s.team_id, teams),
         playedGames: s.played,
         won: s.won,
         draw: s.drawn,
@@ -272,9 +283,9 @@ export async function getOverviewFromD1(opts: {
     host: season.host_country,
     startDate: season.start_date,
     endDate: season.end_date,
-    winner: season.winner_team_id ? toApiTeam(teams.get(season.winner_team_id)!) : null,
-    runnerUp: season.runner_up_id ? toApiTeam(teams.get(season.runner_up_id)!) : null,
-    thirdPlace: season.third_place_id ? toApiTeam(teams.get(season.third_place_id)!) : null,
+    winner: season.winner_team_id ? safeTeam(season.winner_team_id, teams) : null,
+    runnerUp: season.runner_up_id ? safeTeam(season.runner_up_id, teams) : null,
+    thirdPlace: season.third_place_id ? safeTeam(season.third_place_id, teams) : null,
     goldenBoot: season.golden_boot,
     goldenBall: season.golden_ball,
     goldenGlove: season.golden_glove,

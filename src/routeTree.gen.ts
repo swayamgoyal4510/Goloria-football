@@ -9,11 +9,13 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TeamsDirectoryRouteImport } from './routes/teams-directory'
 import { Route as TeamsRouteImport } from './routes/teams'
 import { Route as SquadsRouteImport } from './routes/squads'
 import { Route as ReportBugRouteImport } from './routes/report-bug'
 import { Route as RecordsRouteImport } from './routes/records'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PlayersDirectoryRouteImport } from './routes/players-directory'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as MoreRouteImport } from './routes/more'
@@ -56,6 +58,11 @@ import { Route as NewsArticleIdRouteImport } from './routes/news_.$articleId'
 import { Route as MomentsMomentIdRouteImport } from './routes/moments_.$momentId'
 import { Route as MatchMatchIdRouteImport } from './routes/match_.$matchId'
 
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TeamsDirectoryRoute = TeamsDirectoryRouteImport.update({
   id: '/teams-directory',
   path: '/teams-directory',
@@ -79,6 +86,11 @@ const ReportBugRoute = ReportBugRouteImport.update({
 const RecordsRoute = RecordsRouteImport.update({
   id: '/records',
   path: '/records',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlayersDirectoryRoute = PlayersDirectoryRouteImport.update({
@@ -311,11 +323,13 @@ export interface FileRoutesByFullPath {
   '/more': typeof MoreRoute
   '/news': typeof NewsRoute
   '/players-directory': typeof PlayersDirectoryRoute
+  '/privacy': typeof PrivacyRoute
   '/records': typeof RecordsRoute
   '/report-bug': typeof ReportBugRoute
   '/squads': typeof SquadsRoute
   '/teams': typeof TeamsRoute
   '/teams-directory': typeof TeamsDirectoryRoute
+  '/terms': typeof TermsRoute
   '/match/$matchId': typeof MatchMatchIdRoute
   '/moments/$momentId': typeof MomentsMomentIdRoute
   '/news/$articleId': typeof NewsArticleIdRoute
@@ -359,11 +373,13 @@ export interface FileRoutesByTo {
   '/more': typeof MoreRoute
   '/news': typeof NewsRoute
   '/players-directory': typeof PlayersDirectoryRoute
+  '/privacy': typeof PrivacyRoute
   '/records': typeof RecordsRoute
   '/report-bug': typeof ReportBugRoute
   '/squads': typeof SquadsRoute
   '/teams': typeof TeamsRoute
   '/teams-directory': typeof TeamsDirectoryRoute
+  '/terms': typeof TermsRoute
   '/match/$matchId': typeof MatchMatchIdRoute
   '/moments/$momentId': typeof MomentsMomentIdRoute
   '/news/$articleId': typeof NewsArticleIdRoute
@@ -408,11 +424,13 @@ export interface FileRoutesById {
   '/more': typeof MoreRoute
   '/news': typeof NewsRoute
   '/players-directory': typeof PlayersDirectoryRoute
+  '/privacy': typeof PrivacyRoute
   '/records': typeof RecordsRoute
   '/report-bug': typeof ReportBugRoute
   '/squads': typeof SquadsRoute
   '/teams': typeof TeamsRoute
   '/teams-directory': typeof TeamsDirectoryRoute
+  '/terms': typeof TermsRoute
   '/match_/$matchId': typeof MatchMatchIdRoute
   '/moments_/$momentId': typeof MomentsMomentIdRoute
   '/news_/$articleId': typeof NewsArticleIdRoute
@@ -458,11 +476,13 @@ export interface FileRouteTypes {
     | '/more'
     | '/news'
     | '/players-directory'
+    | '/privacy'
     | '/records'
     | '/report-bug'
     | '/squads'
     | '/teams'
     | '/teams-directory'
+    | '/terms'
     | '/match/$matchId'
     | '/moments/$momentId'
     | '/news/$articleId'
@@ -506,11 +526,13 @@ export interface FileRouteTypes {
     | '/more'
     | '/news'
     | '/players-directory'
+    | '/privacy'
     | '/records'
     | '/report-bug'
     | '/squads'
     | '/teams'
     | '/teams-directory'
+    | '/terms'
     | '/match/$matchId'
     | '/moments/$momentId'
     | '/news/$articleId'
@@ -554,11 +576,13 @@ export interface FileRouteTypes {
     | '/more'
     | '/news'
     | '/players-directory'
+    | '/privacy'
     | '/records'
     | '/report-bug'
     | '/squads'
     | '/teams'
     | '/teams-directory'
+    | '/terms'
     | '/match_/$matchId'
     | '/moments_/$momentId'
     | '/news_/$articleId'
@@ -603,11 +627,13 @@ export interface RootRouteChildren {
   MoreRoute: typeof MoreRoute
   NewsRoute: typeof NewsRoute
   PlayersDirectoryRoute: typeof PlayersDirectoryRoute
+  PrivacyRoute: typeof PrivacyRoute
   RecordsRoute: typeof RecordsRoute
   ReportBugRoute: typeof ReportBugRoute
   SquadsRoute: typeof SquadsRoute
   TeamsRoute: typeof TeamsRoute
   TeamsDirectoryRoute: typeof TeamsDirectoryRoute
+  TermsRoute: typeof TermsRoute
   MatchMatchIdRoute: typeof MatchMatchIdRoute
   MomentsMomentIdRoute: typeof MomentsMomentIdRoute
   NewsArticleIdRoute: typeof NewsArticleIdRoute
@@ -630,6 +656,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/teams-directory': {
       id: '/teams-directory'
       path: '/teams-directory'
@@ -663,6 +696,13 @@ declare module '@tanstack/react-router' {
       path: '/records'
       fullPath: '/records'
       preLoaderRoute: typeof RecordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/players-directory': {
@@ -979,11 +1019,13 @@ const rootRouteChildren: RootRouteChildren = {
   MoreRoute: MoreRoute,
   NewsRoute: NewsRoute,
   PlayersDirectoryRoute: PlayersDirectoryRoute,
+  PrivacyRoute: PrivacyRoute,
   RecordsRoute: RecordsRoute,
   ReportBugRoute: ReportBugRoute,
   SquadsRoute: SquadsRoute,
   TeamsRoute: TeamsRoute,
   TeamsDirectoryRoute: TeamsDirectoryRoute,
+  TermsRoute: TermsRoute,
   MatchMatchIdRoute: MatchMatchIdRoute,
   MomentsMomentIdRoute: MomentsMomentIdRoute,
   NewsArticleIdRoute: NewsArticleIdRoute,

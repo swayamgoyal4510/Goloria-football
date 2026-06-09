@@ -28,36 +28,51 @@ function readPreferredSeason() {
   return WC_SEASON_PREFERRED;
 }
 
-let activeSeason = readPreferredSeason();
+export interface ApiState {
+  currentSeason: number;
+  keyIndex: number;
+}
 
-export function getWcSeason() {
-  return activeSeason;
+export function createApiState(): ApiState {
+  return {
+    currentSeason: readPreferredSeason(),
+    keyIndex: 0,
+  };
 }
 
 function isSeasonPlanError(message: string) {
   return /plan|Free plans|season/i.test(message);
 }
 
-function isRateLimitError(message: string) {
-  return /429|rate limit|too many requests/i.test(message);
-}
+
 
 /** Append league + season for World Cup requests. */
-export function wcQuery(params: Record<string, string>) {
-  const qs = new URLSearchParams({ league: "1", season: String(getWcSeason()), ...params });
+export function wcQuery(params: Record<string, string>, state: ApiState) {
+  const qs = new URLSearchParams({ league: "1", season: String(state.currentSeason), ...params });
   return qs.toString();
 }
 
-export async function apiFootball<T>(path: string): Promise<T> {
-  const key =
+export async function apiFootball<T>(state: ApiState, path: string, retryCount = 0): Promise<T> {
+  const keyString =
     (cfEnv as unknown as { API_FOOTBALL_KEY?: string }).API_FOOTBALL_KEY?.trim() ??
     process.env.API_FOOTBALL_KEY?.trim();
 
-if (!key || key === "YOUR_API_KEY_HERE") {
-  throw new Error(
-    "API_FOOTBALL_KEY is not configured. In `.dev.vars` set API_FOOTBALL_KEY=your_key and restart `npm run dev`.",
-  );
-}
+  if (!keyString || keyString === "YOUR_API_KEY_HERE") {
+    throw new Error(
+      "API_FOOTBALL_KEY is not configured. In `.dev.vars` set API_FOOTBALL_KEY=your_key and restart `npm run dev`.",
+    );
+  }
+
+  const keys = keyString.split(",").map((k) => k.trim()).filter(Boolean);
+  if (keys.length === 0) {
+    throw new Error("API_FOOTBALL_KEY is empty.");
+  }
+
+  if (state.keyIndex >= keys.length) {
+    state.keyIndex = 0;
+  }
+
+  const key = keys[state.keyIndex];
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -67,6 +82,14 @@ if (!key || key === "YOUR_API_KEY_HERE") {
   }).finally(() => clearTimeout(timeout));
 
   const body = (await res.json()) as ApiSportsEnvelope<T>;
+
+  const hasRequestsError = body.errors && body.errors.requests;
+  if (res.status === 429 || hasRequestsError) {
+    if (retryCount < keys.length - 1) {
+      state.keyIndex = (state.keyIndex + 1) % keys.length;
+      return apiFootball<T>(state, path, retryCount + 1);
+    }
+  }
 
   if (res.status === 429) {
     throw new Error(`API-FOOTBALL 429: rate limit — ${JSON.stringify(body.errors ?? {})}`);
@@ -108,15 +131,15 @@ async function writeCache<T>(
   memoryCache.set(cacheKey, { expiresAt: Date.now() + ttlMs, value });
 }
 
-export async function apiFootballCached<T>(path: string, ttlMs: number): Promise<T> {
+export async function apiFootballCached<T>(state: ApiState, path: string, ttlMs: number, customCacheKey?: string): Promise<T> {
   const kv = getKv();
-  const cacheKey = path;
+  const cacheKey = customCacheKey ?? path;
 
   const cached = await readCache<T>(cacheKey, kv);
   if (cached != null) return cached;
 
   try {
-    const value = await apiFootball<T>(path);
+    const value = await apiFootball<T>(state, path);
     await writeCache(cacheKey, value, ttlMs, kv);
     return value;
   } catch (err) {
@@ -125,27 +148,21 @@ export async function apiFootballCached<T>(path: string, ttlMs: number): Promise
 
     if (
       isSeasonPlanError(message) &&
-      activeSeason === preferred &&
+      state.currentSeason === preferred &&
       preferred !== WC_SEASON_FALLBACK &&
       path.includes(`season=${preferred}`)
     ) {
-      activeSeason = WC_SEASON_FALLBACK;
+      state.currentSeason = WC_SEASON_FALLBACK;
       const fallbackPath = path.replaceAll(`season=${preferred}`, `season=${WC_SEASON_FALLBACK}`);
       const fallbackKey = fallbackPath;
 
       const fallbackCached = await readCache<T>(fallbackKey, kv);
       if (fallbackCached != null) return fallbackCached;
 
-      const value = await apiFootball<T>(fallbackPath);
+      const value = await apiFootball<T>(state, fallbackPath);
       await writeCache(fallbackKey, value, ttlMs, kv);
       return value;
     }
-
-    if (isRateLimitError(message)) {
-      const stale = await readCache<T>(cacheKey, kv);
-      if (stale != null) return stale;
-    }
-
     throw err;
   }
 }

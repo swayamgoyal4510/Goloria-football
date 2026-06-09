@@ -43,8 +43,8 @@ export function computeGroupStandings(groupLetter: string): StandingRow[] {
     const away = table[m.awayTeam];
     if (!home || !away) continue;
 
-    const hg = m.homeScore;
-    const ag = m.awayScore;
+    const hg = m.homeScore ?? 0;
+    const ag = m.awayScore ?? 0;
 
     home.played++; away.played++;
     home.goalsFor += hg; home.goalsAgainst += ag;

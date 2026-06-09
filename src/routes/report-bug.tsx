@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/PageShell";
 import { Bug, Send } from "lucide-react";
 import React, { useState } from "react";
+import { submitBugReport } from "@/lib/bug.functions";
+import { useServerFn } from "@tanstack/react-start";
 
 export const Route = createFileRoute("/report-bug")({
   component: ReportBugPage,
@@ -10,9 +12,20 @@ export const Route = createFileRoute("/report-bug")({
 function ReportBugPage() {
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const submitFn = useServerFn(submitBugReport);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    const form = e.target as HTMLFormElement;
+    const subject = (form.elements.namedItem("subject") as HTMLInputElement).value;
+    const description = (form.elements.namedItem("description") as HTMLTextAreaElement).value;
+
+    try {
+      await submitFn({ data: { subject, description } });
+      setSubmitted(true);
+    } catch (err) {
+      alert("Error submitting bug report. Please check your connection.");
+    }
   };
 
   return (

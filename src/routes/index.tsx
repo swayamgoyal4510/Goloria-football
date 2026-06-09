@@ -1,16 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronRight, Trophy, Star, Medal, Zap, Radio, Users, CalendarDays, Grid, BarChart, Crown } from "lucide-react";
+import { ChevronRight, Trophy, Star, Medal, Zap, Radio, Users, CalendarDays, Grid, BarChart } from "lucide-react";
 import { PageShell, Flag } from "@/components/PageShell";
 import {
   getLiveMatches,
   getHeroMatch,
   getTournamentOverview,
+  type ApiMatch,
 } from "@/lib/football.functions";
 import { formatKickoff, MatchTeamsRow, MatchMetaLine } from "@/lib/match-display";
 import { LIVE_MODE, ENABLE_LIVE } from "@/lib/feature-flags";
 import { HeroMatchCard } from "@/components/HeroMatchCard";
+import { WC_2026_FIXTURES } from "@/data/wc2026-fixtures";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -40,12 +42,47 @@ function Home() {
     queryKey: ["wc", "live", seasonId],
     queryFn: () => liveFn({ data: { limit: 20, seasonId } }),
     staleTime: 60_000,
-    refetchInterval: LIVE_MODE ? 60_000 : false,
+    refetchInterval: (q) => {
+      if (!LIVE_MODE) return false;
+      const matches = q.state.data?.matches ?? [];
+      const hasLive = matches.some((m: ApiMatch) =>
+        ["1H", "2H", "HT", "LIVE"].includes(m.status)
+      );
+      return hasLive ? 30_000 : 120_000;
+    },
     enabled: LIVE_MODE && ENABLE_LIVE,
   });
 
   const live = liveQ.data?.matches ?? [];
-  const heroData = heroQ.data;
+  let heroData = heroQ.data;
+
+  // Fallback to static 2026 upcoming fixture if no live match
+  if (!heroData || heroData.type !== "live") {
+    const now = Date.now();
+    const upcomingFixture = WC_2026_FIXTURES.find(f => new Date(f.utcDate).getTime() > now);
+    
+    if (upcomingFixture) {
+      heroData = {
+        type: "upcoming",
+        match: {
+          id: upcomingFixture.matchId,
+          utcDate: upcomingFixture.utcDate,
+          status: "NS",
+          matchday: null,
+          stage: upcomingFixture.stage,
+          group: upcomingFixture.group ?? null,
+          competition: { id: 1, name: "World Cup 2026", code: "1", emblem: "" },
+          homeTeam: { id: 0, name: upcomingFixture.homeTeam, shortName: upcomingFixture.homeTeam, tla: upcomingFixture.homeTeam, crest: "" },
+          awayTeam: { id: 0, name: upcomingFixture.awayTeam, shortName: upcomingFixture.awayTeam, tla: upcomingFixture.awayTeam, crest: "" },
+          score: {
+            fullTime: { home: null, away: null },
+            winner: null,
+          },
+          venue: upcomingFixture.stadium,
+        } as ApiMatch,
+      };
+    }
+  }
 
   return (
     <PageShell>
@@ -70,33 +107,18 @@ function Home() {
       {/* 3. QUICK ACCESS (Replaced exact requested items) */}
       <section className="mb-4">
         <h3 className="mb-4 text-[15px] font-bold text-foreground">Quick Access</h3>
-        <div className="grid grid-cols-4 gap-2.5">
-          <Link to="/teams-directory" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
+        <div className="grid grid-cols-3 gap-2.5">
+          <Link to="/teams-directory" search={(prev: any) => prev} className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
             <Users className="h-5 w-5 text-foreground" />
             <span className="text-[10px] font-medium text-muted-foreground text-center">Teams</span>
           </Link>
-          <Link to="/groups" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
+          <Link to="/groups" search={(prev: any) => prev} className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
             <Grid className="h-5 w-5 text-foreground" />
             <span className="text-[10px] font-medium text-muted-foreground text-center">Groups</span>
           </Link>
-          <Link to="/fixtures" className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
+          <Link to="/fixtures" search={(prev: any) => prev} className="flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 border border-border-subtle hover:bg-hover transition-colors">
             <CalendarDays className="h-5 w-5 text-foreground" />
             <span className="text-[10px] font-medium text-muted-foreground text-center">Fixtures</span>
-          </Link>
-          <Link to="/exclusive" className="group relative overflow-hidden flex flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[var(--card)] py-2.5 px-1 shadow-[0_0_15px_-5px_rgba(124,58,237,0.2)]">
-            {/* Continuous Border Light */}
-            <div className="absolute inset-0 z-0 overflow-hidden rounded-[14px]">
-              <div className="absolute inset-[-150%] animate-border-spin bg-[conic-gradient(from_0deg,transparent_75%,rgba(124,58,237,0.9)_100%)] opacity-60 group-hover:opacity-100 transition-opacity duration-700" />
-            </div>
-            
-            {/* Inner Dark Mask - 1.5px border thickness */}
-            <div className="absolute inset-[1.5px] rounded-[12px] bg-[var(--card)] z-10 transition-colors group-hover:bg-hover" />
-            
-            {/* Slow Premium Wave / Shimmer */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-violet-500/15 dark:via-white/10 to-transparent w-[50%] h-full animate-exclusive-sweep pointer-events-none z-10" />
-
-            <Crown className="h-5 w-5 text-violet-600 dark:text-violet-400 relative z-20" />
-            <span className="text-[10px] font-bold text-foreground text-center relative z-20">Exclusive</span>
           </Link>
         </div>
       </section>
@@ -148,28 +170,39 @@ function Home() {
         </div>
       </section>
 
-      {/* HIDDEN LIVE SECTION */}
-      {ENABLE_LIVE && live.length > 0 && (
+      {/* LIVE SECTION */}
+      {ENABLE_LIVE && (
         <section className="mb-4">
           <h2 className="mb-4 flex items-center gap-2 text-[15px] font-bold text-red-400">
             <Radio className="h-4 w-4" /> Live Now
           </h2>
-          <div className="flex flex-col gap-3">
-            {live.map((m) => (
-              <Link
-                key={m.id}
-                to="/news"
-                preload="intent"
-                className="flex flex-col gap-3 rounded-2xl bg-[var(--card)] px-4 py-4 border border-border-subtle"
-              >
-                <MatchTeamsRow m={m} />
-                <div className="flex items-center justify-between text-xs text-muted-foreground border-t border-border pt-3">
-                  <span>{formatKickoff(m.utcDate)}</span>
-                  <MatchMetaLine m={m} />
-                </div>
-              </Link>
-            ))}
-          </div>
+          {live.length > 0 ? (
+            <div className="flex flex-col gap-3">
+              {live.map((m) => (
+                <Link
+                  key={m.id}
+                  to="/match/$matchId"
+                  params={{ matchId: String(m.id) }}
+                  preload="intent"
+                  className="flex flex-col gap-3 rounded-2xl bg-[var(--card)] px-4 py-4 border border-border-subtle"
+                >
+                  <MatchTeamsRow m={m} />
+                  <div className="flex items-center justify-between text-xs text-muted-foreground border-t border-border pt-3">
+                    <span>{formatKickoff(m.utcDate)}</span>
+                    <MatchMetaLine m={m} />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center justify-center p-8 text-center rounded-2xl bg-[var(--card)] border border-border-subtle glass-card">
+              <div className="w-12 h-12 rounded-full bg-foreground/5 flex items-center justify-center mb-3">
+                <Radio className="w-6 h-6 text-muted-foreground" />
+              </div>
+              <h3 className="text-sm font-bold text-foreground mb-1">No Live Matches</h3>
+              <p className="text-xs text-muted-foreground max-w-[200px]">No matches are currently live. Check the schedule for upcoming fixtures!</p>
+            </div>
+          )}
         </section>
       )}
     </PageShell>

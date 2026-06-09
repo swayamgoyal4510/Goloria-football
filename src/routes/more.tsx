@@ -1,16 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/PageShell";
 import { useLocalStorage } from "@/lib/useLocalStorage";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogClose
-} from "@/components/ui/dialog";
 import { 
-  Crown, 
   ChevronRight, 
   Star, 
   Users, 
@@ -20,7 +11,8 @@ import {
   HelpCircle, 
   Bug, 
   MessageCircle,
-  ExternalLink
+  ExternalLink,
+  Shield
 } from "lucide-react";
 
 export const Route = createFileRoute("/more")({
@@ -34,12 +26,14 @@ function ListItem({
   to, 
   onClick,
   isExternal,
-  hideBorder 
+  hideBorder,
+  search
 }: { 
   icon: React.ReactNode; 
   label: string; 
   value?: string;
   to?: string; 
+  search?: Record<string, any>;
   onClick?: () => void;
   isExternal?: boolean;
   hideBorder?: boolean;
@@ -62,7 +56,7 @@ function ListItem({
   );
 
   if (to) {
-    return <Link to={to} className="block">{content}</Link>;
+    return <Link to={to} search={search} className="block">{content}</Link>;
   }
   
   return (
@@ -91,80 +85,7 @@ function MorePage() {
 
   return (
     <PageShell>
-      <PageHeader title="More" subtitle="Settings & Subscriptions" hideSeasonSelector />
-
-      {/* 1. PREMIUM SECTION */}
-      <section className="mb-12">
-        <Dialog>
-          <DialogTrigger asChild>
-            <div role="button" tabIndex={0} className="relative overflow-hidden rounded-[24px] bg-card border border-border-subtle p-6 cursor-pointer hover:bg-hover transition-colors text-left outline-none">
-              <div className="absolute -top-12 -right-12 w-32 h-32 bg-foreground/5 rounded-full blur-2xl pointer-events-none" />
-              
-              <div className="relative z-10 flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-foreground/5 flex items-center justify-center shrink-0">
-                    <Crown className="w-6 h-6 text-foreground" />
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-black text-foreground tracking-tight">Goloria Premium</h2>
-                    <div className="text-sm font-semibold text-foreground mt-0.5">
-                      Ad-Free Experience
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="flex flex-col gap-1">
-                  <div className="text-2xl font-black text-foreground">
-                    ₹39<span className="text-base font-medium text-muted-foreground">/month</span>
-                  </div>
-                  <div className="text-sm font-semibold text-muted-foreground flex items-center gap-2">
-                    or ₹349/year 
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-foreground/5 text-foreground uppercase tracking-wider">Save 25%</span>
-                  </div>
-                </div>
-
-                <div className="w-full py-3.5 rounded-xl bg-foreground text-background font-bold text-sm flex items-center justify-center active:scale-[0.98] transition-transform shadow-sm">
-                  Upgrade
-                </div>
-              </div>
-            </div>
-          </DialogTrigger>
-          <DialogContent className="w-[calc(100%-32px)] max-w-sm rounded-[24px] sm:rounded-[24px] bg-popover border border-border-subtle p-6 text-foreground shadow-2xl">
-            <DialogHeader className="pt-2 pb-4">
-              <div className="flex items-center justify-center w-14 h-14 rounded-full bg-foreground/5 mx-auto mb-4">
-                <Crown className="w-7 h-7 text-foreground" />
-              </div>
-              <DialogTitle className="text-2xl font-bold text-center text-foreground tracking-tight">Premium Plans</DialogTitle>
-              <p className="text-sm text-center text-muted-foreground mt-1 font-medium">Unlock an Ad-Free Experience</p>
-            </DialogHeader>
-
-            <div className="space-y-3 mt-2">
-              {/* Monthly Option */}
-              <button className="w-full bg-foreground/5 hover:bg-hover active:bg-hover-strong transition-colors rounded-2xl border border-border-subtle p-4 flex justify-between items-center text-left">
-                <span className="text-base font-semibold text-foreground">Monthly</span>
-                <span className="text-xl font-bold text-foreground">₹39<span className="text-xs font-medium text-muted-foreground ml-0.5">/month</span></span>
-              </button>
-
-              {/* Yearly Option (Highlighted) */}
-              <button className="w-full bg-foreground/5 hover:bg-hover active:bg-hover-strong transition-colors rounded-2xl border border-border-subtle p-4 flex justify-between items-center text-left">
-                <span className="text-base font-semibold text-foreground">Yearly</span>
-                <div className="flex flex-col items-end gap-1.5">
-                  <span className="text-xl font-bold text-foreground">₹349<span className="text-xs font-medium text-muted-foreground ml-0.5">/year</span></span>
-                  <span className="px-2 py-0.5 rounded-[6px] bg-foreground/10 text-[10px] font-bold text-foreground uppercase tracking-wider">Save 25%</span>
-                </div>
-              </button>
-            </div>
-            
-            <div className="mt-8">
-              <DialogClose asChild>
-                <button className="w-full py-3.5 rounded-xl bg-hover-strong hover:bg-hover-strong text-foreground font-bold text-sm active:scale-[0.98] transition-all">
-                  Close
-                </button>
-              </DialogClose>
-            </div>
-          </DialogContent>
-        </Dialog>
-      </section>
+      <PageHeader title="More" subtitle="Settings & Preferences" hideSeasonSelector />
 
       {/* 2. FAVOURITES */}
       <ListSection title="Favourites">
@@ -172,7 +93,8 @@ function MorePage() {
           icon={<Star className="w-5 h-5" />} 
           label="Favourite Teams" 
           value={favouriteTeams.length > 0 ? favouriteTeams.length.toString() : "None"} 
-          to="/favourite-teams" 
+          to="/teams-directory"
+          search={{ favorites: true }}
         />
         <ListItem 
           icon={<Users className="w-5 h-5" />} 
@@ -221,6 +143,20 @@ function MorePage() {
           icon={<HelpCircle className="w-5 h-5" />} 
           label="FAQ" 
           to="/faq"
+        />
+      </ListSection>
+
+      {/* 5. LEGAL */}
+      <ListSection title="Legal">
+        <ListItem 
+          icon={<Shield className="w-5 h-5" />} 
+          label="Privacy Policy" 
+          to="/privacy"
+        />
+        <ListItem 
+          icon={<HelpCircle className="w-5 h-5" />} 
+          label="Terms of Service" 
+          to="/terms"
           hideBorder 
         />
       </ListSection>

@@ -32,7 +32,7 @@ function TeamDetailsPage() {
   const router = useRouter();
 
   const handleBack = () => {
-    if (window.history.length > 1) {
+    if (router.history.canGoBack()) {
       router.history.go(-1);
     } else {
       router.navigate({ to: "/teams-directory" });

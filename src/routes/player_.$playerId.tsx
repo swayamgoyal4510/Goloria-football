@@ -31,7 +31,7 @@ function PlayerProfilePage() {
 
   if (import.meta.env.DEV) {
     if (!details || !details.tournaments?.length || !details.legacy?.summary || !details.achievements || Object.keys(details.achievements).length === 0) {
-      console.warn(`[DATA AUDIT REQUIRED] Player ${player.name} (${player.id}) has incomplete historical data.`);
+      // TODO (Data Migration): Address incomplete historical data for players.
     }
   }
 

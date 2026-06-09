@@ -12,15 +12,11 @@ export function SeasonSelector() {
   const currentSeason = (search as any).season || "wc-2022";
   const [open, setOpen] = useState(false);
 
-  const seasons = [
-    { id: "wc-2022", label: "2022" },
-    { id: "wc-2018", label: "2018" },
-    { id: "wc-2014", label: "2014" },
-    { id: "wc-2010", label: "2010" },
-    { id: "wc-2006", label: "2006" },
-    { id: "wc-2002", label: "2002" },
-    { id: "wc-1998", label: "1998" },
-  ];
+  const wcYears = [2026, 2022, 2018, 2014, 2010, 2006, 2002, 1998];
+  const seasons = wcYears.map(year => ({
+    id: `wc-${year}`,
+    label: `${year}`
+  }));
 
   const activeLabel = seasons.find((s) => s.id === currentSeason)?.label || "2022";
 
@@ -104,7 +100,7 @@ export function PageHeader({
   const router = useRouter();
 
   const handleBack = () => {
-    if (window.history.length > 1) {
+    if (router.history.canGoBack()) {
       router.history.go(-1);
     } else {
       router.navigate({ to: fallbackRoute ?? "/explore" });

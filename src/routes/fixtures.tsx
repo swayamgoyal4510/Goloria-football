@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { computeGroupStandings } from "@/lib/local-standings";
 import { PageShell, PageHeader, Flag } from "@/components/PageShell";
-import { WC_2026_FIXTURES } from "@/data/wc2026-fixtures";
+import { WC_2026_FIXTURES, type Fixture } from "@/data/wc2026-fixtures";
 import { WC_2026_GROUPS } from "@/data/wc2026-groups";
 import { CalendarDays, MapPin, Clock } from "lucide-react";
 
@@ -39,7 +39,7 @@ function isTla(str: string) {
   return str.length === 3 && str === str.toUpperCase();
 }
 
-function FixtureCard({ match, showCountdown = false }: { match: any, showCountdown?: boolean }) {
+function FixtureCard({ match, showCountdown = false }: { match: Fixture, showCountdown?: boolean }) {
   const date = new Date(match.utcDate);
   const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const dateStr = date.toLocaleDateString([], { month: 'short', day: 'numeric' });
@@ -154,7 +154,7 @@ function FixturesPage() {
           <button
             key={tab}
             onClick={() => {
-              setActiveTab(tab as any);
+              setActiveTab(tab as "Today" | "Upcoming" | "By Group" | "All Matches");
               setVisibleCount(ITEMS_PER_PAGE);
             }}
             className={`snap-start shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-colors ${

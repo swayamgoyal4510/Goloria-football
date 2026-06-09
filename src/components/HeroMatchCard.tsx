@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 import { Flag } from "@/components/PageShell";
 import type { ApiMatch } from "@/lib/football.functions";
@@ -11,6 +12,40 @@ interface HeroMatchCardProps {
 }
 
 export function HeroMatchCard({ match, type, isLoading }: HeroMatchCardProps) {
+  const [countdown, setCountdown] = useState<string>("");
+
+  const isLive = type === "live";
+  const isUpcoming = type === "upcoming" || match?.status === "NS";
+
+  useEffect(() => {
+    if (!isUpcoming || isLive || !match?.utcDate) return;
+    
+    const targetDate = new Date(match.utcDate);
+    const updateCountdown = () => {
+      const now = new Date();
+      const diffMs = targetDate.getTime() - now.getTime();
+      
+      if (diffMs <= 0) {
+        setCountdown("Kicks off soon");
+        return;
+      }
+      
+      const hours = Math.floor(diffMs / (1000 * 60 * 60));
+      const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+      
+      if (hours > 24) {
+        const days = Math.floor(hours / 24);
+        setCountdown(`Kicks off in ${days}d ${hours % 24}h`);
+      } else {
+        setCountdown(`Kicks off in ${hours}h ${mins}m`);
+      }
+    };
+
+    updateCountdown();
+    const interval = setInterval(updateCountdown, 60000);
+    return () => clearInterval(interval);
+  }, [isUpcoming, isLive, match?.utcDate]);
+
   if (isLoading || !match) {
     return (
       <div className="animate-pulse bg-[var(--card)] border border-border-subtle rounded-3xl p-6 w-full h-48 flex flex-col justify-between items-center">
@@ -24,9 +59,6 @@ export function HeroMatchCard({ match, type, isLoading }: HeroMatchCardProps) {
     );
   }
 
-  const isLive = type === "live";
-  const isUpcoming = type === "upcoming" || match.status === "NS";
-  
   // Localized date formatter
   const kickOffDate = new Date(match.utcDate);
   
@@ -72,12 +104,6 @@ export function HeroMatchCard({ match, type, isLoading }: HeroMatchCardProps) {
                 UPCOMING
               </div>
             )}
-            {isLive && (
-              <div className="flex items-center gap-1.5 bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded text-[10px] font-bold text-red-500 tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-                LIVE
-              </div>
-            )}
           </div>
         </div>
 
@@ -96,18 +122,34 @@ export function HeroMatchCard({ match, type, isLoading }: HeroMatchCardProps) {
           </div>
 
           {/* Score / VS */}
-          <div className="flex flex-col items-center justify-center px-4 shrink-0">
+          <div className="flex flex-col items-center justify-center px-2 shrink-0 min-w-[120px]">
             {isUpcoming ? (
-              <div className="text-2xl font-black text-white/50 tracking-wider">VS</div>
+              <div className="flex flex-col items-center justify-center gap-1.5">
+                <div className="text-2xl font-black text-white/30 tracking-wider">VS</div>
+                {countdown && (
+                  <div className="text-[11px] font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                    {countdown}
+                  </div>
+                )}
+              </div>
             ) : (
-              <div className="flex items-center gap-3">
-                <span className="text-[40px] font-black text-white leading-none tracking-tighter">
-                  {match.score.fullTime.home ?? 0}
-                </span>
-                <span className="text-lg font-bold text-white/30 mb-2">-</span>
-                <span className="text-[40px] font-black text-white leading-none tracking-tighter">
-                  {match.score.fullTime.away ?? 0}
-                </span>
+              <div className="flex flex-col items-center gap-1">
+                <div className="flex items-center gap-3">
+                  <span className={`font-black text-white leading-none tracking-tighter ${isLive ? 'text-[56px] drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]' : 'text-[40px]'}`}>
+                    {match.score.fullTime.home ?? 0}
+                  </span>
+                  <span className="text-lg font-bold text-white/30 mb-2">-</span>
+                  <span className={`font-black text-white leading-none tracking-tighter ${isLive ? 'text-[56px] drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]' : 'text-[40px]'}`}>
+                    {match.score.fullTime.away ?? 0}
+                  </span>
+                </div>
+                {isLive && (
+                  <div className="flex items-center gap-1.5 bg-red-500/10 border border-red-500/20 px-2.5 py-0.5 rounded-full -mt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                    <span className="text-[11px] font-bold text-red-500 tracking-wider">LIVE</span>
+                    <span className="text-[11px] font-bold text-red-400">{match.status}</span>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -129,7 +171,7 @@ export function HeroMatchCard({ match, type, isLoading }: HeroMatchCardProps) {
         <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
           <div className="text-[12px] font-bold text-white/90">
             {isLive ? (
-              <span className="text-red-400">{match.status}</span>
+              <span className="text-red-400">In Progress</span>
             ) : isUpcoming ? (
               <span className="text-muted-foreground">Scheduled</span>
             ) : (

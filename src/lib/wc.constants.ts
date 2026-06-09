@@ -7,13 +7,13 @@ export const WC_SEASON_FALLBACK = 2022;
 
 // API-FOOTBALL fixture status short codes
 // NS/TBD: not started, 1H/2H/ET/BT/PT: live, FT/AET/PEN: finished.
-export const LIVE_STATUSES = "1H,2H,ET,BT,PT";
-export const UPCOMING_STATUSES = "NS,TBD";
-export const FINISHED_STATUSES = "FT,AET,PEN";
-export const ALL_MATCH_STATUSES = `${LIVE_STATUSES},${UPCOMING_STATUSES},${FINISHED_STATUSES}`;
+export const LIVE_STATUSES = "1H-2H-ET-BT-PT";
+export const UPCOMING_STATUSES = "NS-TBD-PST-ABD-CANC";
+export const FINISHED_STATUSES = "FT-AET-PEN";
+export const ALL_MATCH_STATUSES = `${LIVE_STATUSES}-${UPCOMING_STATUSES}-${FINISHED_STATUSES}`;
 
 export const KNOCKOUT_STAGES = [
-  "LAST_16",
+  "ROUND_OF_32",
   "ROUND_OF_16",
   "QUARTER_FINALS",
   "SEMI_FINALS",
@@ -24,8 +24,8 @@ export const KNOCKOUT_STAGES = [
 export type KnockoutStage = (typeof KNOCKOUT_STAGES)[number];
 
 export const KNOCKOUT_STAGE_ORDER: KnockoutStage[] = [
+  "ROUND_OF_32",
   "ROUND_OF_16",
-  "LAST_16",
   "QUARTER_FINALS",
   "SEMI_FINALS",
   "THIRD_PLACE",
@@ -47,4 +47,19 @@ export function isLiveStatus(status: string) {
 
 export function isKnockoutStage(stage: string) {
   return (KNOCKOUT_STAGES as readonly string[]).includes(stage);
+}
+
+export function formatTeamPlaceholder(name: string) {
+  if (!name) return name;
+  
+  const match1 = name.match(/^1([A-Z])$/i);
+  if (match1) return `Winner Group ${match1[1].toUpperCase()}`;
+  
+  const match2 = name.match(/^2([A-Z])$/i);
+  if (match2) return `Runner-up Group ${match2[1].toUpperCase()}`;
+
+  const match3 = name.match(/^3([A-Z/]+)$/i);
+  if (match3) return `3rd Place Group ${match3[1].toUpperCase()}`;
+
+  return name;
 }

@@ -16,10 +16,10 @@ export function BottomNav() {
   const visibleItems = items.filter(item => ENABLE_KNOCKOUT || item.label !== "Knockout");
 
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-50">
-      <div className="mx-auto max-w-[480px] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <nav className="fixed bottom-0 inset-x-0 z-50 bg-background/85 dark:bg-[#111111]/85 backdrop-blur-md border-t border-border-subtle">
+      <div className="mx-auto max-w-[480px] pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <div
-          className="grid rounded-2xl border border-border px-2 py-2 bg-[#F2F2F7] dark:bg-[#1C1C1E]"
+          className="grid px-2 pt-2 pb-1"
           style={{
             gridTemplateColumns: `repeat(${visibleItems.length}, minmax(0, 1fr))`,
           }}
@@ -27,17 +27,17 @@ export function BottomNav() {
           {visibleItems.map(({ to, label, icon: Icon }) => {
             const active = to === "/" ? pathname === "/" : pathname.startsWith(to);
             const content = (
-              <div className="flex flex-col items-center gap-1 py-1">
+              <div className="flex flex-col items-center gap-0.5 py-0.5">
                 <Icon
                   className={cn(
-                    "h-5 w-5 transition-colors",
+                    "h-[22px] w-[22px] transition-colors",
                     active ? "text-foreground" : "text-muted-foreground",
                   )}
                   strokeWidth={active ? 2.4 : 1.8}
                 />
                 <span
                   className={cn(
-                    "text-xs font-medium tracking-wide",
+                    "text-[10px] font-medium tracking-wide",
                     active ? "text-foreground" : "text-muted-foreground",
                   )}
                 >

@@ -1,9 +1,10 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { ChevronLeft, Newspaper } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { getLiveNews } from "@/lib/news-service";
+import { getNewsArticle } from "@/lib/news-service";
 import { ErrorBlock } from "@/components/PageShell";
-import { ArticleImage } from "./news";
+import { ArticleImage, decodeHTMLEntities } from "./news";
+import { formatDistanceToNow } from "date-fns";
 
 export const Route = createFileRoute("/news_/$articleId")({
   component: ArticlePage,
@@ -14,20 +15,9 @@ function ArticlePage() {
   const router = useRouter();
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["live-news"],
-    queryFn: () => getLiveNews(),
+    queryKey: ["news-article", articleId],
+    queryFn: () => getNewsArticle({ data: { articleId } }),
     staleTime: 5 * 60 * 1000,
-    select: (articles) => {
-      const article = articles.find((a) => a.id === articleId);
-      if (!article) return null;
-      
-      const otherArticles = articles.filter((a) => a.id !== articleId);
-      const differentSource = otherArticles.filter(a => a.source !== article.source);
-      const sameSource = otherArticles.filter(a => a.source === article.source);
-      const relatedArticles = [...differentSource, ...sameSource].slice(0, 4);
-      
-      return { article, relatedArticles };
-    }
   });
 
   if (isLoading) {
@@ -65,20 +55,20 @@ function ArticlePage() {
       <article className="mx-auto max-w-[640px] px-5 pt-6">
         {/* 1. Headline */}
         <h1 className="text-[28px] md:text-[34px] font-bold text-foreground leading-[1.2] mb-5 tracking-tight">
-          {article.headline}
+          {decodeHTMLEntities(article.headline)}
         </h1>
 
         {/* 2. Source + Time */}
         <div className="flex items-center gap-2 mb-8">
           <span className="text-[13px] font-bold text-foreground/90 tracking-wide">{article.source}</span>
           <span className="text-border">•</span>
-          <span className="text-[13px] font-medium text-muted-foreground">{article.time}</span>
+          <span className="text-[13px] font-medium text-muted-foreground">{formatDistanceToNow(article.pubDateUnix, { addSuffix: true })}</span>
         </div>
 
         {/* 3. Summary (First Paragraph) */}
         {hasContent && paragraphs.length > 0 && (
           <p className="text-[18px] md:text-[20px] text-foreground/90 font-medium leading-relaxed mb-8">
-            {paragraphs[0]}
+            {decodeHTMLEntities(paragraphs[0])}
           </p>
         )}
 
@@ -98,7 +88,7 @@ function ArticlePage() {
         {hasContent && paragraphs.length > 1 ? (
           <div className="space-y-6 text-[17px] md:text-[18px] leading-[1.7] text-muted-foreground mb-12">
             {paragraphs.slice(1).map((para, i) => (
-              <p key={i}>{para}</p>
+              <p key={i}>{decodeHTMLEntities(para)}</p>
             ))}
           </div>
         ) : (
@@ -153,13 +143,13 @@ function ArticlePage() {
 
                     <div className="flex flex-col justify-center py-1 flex-1 pr-2">
                       <h3 className="text-[15px] font-bold text-foreground/90 line-clamp-3 leading-snug mb-3 group-hover:text-foreground transition-colors">
-                        {rel.headline}
+                        {decodeHTMLEntities(rel.headline)}
                       </h3>
 
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] font-bold text-foreground/70">{rel.source}</span>
                         <span className="h-1 w-1 rounded-full bg-border" />
-                        <span className="text-[11px] font-medium text-muted-foreground">{rel.time}</span>
+                        <span className="text-[11px] font-medium text-muted-foreground">{formatDistanceToNow(rel.pubDateUnix, { addSuffix: true })}</span>
                       </div>
                     </div>
                   </article>

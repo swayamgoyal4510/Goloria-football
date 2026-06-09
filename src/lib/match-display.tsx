@@ -13,7 +13,7 @@ export function formatKickoff(utc: string) {
   });
 }
 
-function formatKickoffShort(utc: string) {
+export function formatKickoffShort(utc: string) {
   const d = new Date(utc);
   return d.toLocaleString(undefined, {
     month: "short",
