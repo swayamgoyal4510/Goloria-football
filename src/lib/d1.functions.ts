@@ -10,7 +10,7 @@
  * API-Football remains available for live WC 2026 data when LIVE_MODE is enabled.
  */
 
-import { queryAll, queryOne } from "./db";
+import { queryAll, queryOne, execute } from "./db";
 import type {
   MatchRow,
   TeamRow,
@@ -431,4 +431,48 @@ export async function getCompetitionTeamsFromD1(opts: {
  */
 export function resetD1Cache() {
   teamCache = null;
+}
+
+/**
+ * Upsert a match into D1 to persist live/finished scores.
+ * Uses ON CONFLICT DO UPDATE to preserve existing match metadata (city, attendance, etc.)
+ */
+export async function upsertMatch(match: ApiMatch): Promise<void> {
+  let winner: string | null = null;
+  if (match.score.winner === "HOME_TEAM") winner = "HOME";
+  else if (match.score.winner === "AWAY_TEAM") winner = "AWAY";
+  else if (match.score.winner === "DRAW") winner = "DRAW";
+
+  let status = "SCHEDULED";
+  if (/FT|AET|PEN/i.test(match.status)) status = "FINISHED";
+  else if (/1H|2H|HT|ET|BT|PT/i.test(match.status)) status = "LIVE";
+
+  // Use UPSERT to preserve the existing row details (city, attendance, created_at)
+  await execute(
+    `INSERT INTO matches (
+      id, season_id, stage, group_id, home_team_id, away_team_id, 
+      home_score, away_score, winner, status, utc_date, venue
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      home_score = excluded.home_score,
+      away_score = excluded.away_score,
+      winner = excluded.winner,
+      status = excluded.status,
+      utc_date = excluded.utc_date,
+      venue = excluded.venue`,
+    [
+      String(match.id),
+      "wc-2026", // Default to 2026 season for upserts
+      match.stage,
+      match.group ?? null,
+      String(match.homeTeam.id),
+      String(match.awayTeam.id),
+      match.score.fullTime.home,
+      match.score.fullTime.away,
+      winner,
+      status,
+      match.utcDate,
+      match.venue ?? null
+    ]
+  );
 }

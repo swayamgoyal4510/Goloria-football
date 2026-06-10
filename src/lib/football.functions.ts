@@ -211,21 +211,12 @@ export const getUpcomingMatches = createServerFn({ method: "GET" })
     seasonId: d.seasonId,
   }))
   .handler(async ({ data }) => {
-    if (!LIVE_MODE) {
-      // In archive mode there are no upcoming matches — return empty.
-      // This prevents the UI from erroring and shows the "no fixtures" message.
-      return { matches: [] as ApiMatch[] };
-    }
-
-    const api = await getApiFootball();
-    const apiState = api.createApiState();
-    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
-      apiState,
-      `/fixtures?${api.wcQuery({ status: UPCOMING_STATUSES }, apiState)}`,
-      180_000,
-    );
-    const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
-    return { matches };
+    // Read the stable historical baseline data from D1 first.
+    const d1Data = await getMatchesFromD1({ seasonId: data.seasonId, limit: 1000 });
+    const upcoming = d1Data.matches.filter(m => /NS|TBD|PST|ABD|CANC/i.test(m.status));
+    
+    // API is completely bypassed for upcoming matches, reducing quota usage.
+    return { matches: upcoming.slice(0, data.limit) };
   });
 
 export const getLiveMatches = createServerFn({ method: "GET" })
@@ -248,6 +239,18 @@ export const getLiveMatches = createServerFn({ method: "GET" })
       60_000,
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
+
+    // Intercept and persist finished matches
+    const finishedMatches = matches.filter(m => /FT|AET|PEN/i.test(m.status));
+    if (finishedMatches.length > 0) {
+      // Import dynamically to avoid circular dependencies and execute async without blocking
+      import("./d1.functions").then(({ upsertMatch }) => {
+        for (const match of finishedMatches) {
+          upsertMatch(match).catch(err => console.error("Failed to upsert match to D1", err));
+        }
+      });
+    }
+
     return { matches };
   });
 
@@ -281,62 +284,87 @@ export const getStandings = createServerFn({ method: "GET" })
     seasonId: d.seasonId,
   }))
   .handler(async ({ data }) => {
+    // 1. Fetch stable historical baseline data from D1 first.
+    const baseline = await getStandingsFromD1({ seasonId: data.seasonId });
+
     if (!LIVE_MODE) {
-      return getStandingsFromD1({ seasonId: data.seasonId });
+      return baseline;
     }
 
+    // 2. Fetch actively running live games from API
     const api = await getApiFootball();
     const apiState = api.createApiState();
-    const rows = await api.apiFootballCached<StandingsLeagueBlock[]>(
+    const liveRows = await api.apiFootballCached<ApiFixtureResponse[]>(
       apiState,
-      `/standings?${api.wcQuery({}, apiState)}`,
-      600_000,
+      `/fixtures?${api.wcQuery({ status: LIVE_STATUSES }, apiState)}`,
+      60_000,
     );
-    const league = rows[0]?.league;
-    const rawStandings = league?.standings ?? [];
-    const flatGroups: Array<{ group: string; table: ApiStanding[] }> = [];
 
-    for (const groupRows of rawStandings) {
-      if (!groupRows || groupRows.length === 0) continue;
-      const groupName = groupRows[0].group ?? "Group";
-      const table: ApiStanding[] = groupRows.map((row) => ({
-        position: row.rank,
-        team: {
-          id: row.team.id,
-          name: row.team.name,
-          shortName: row.team.name,
-          tla: row.team.code ?? row.team.name.slice(0, 3).toUpperCase(),
-          crest: row.team.logo ?? "",
-        },
-        playedGames: row.all.played,
-        won: row.all.win,
-        draw: row.all.draw,
-        lost: row.all.lose,
-        points: row.points,
-        goalsFor: row.all.goals.for,
-        goalsAgainst: row.all.goals.against,
-        goalDifference: row.goalsDiff,
-        form: row.form,
-      }));
-      flatGroups.push({ group: groupName, table });
+    if (liveRows.length === 0) {
+      return baseline; // No live games, return stable D1 baseline
     }
 
-    const season = apiState.currentSeason;
-    const totalTable = flatGroups.flatMap((g) => g.table);
-    return {
-      competition: {
-        name: league?.name ?? "World Cup",
-        code: String(league?.id ?? WC_LEAGUE_ID),
-        emblem: league?.logo ?? "",
-      },
-      season: {
-        startDate: `${season}-01-01`,
-        endDate: `${season}-12-31`,
-        currentMatchday: 0,
-      },
-      table: totalTable,
-      groups: flatGroups.sort((a, b) => a.group.localeCompare(b.group)),
-    };
+    // 3. Dynamically calculate live points/goals and merge them cleanly into the D1 payload
+    const liveMatches = liveRows.map(mapFixtureToMatch);
+    for (const match of liveMatches) {
+      const homeScore = match.score.fullTime.home ?? 0;
+      const awayScore = match.score.fullTime.away ?? 0;
+      
+      const homeTeamTla = match.homeTeam.tla;
+      const awayTeamTla = match.awayTeam.tla;
+      
+      let homePoints = 0, homeWin = 0, homeDraw = 0, homeLoss = 0;
+      let awayPoints = 0, awayWin = 0, awayDraw = 0, awayLoss = 0;
+      
+      if (homeScore > awayScore) {
+         homePoints = 3; homeWin = 1; awayLoss = 1;
+      } else if (homeScore < awayScore) {
+         awayPoints = 3; awayWin = 1; homeLoss = 1;
+      } else {
+         homePoints = 1; awayPoints = 1; homeDraw = 1; awayDraw = 1;
+      }
+      
+      for (const entry of baseline.table) {
+        if (entry.team.tla === homeTeamTla) {
+          entry.playedGames += 1;
+          entry.won += homeWin;
+          entry.draw += homeDraw;
+          entry.lost += homeLoss;
+          entry.points += homePoints;
+          entry.goalsFor += homeScore;
+          entry.goalsAgainst += awayScore;
+          entry.goalDifference = entry.goalsFor - entry.goalsAgainst;
+        } else if (entry.team.tla === awayTeamTla) {
+          entry.playedGames += 1;
+          entry.won += awayWin;
+          entry.draw += awayDraw;
+          entry.lost += awayLoss;
+          entry.points += awayPoints;
+          entry.goalsFor += awayScore;
+          entry.goalsAgainst += homeScore;
+          entry.goalDifference = entry.goalsFor - entry.goalsAgainst;
+        }
+      }
+    }
+
+    // Re-sort groups
+    for (const group of baseline.groups) {
+      group.table.sort((a, b) => {
+         if (b.points !== a.points) return b.points - a.points;
+         if (b.goalDifference !== a.goalDifference) return b.goalDifference - a.goalDifference;
+         return b.goalsFor - a.goalsFor;
+      });
+      group.table.forEach((entry, idx) => entry.position = idx + 1);
+    }
+
+    // Re-sort total table
+    baseline.table.sort((a, b) => {
+         if (b.points !== a.points) return b.points - a.points;
+         if (b.goalDifference !== a.goalDifference) return b.goalDifference - a.goalDifference;
+         return b.goalsFor - a.goalsFor;
+    });
+
+    return baseline;
   });
 
 export const getScorers = createServerFn({ method: "GET" })
@@ -451,7 +479,7 @@ export const getCompetitionTeams = createServerFn({ method: "GET" })
         team: { id: number; name: string; code: string | null; logo: string | null };
         venue: { name: string | null } | null;
       }>
-    >(apiState, `/teams?${api.wcQuery({}, apiState)}`, 300_000);
+    >(apiState, `/teams?${api.wcQuery({}, apiState)}`, 86_400_000);
 
     const teams: ApiTeam[] = rows.map((row) => ({
       id: row.team.id,
@@ -521,12 +549,12 @@ export const getTeamProfile = createServerFn({ method: "GET" })
     const apiState = api.createApiState();
     try {
       // Find API-Football team ID
-      const teamRes = await api.apiFootballCached<Array<{ team: { id: number } }>>(apiState, `/teams?name=${encodeURIComponent(teamBase.name)}`, 300_000);
+      const teamRes = await api.apiFootballCached<Array<{ team: { id: number } }>>(apiState, `/teams?name=${encodeURIComponent(teamBase.name)}`, 86_400_000);
       const apiTeam = teamRes?.[0]?.team;
       
       if (apiTeam?.id) {
         // Fetch Coach
-        const coachRes = await api.apiFootballCached<Array<{ name: string; nationality: string; photo: string; age: number }>>(apiState, `/coachs?team=${apiTeam.id}`, 300_000);
+        const coachRes = await api.apiFootballCached<Array<{ name: string; nationality: string; photo: string; age: number }>>(apiState, `/coachs?team=${apiTeam.id}`, 86_400_000);
         if (coachRes && coachRes.length > 0) {
            const c = coachRes[0];
            profile.coach = {
@@ -538,7 +566,7 @@ export const getTeamProfile = createServerFn({ method: "GET" })
         }
 
         // Fetch Squad
-        const squadRes = await api.apiFootballCached<Array<{ players: Array<{ id: number; name: string; position: string; number: number; photo: string }> }>>(apiState, `/players/squads?team=${apiTeam.id}`, 300_000);
+        const squadRes = await api.apiFootballCached<Array<{ players: Array<{ id: number; name: string; position: string; number: number; photo: string }> }>>(apiState, `/players/squads?team=${apiTeam.id}`, 86_400_000);
         if (squadRes && squadRes.length > 0 && squadRes[0].players) {
            profile.squad = squadRes[0].players.map((p) => ({
              id: p.id,
