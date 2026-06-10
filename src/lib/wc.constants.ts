@@ -5,12 +5,11 @@ export const WC_SEASON_PREFERRED = 2026;
 /** Free API-FOOTBALL plans only include World Cup through 2022. */
 export const WC_SEASON_FALLBACK = 2022;
 
-// API-FOOTBALL fixture status short codes
-// NS/TBD: not started, 1H/2H/ET/BT/PT: live, FT/AET/PEN: finished.
-export const LIVE_STATUSES = "1H-2H-ET-BT-PT";
-export const UPCOMING_STATUSES = "NS-TBD-PST-ABD-CANC";
-export const FINISHED_STATUSES = "FT-AET-PEN";
-export const ALL_MATCH_STATUSES = `${LIVE_STATUSES}-${UPCOMING_STATUSES}-${FINISHED_STATUSES}`;
+// Football-Data.org match statuses
+export const LIVE_STATUSES = "IN_PLAY,PAUSED";
+export const UPCOMING_STATUSES = "SCHEDULED,TIMED";
+export const FINISHED_STATUSES = "FINISHED,AWARDED";
+export const ALL_MATCH_STATUSES = `${LIVE_STATUSES},${UPCOMING_STATUSES},${FINISHED_STATUSES}`;
 
 export const KNOCKOUT_STAGES = [
   "ROUND_OF_32",
@@ -42,7 +41,7 @@ export function formatGroup(group: string) {
 
 export function isLiveStatus(status: string) {
   const s = status.toUpperCase();
-  return s === "LIVE" || s === "1H" || s === "2H" || s === "ET" || s === "BT" || s === "PT";
+  return s === "IN_PLAY" || s === "PAUSED";
 }
 
 export function isKnockoutStage(stage: string) {

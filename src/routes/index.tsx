@@ -4,15 +4,13 @@ import { useQuery } from "@tanstack/react-query";
 import { ChevronRight, Trophy, Star, Medal, Zap, Radio, Users, CalendarDays, Grid, BarChart } from "lucide-react";
 import { PageShell, Flag } from "@/components/PageShell";
 import {
-  getLiveMatches,
-  getHeroMatch,
+  getHeroMatches,
   getTournamentOverview,
   type ApiMatch,
 } from "@/lib/football.functions";
-import { formatKickoff, MatchTeamsRow, MatchMetaLine } from "@/lib/match-display";
 import { LIVE_MODE, ENABLE_LIVE } from "@/lib/feature-flags";
-import { HeroMatchCard } from "@/components/HeroMatchCard";
-import { WC_2026_FIXTURES } from "@/data/wc2026-fixtures";
+import { HeroMatchCarousel } from "@/components/HeroMatchCarousel";
+
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -26,63 +24,21 @@ const FEATURED_CUPS = [
 
 function Home() {
   const seasonId = "wc-2026";
-
-  const liveFn = useServerFn(getLiveMatches);
-  const heroMatchFn = useServerFn(getHeroMatch);
+  const heroMatchFn = useServerFn(getHeroMatches);
 
   const heroQ = useQuery({
     queryKey: ["wc", "hero", seasonId],
     queryFn: () => heroMatchFn({ data: { seasonId } }),
     staleTime: 60_000,
-    // only refetch dynamically if we know it's a live match to save API hits
-    refetchInterval: (q) => (q.state.data?.type === "live" ? 60_000 : false),
-  });
-
-  const liveQ = useQuery({
-    queryKey: ["wc", "live", seasonId],
-    queryFn: () => liveFn({ data: { limit: 20, seasonId } }),
-    staleTime: 60_000,
+    // only refetch dynamically if we know any match is live to save API hits
     refetchInterval: (q) => {
-      if (!LIVE_MODE) return false;
-      const matches = q.state.data?.matches ?? [];
-      const hasLive = matches.some((m: ApiMatch) =>
-        ["1H", "2H", "HT", "LIVE"].includes(m.status)
-      );
-      return hasLive ? 30_000 : 120_000;
+      const matches = q.state.data?.matches || [];
+      const hasLive = matches.some((m: any) => m.type === "live");
+      return hasLive ? 60_000 : false;
     },
-    enabled: LIVE_MODE && ENABLE_LIVE,
   });
 
-  const live = liveQ.data?.matches ?? [];
   let heroData = heroQ.data;
-
-  // Fallback to static 2026 upcoming fixture if no live match
-  if (!heroData || heroData.type !== "live") {
-    const now = Date.now();
-    const upcomingFixture = WC_2026_FIXTURES.find(f => new Date(f.utcDate).getTime() > now);
-    
-    if (upcomingFixture) {
-      heroData = {
-        type: "upcoming",
-        match: {
-          id: upcomingFixture.matchId,
-          utcDate: upcomingFixture.utcDate,
-          status: "NS",
-          matchday: null,
-          stage: upcomingFixture.stage,
-          group: upcomingFixture.group ?? null,
-          competition: { id: 1, name: "World Cup 2026", code: "1", emblem: "" },
-          homeTeam: { id: 0, name: upcomingFixture.homeTeam, shortName: upcomingFixture.homeTeam, tla: upcomingFixture.homeTeam, crest: "" },
-          awayTeam: { id: 0, name: upcomingFixture.awayTeam, shortName: upcomingFixture.awayTeam, tla: upcomingFixture.awayTeam, crest: "" },
-          score: {
-            fullTime: { home: null, away: null },
-            winner: null,
-          },
-          venue: upcomingFixture.stadium,
-        } as ApiMatch,
-      };
-    }
-  }
 
   return (
     <PageShell>
@@ -101,7 +57,7 @@ function Home() {
             <Zap className="w-4 h-4 text-primary" /> Match Center
           </h2>
         </div>
-        <HeroMatchCard match={heroData?.match ?? null} type={heroData?.type ?? null} isLoading={heroQ.isLoading} />
+        <HeroMatchCarousel matches={heroData?.matches} isLoading={heroQ.isLoading} />
       </div>
 
       {/* 3. QUICK ACCESS (Replaced exact requested items) */}
@@ -170,41 +126,7 @@ function Home() {
         </div>
       </section>
 
-      {/* LIVE SECTION */}
-      {ENABLE_LIVE && (
-        <section className="mb-4">
-          <h2 className="mb-4 flex items-center gap-2 text-[15px] font-bold text-red-400">
-            <Radio className="h-4 w-4" /> Live Now
-          </h2>
-          {live.length > 0 ? (
-            <div className="flex flex-col gap-3">
-              {live.map((m) => (
-                <Link
-                  key={m.id}
-                  to="/match/$matchId"
-                  params={{ matchId: String(m.id) }}
-                  preload="intent"
-                  className="flex flex-col gap-3 rounded-2xl bg-[var(--card)] px-4 py-4 border border-border-subtle"
-                >
-                  <MatchTeamsRow m={m} />
-                  <div className="flex items-center justify-between text-xs text-muted-foreground border-t border-border pt-3">
-                    <span>{formatKickoff(m.utcDate)}</span>
-                    <MatchMetaLine m={m} />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <div className="flex flex-col items-center justify-center p-8 text-center rounded-2xl bg-[var(--card)] border border-border-subtle glass-card">
-              <div className="w-12 h-12 rounded-full bg-foreground/5 flex items-center justify-center mb-3">
-                <Radio className="w-6 h-6 text-muted-foreground" />
-              </div>
-              <h3 className="text-sm font-bold text-foreground mb-1">No Live Matches</h3>
-              <p className="text-xs text-muted-foreground max-w-[200px]">No matches are currently live. Check the schedule for upcoming fixtures!</p>
-            </div>
-          )}
-        </section>
-      )}
+
     </PageShell>
   );
 }

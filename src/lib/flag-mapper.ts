@@ -30,14 +30,56 @@ export const TLA_TO_ISO: Record<string, string> = {
   "BOT": "bw", "LES": "ls", "SWZ": "sz", "MWI": "mw", "KOS": "xk"
 };
 
-export function getFlagUrl(tla: string): string | null {
-  const iso = TLA_TO_ISO[tla?.toUpperCase()];
+export const EXPLICIT_MAPPINGS: Record<string, string> = {
+  "CURACAO": "cw",
+  "CURAÇAO": "cw",
+  "CUR": "cw",
+  "HAITI": "ht",
+  "HAI": "ht",
+  "WEST GERMANY": "de",
+  "SOVIET UNION": "ru",
+  "YUGOSLAVIA": "rs",
+  "CZECHOSLOVAKIA": "cz",
+};
+
+export function getIsoCode(input: string): string | null {
+  if (!input) return null;
+  const normalized = input.toUpperCase().trim();
+  
+  // 1. Explicit Mapping
+  if (EXPLICIT_MAPPINGS[normalized]) {
+    return EXPLICIT_MAPPINGS[normalized];
+  }
+  
+  // 2. ISO / TLA Lookup
+  if (TLA_TO_ISO[normalized]) {
+    return TLA_TO_ISO[normalized];
+  }
+  
+  // 3. 3-letter slice lookup
+  const sliced = normalized.slice(0, 3);
+  if (TLA_TO_ISO[sliced]) {
+    return TLA_TO_ISO[sliced];
+  }
+  
+  // 4. Fallback: try by country name
+  const byName = getCountryCodeByName(input);
+  if (byName && byName !== "UNK" && TLA_TO_ISO[byName]) {
+    return TLA_TO_ISO[byName];
+  }
+
+  return null;
+}
+
+export function getFlagUrl(input: string): string | null {
+  const iso = getIsoCode(input);
   if (!iso) return null;
   return `/images/flags/${iso}.svg`;
 }
 
 export function getCountryCodeByName(countryName: string): string {
-  if (countryName === "West Germany") return "GER";
-  if (countryName === "Soviet Union") return "RUS";
-  return NATIONAL_TEAMS.find(t => t.name === countryName)?.code || "UNK";
+  const upper = countryName.toUpperCase();
+  if (upper === "WEST GERMANY") return "GER";
+  if (upper === "SOVIET UNION") return "RUS";
+  return NATIONAL_TEAMS.find(t => t.name.toUpperCase() === upper)?.code || "UNK";
 }

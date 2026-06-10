@@ -4,7 +4,7 @@ import { useSearch, useNavigate, useRouter } from "@tanstack/react-router";
 import { Drawer } from "vaul";
 import { ChevronDown, CalendarDays, ChevronLeft } from "lucide-react";
 
-import { getFlagUrl } from "@/lib/flag-mapper";
+import { getFlagUrl, getIsoCode } from "@/lib/flag-mapper";
 
 export function SeasonSelector() {
   const search = useSearch({ strict: false });
@@ -147,21 +147,28 @@ export const Flag = memo(function Flag({
   crest?: string;
   className?: string;
 }) {
-  const [error, setError] = useState(false);
-  const label = (code || "?").slice(0, 3).toUpperCase();
-  const flagUrl = getFlagUrl(label);
+  const [errorLevel, setErrorLevel] = useState(0);
 
-  if (flagUrl && !error) {
+  // 1. Resolve ISO code robustly (Explicit Map -> ISO Table -> Slice)
+  const iso = getIsoCode(code);
+  const label = (code || "?").slice(0, 3).toUpperCase();
+
+  // 2. Build prioritized fallback list
+  const localUrl = iso ? `/images/flags/${iso}.svg` : null;
+  const cdnUrl = iso ? `https://flagcdn.com/${iso}.svg` : null;
+  
+  const sources = [localUrl, cdnUrl, _crest].filter(Boolean) as string[];
+  const currentSrc = errorLevel < sources.length ? sources[errorLevel] : null;
+
+  if (currentSrc) {
     return (
       <img
-        src={flagUrl}
+        src={currentSrc}
         alt={label}
         className={"h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-border-subtle " + className}
         loading="lazy"
         decoding="async"
-        onError={() => {
-           setError(true);
-        }}
+        onError={() => setErrorLevel((prev) => prev + 1)}
       />
     );
   }

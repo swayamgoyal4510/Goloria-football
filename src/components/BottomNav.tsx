@@ -30,7 +30,7 @@ export function BottomNav() {
               <div className="flex flex-col items-center gap-0.5 py-0.5">
                 <Icon
                   className={cn(
-                    "h-[22px] w-[22px] transition-colors",
+                    "h-[17px] w-[17px] transition-colors",
                     active ? "text-foreground" : "text-muted-foreground",
                   )}
                   strokeWidth={active ? 2.4 : 1.8}

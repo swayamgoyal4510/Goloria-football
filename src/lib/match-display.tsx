@@ -5,6 +5,7 @@ import { formatGroup, formatStage, isLiveStatus } from "@/lib/wc.constants";
 export function formatKickoff(utc: string) {
   const d = new Date(utc);
   return d.toLocaleString(undefined, {
+    timeZone: 'UTC',
     weekday: "short",
     day: "numeric",
     month: "short",
@@ -16,6 +17,7 @@ export function formatKickoff(utc: string) {
 export function formatKickoffShort(utc: string) {
   const d = new Date(utc);
   return d.toLocaleString(undefined, {
+    timeZone: 'UTC',
     month: "short",
     day: "numeric",
     hour: "2-digit",

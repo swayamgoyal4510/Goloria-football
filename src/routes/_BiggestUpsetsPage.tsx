@@ -1,5 +1,4 @@
-import { PageShell, PageHeader } from "@/components/PageShell";
-import { getFlagUrl } from "@/lib/flag-mapper";
+import { PageShell, PageHeader, Flag } from "@/components/PageShell";
 
 const UPSETS = [
   {
@@ -92,16 +91,10 @@ export default function BiggestUpsetsPage() {
                   
                   {/* Col 2: Flag 1 */}
                   <div className="flex items-center justify-center">
-                    {getFlagUrl(upset.tla1) ? (
-                      <img 
-                        src={getFlagUrl(upset.tla1)!} 
-                        alt={`${upset.team1} flag`} 
-                        className="w-6 h-4 sm:w-8 sm:h-5 object-cover rounded-[2px] shadow-sm bg-zinc-800"
-                        onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                      />
-                    ) : (
-                      <div className="w-6 h-4 sm:w-8 sm:h-5"></div>
-                    )}
+                    <Flag 
+                      code={upset.tla1}
+                      className="!w-6 !h-4 sm:!w-8 sm:!h-5 !rounded-[2px] shadow-sm"
+                    />
                   </div>
                   
                   {/* Col 3: Score */}
@@ -113,16 +106,10 @@ export default function BiggestUpsetsPage() {
                   
                   {/* Col 4: Flag 2 */}
                   <div className="flex items-center justify-center">
-                    {getFlagUrl(upset.tla2) ? (
-                      <img 
-                        src={getFlagUrl(upset.tla2)!} 
-                        alt={`${upset.team2} flag`} 
-                        className="w-6 h-4 sm:w-8 sm:h-5 object-cover rounded-[2px] shadow-sm bg-zinc-800"
-                        onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                      />
-                    ) : (
-                      <div className="w-6 h-4 sm:w-8 sm:h-5"></div>
-                    )}
+                    <Flag 
+                      code={upset.tla2}
+                      className="!w-6 !h-4 sm:!w-8 sm:!h-5 !rounded-[2px] shadow-sm"
+                    />
                   </div>
                   
                   {/* Col 5: Team 2 */}

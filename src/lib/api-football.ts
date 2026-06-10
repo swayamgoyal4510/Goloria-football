@@ -2,15 +2,17 @@
 import { env as cfEnv } from "cloudflare:workers";
 import { WC_SEASON_FALLBACK, WC_SEASON_PREFERRED } from "./wc.constants";
 
-const BASE = "https://v3.football.api-sports.io";
+const BASE = "https://api.football-data.org/v4";
 const REQUEST_TIMEOUT_MS = 8_000;
 
 /** Dev-only fallback when KV binding is unavailable (e.g. misconfigured wrangler). */
 const memoryCache = new Map<string, { expiresAt: number; value: unknown }>();
 
 type ApiSportsEnvelope<T> = {
-  errors?: Record<string, string>;
-  response: T;
+  errorCode?: number;
+  message?: string;
+  matches?: T;
+  response?: T;
 };
 
 function getKv(): KVNamespace | null {
@@ -44,72 +46,43 @@ function isSeasonPlanError(message: string) {
 
 
 
-/** Append league + season for World Cup requests. */
+/** Append season for World Cup requests. */
 export function wcQuery(params: Record<string, string>, state: ApiState) {
-  const qs = new URLSearchParams({ league: "1", season: String(state.currentSeason), ...params });
+  const qs = new URLSearchParams({ season: String(state.currentSeason), ...params });
   return qs.toString();
 }
 
-export async function apiFootball<T>(state: ApiState, path: string, retryCount = 0): Promise<T> {
-  const envKeysString =
-    (cfEnv as unknown as { API_FOOTBALL_KEYS?: string }).API_FOOTBALL_KEYS?.trim() ??
-    process.env.API_FOOTBALL_KEYS?.trim();
-    
-  const fallbackKeyString =
-    (cfEnv as unknown as { API_FOOTBALL_KEY?: string }).API_FOOTBALL_KEY?.trim() ??
-    process.env.API_FOOTBALL_KEY?.trim();
-
-  const keyString = envKeysString || fallbackKeyString;
+export async function apiFootball<T>(state: ApiState, path: string): Promise<T> {
+  const keyString =
+    (cfEnv as unknown as { FOOTBALL_DATA_API_KEY?: string }).FOOTBALL_DATA_API_KEY?.trim() ??
+    process.env.FOOTBALL_DATA_API_KEY?.trim();
 
   if (!keyString || keyString === "YOUR_API_KEY_HERE") {
     throw new Error(
-      "API_FOOTBALL_KEY(S) is not configured. In `.dev.vars` set API_FOOTBALL_KEYS=key1,key2 and restart `npm run dev`.",
+      "FOOTBALL_DATA_API_KEY is not configured. In `.env` set FOOTBALL_DATA_API_KEY=key and restart `npm run dev`.",
     );
   }
 
-  const keys = keyString.split(",").map((k) => k.trim()).filter(Boolean);
-  if (keys.length === 0) {
-    throw new Error("API_FOOTBALL_KEY(S) is empty.");
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  
+  const res = await fetch(`${BASE}${path}`, {
+    headers: { "X-Auth-Token": keyString },
+    signal: controller.signal,
+  }).finally(() => clearTimeout(timeout));
+
+  if (!res.ok) {
+    const errorBody = await res.text().catch(() => "");
+    throw new Error(`FOOTBALL-DATA.ORG HTTP ${res.status}: ${errorBody}`);
   }
 
-  // Randomly select one key
-  const key = keys[Math.floor(Math.random() * keys.length)];
+  const body = (await res.json()) as ApiSportsEnvelope<T>;
 
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-    const res = await fetch(`${BASE}${path}`, {
-      headers: { "x-apisports-key": key },
-      signal: controller.signal,
-    }).finally(() => clearTimeout(timeout));
-
-    if (res.status === 429 || res.status >= 500) {
-      throw new Error(`API-FOOTBALL HTTP ${res.status}`);
-    }
-
-    const body = (await res.json()) as ApiSportsEnvelope<T>;
-
-    const hasRequestsError = body.errors && body.errors.requests;
-    if (hasRequestsError) {
-      throw new Error(`API-FOOTBALL rate limit: ${JSON.stringify(body.errors.requests)}`);
-    }
-
-    if (!res.ok) {
-      throw new Error(`API-FOOTBALL HTTP ${res.status}: ${JSON.stringify(body.errors ?? body)}`);
-    }
-
-    if (body.errors && Object.keys(body.errors).length > 0) {
-      throw new Error(`API-FOOTBALL: ${JSON.stringify(body.errors)}`);
-    }
-
-    return body.response;
-  } catch (err) {
-    if (retryCount < 1) {
-      console.warn(`[API-Football] Request failed (try ${retryCount + 1}). Retrying with a different key... Error: ${err instanceof Error ? err.message : String(err)}`);
-      return apiFootball<T>(state, path, retryCount + 1);
-    }
-    throw err;
+  if (body.errorCode || body.message) {
+    throw new Error(`FOOTBALL-DATA.ORG Error ${body.errorCode}: ${body.message}`);
   }
+
+  return (body.matches || body.standings || body.scorers || body.teams || body) as T;
 }
 
 type CachePayload<T> = { value: T; expiresAt: number; __isStalePayload: true };

@@ -65,12 +65,14 @@ export function HeroMatchCard({ match, type, isLoading }: HeroMatchCardProps) {
   const timeFormatter = new Intl.DateTimeFormat(undefined, {
     hour: "numeric",
     minute: "2-digit",
+    timeZone: "UTC"
   });
   
   const dateFormatter = new Intl.DateTimeFormat(undefined, {
     weekday: "short",
     month: "short",
     day: "numeric",
+    timeZone: "UTC"
   });
 
 
@@ -91,7 +93,7 @@ export function HeroMatchCard({ match, type, isLoading }: HeroMatchCardProps) {
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
-              {match.competition.name}
+              {match.competition?.name || "FIFA World Cup"}
             </span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
             <span className="text-[11px] font-bold text-primary uppercase tracking-widest">
@@ -112,42 +114,41 @@ export function HeroMatchCard({ match, type, isLoading }: HeroMatchCardProps) {
           {/* Home Team */}
           <div className="flex flex-col items-center gap-2 flex-1 w-0">
             <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-white/10 shadow-lg bg-[#222]">
-              <Flag code={match.homeTeam.tla} crest={match.homeTeam.crest} className="w-full h-full object-cover" />
+              <Flag code={match.homeTeam?.tla || ""} crest={match.homeTeam?.crest || ""} className="w-full h-full object-cover" />
             </div>
             <div className="text-center w-full px-1">
-              <h3 className="text-sm font-bold text-white truncate w-full" title={match.homeTeam.name}>
-                {match.homeTeam.shortName || match.homeTeam.name}
+              <h3 className="text-sm font-bold text-white truncate w-full" title={match.homeTeam?.name || "TBD"}>
+                {match.homeTeam?.shortName || match.homeTeam?.name || "TBD"}
               </h3>
             </div>
           </div>
 
-          {/* Score / VS */}
-          <div className="flex flex-col items-center justify-center px-2 shrink-0 min-w-[120px]">
-            {isUpcoming ? (
-              <div className="flex flex-col items-center justify-center gap-1.5">
-                <div className="text-2xl font-black text-white/30 tracking-wider">VS</div>
-                {countdown && (
-                  <div className="text-[11px] font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2.5 py-0.5 rounded-full whitespace-nowrap">
-                    {countdown}
+          {/* Center VS & Score */}
+          <div className="flex flex-col items-center justify-center shrink-0 min-w-[100px] px-2 relative z-10">
+            {isLive ? (
+              <div className="flex flex-col items-center gap-1">
+                <div className="flex items-center gap-3">
+                  <span className={`font-black text-white leading-none tracking-tighter ${isLive ? 'text-[56px] drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]' : 'text-[40px]'}`}>
+                    {match.score?.fullTime?.home ?? 0}
+                  </span>
+                  <span className="text-lg font-bold text-white/30 mb-2">-</span>
+                  <span className={`font-black text-white leading-none tracking-tighter ${isLive ? 'text-[56px] drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]' : 'text-[40px]'}`}>
+                    {match.score?.fullTime?.away ?? 0}
+                  </span>
+                </div>
+                {isLive && (
+                  <div className="animate-pulse flex items-center justify-center gap-1.5 bg-red-500/20 backdrop-blur-md px-3 py-1 rounded-full border border-red-500/30">
+                    <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></div>
+                    <span className="text-[11px] font-bold text-red-400">{match.status}</span>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="flex flex-col items-center gap-1">
-                <div className="flex items-center gap-3">
-                  <span className={`font-black text-white leading-none tracking-tighter ${isLive ? 'text-[56px] drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]' : 'text-[40px]'}`}>
-                    {match.score.fullTime.home ?? 0}
-                  </span>
-                  <span className="text-lg font-bold text-white/30 mb-2">-</span>
-                  <span className={`font-black text-white leading-none tracking-tighter ${isLive ? 'text-[56px] drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]' : 'text-[40px]'}`}>
-                    {match.score.fullTime.away ?? 0}
-                  </span>
-                </div>
-                {isLive && (
-                  <div className="flex items-center gap-1.5 bg-red-500/10 border border-red-500/20 px-2.5 py-0.5 rounded-full -mt-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-                    <span className="text-[11px] font-bold text-red-500 tracking-wider">LIVE</span>
-                    <span className="text-[11px] font-bold text-red-400">{match.status}</span>
+              <div className="flex flex-col items-center gap-2">
+                <div className="text-xl font-black text-white/50 tracking-widest bg-black/20 px-4 py-2 rounded-xl backdrop-blur-sm border border-white/5">VS</div>
+                {isUpcoming && countdown && (
+                  <div className="text-[10px] font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-full whitespace-nowrap">
+                    {countdown}
                   </div>
                 )}
               </div>
@@ -157,11 +158,11 @@ export function HeroMatchCard({ match, type, isLoading }: HeroMatchCardProps) {
           {/* Away Team */}
           <div className="flex flex-col items-center gap-2 flex-1 w-0">
             <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-white/10 shadow-lg bg-[#222]">
-              <Flag code={match.awayTeam.tla} crest={match.awayTeam.crest} className="w-full h-full object-cover" />
+              <Flag code={match.awayTeam?.tla || ""} crest={match.awayTeam?.crest || ""} className="w-full h-full object-cover" />
             </div>
             <div className="text-center w-full px-1">
-              <h3 className="text-sm font-bold text-white truncate w-full" title={match.awayTeam.name}>
-                {match.awayTeam.shortName || match.awayTeam.name}
+              <h3 className="text-sm font-bold text-white truncate w-full" title={match.awayTeam?.name || "TBD"}>
+                {match.awayTeam?.shortName || match.awayTeam?.name || "TBD"}
               </h3>
             </div>
           </div>

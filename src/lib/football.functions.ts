@@ -42,19 +42,19 @@ function sortByKickoff(matches: ApiMatch[]) {
 // ---------- Types (subset) ----------
 export type ApiMatch = {
   id: number;
-  utcDate: string;
   status: string;
-  matchday: number | null;
-  stage: string;
-  group: string | null;
-  competition: { id: number; name: string; code: string; emblem: string };
-  homeTeam: { id: number; name: string; shortName: string; tla: string; crest: string };
-  awayTeam: { id: number; name: string; shortName: string; tla: string; crest: string };
-  score: {
-    fullTime: { home: number | null; away: number | null };
-    winner: string | null;
+  utcDate: string;
+  matchday?: number | null;
+  stage?: string;
+  group?: string | null;
+  homeTeam: { id?: number; name: string; shortName?: string; tla?: string; crest?: string };
+  awayTeam: { id?: number; name: string; shortName?: string; tla?: string; crest?: string };
+  score?: {
+    fullTime?: { home: number | null; away: number | null };
+    winner?: string | null;
   };
-  venue?: string | null;
+  competition?: { id: number; name: string; code?: string; emblem?: string };
+  venue?: string | { name: string; city?: string } | null;
 };
 
 export type ApiStanding = {
@@ -94,22 +94,21 @@ export type ApiScorer = {
   playedMatches: number | null;
 };
 
-type ApiFixtureResponse = {
-  fixture: {
-    id: number;
-    date: string;
-    venue: { name: string | null } | null;
-    status: { short: string; long: string };
-  };
-  league: { id: number; name: string; logo: string | null; round: string; group?: string | null };
-  teams: {
-    home: { id: number; name: string; code: string | null; logo: string | null };
-    away: { id: number; name: string; code: string | null; logo: string | null };
-  };
-  goals: { home: number | null; away: number | null };
+type FootballDataMatch = {
+  id: number;
+  status: string;
+  utcDate: string;
+  matchday?: number | null;
+  stage?: string;
+  group?: string | null;
+  homeTeam: { id?: number; name: string; shortName?: string; tla?: string; crest?: string };
+  awayTeam: { id?: number; name: string; shortName?: string; tla?: string; crest?: string };
   score?: {
-    penalty?: { home: number | null; away: number | null };
+    fullTime?: { home: number | null; away: number | null };
+    winner?: string | null;
   };
+  competition?: { id: number; name: string; code?: string; emblem?: string };
+  venue?: any;
 };
 
 type StandingsLeagueBlock = {
@@ -144,7 +143,7 @@ type StandingsLeagueBlock = {
 //   • LIVE_MODE = true            → call API-Football for live WC 2026 data
 
 export const getMatches = createServerFn({ method: "GET" })
-  .inputValidator((d: { competition?: string; status?: string; limit?: number; seasonId?: string }) => ({
+  .inputValidator((d: { competition?: string; status?: string; limit?: number; seasonId?: string } = {}) => ({
     competition: d.competition,
     status: d.status ?? UPCOMING_STATUSES,
     limit: d.limit ?? 20,
@@ -157,12 +156,18 @@ export const getMatches = createServerFn({ method: "GET" })
 
     const api = await getApiFootball();
     const apiState = api.createApiState();
-    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+    
+    const queryParams: Record<string, string> = {};
+    if (data.status && data.status !== "ALL") {
+      queryParams.status = data.status;
+    }
+    
+    const rows = await api.apiFootballCached<any[]>(
       apiState,
-      `/fixtures?${api.wcQuery({ status: data.status! }, apiState)}`,
+      `/competitions/WC/matches?${api.wcQuery(queryParams, apiState)}`,
       data.status === LIVE_STATUSES ? 60_000 : 180_000,
     );
-    const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
+    const matches = sortByKickoff(rows).slice(0, data.limit);
     return { matches };
   });
 
@@ -174,24 +179,85 @@ export const getMatchDetails = createServerFn({ method: "GET" })
     }
     const api = await getApiFootball();
     const apiState = api.createApiState();
-    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(apiState, `/fixtures?id=${data.matchId}`, 60_000);
-    const match = rows[0] ? mapFixtureToMatch(rows[0]) : null;
+    const matchData = await api.apiFootballCached<FootballDataMatch>(apiState, `/matches/${data.matchId}`, 60_000);
+    const match = matchData ? mapFixtureToMatch(matchData) : null;
     return { match };
   });
 
-export const getHeroMatch = createServerFn({ method: "GET" })
+export const getHeroMatches = createServerFn({ method: "GET" })
   .inputValidator((d: { seasonId?: string }) => ({ seasonId: d.seasonId }))
   .handler(async ({ data }) => {
-    let res = await getLiveMatches({ data: { limit: 1, seasonId: data.seasonId } });
-    if (res.matches.length > 0) return { match: res.matches[0], type: "live" as const };
+    const today = new Date().toISOString().split('T')[0];
+    let targetDate = today;
     
-    res = await getUpcomingMatches({ data: { limit: 1, seasonId: data.seasonId } });
-    if (res.matches.length > 0) return { match: res.matches[0], type: "upcoming" as const };
+    // 1. Get baseline data from D1 to quickly group by date
+    const allMatches = await getMatchesFromD1({ seasonId: data.seasonId, limit: 1000 });
+    const matchesByDate = new Map<string, ApiMatch[]>();
+    for (const m of allMatches.matches) {
+       const dateStr = m.utcDate.split('T')[0];
+       if (!matchesByDate.has(dateStr)) matchesByDate.set(dateStr, []);
+       matchesByDate.get(dateStr)!.push(m);
+    }
+
+    let selectedMatches = matchesByDate.get(today) || [];
     
-    res = await getRecentMatches({ data: { limit: 1, seasonId: data.seasonId } });
-    if (res.matches.length > 0) return { match: res.matches[0], type: "recent" as const };
-    
-    return { match: null, type: null };
+    // 2. Fallback logic if nothing today
+    if (selectedMatches.length === 0) {
+      const upcomingMatches = allMatches.matches.filter(m => /SCHEDULED|TIMED|POSTPONED|CANCELED|SUSPENDED|TBD/i.test(m.status));
+      if (upcomingMatches.length > 0) {
+         upcomingMatches.sort((a, b) => new Date(a.utcDate).getTime() - new Date(b.utcDate).getTime());
+         targetDate = upcomingMatches[0].utcDate.split('T')[0];
+         selectedMatches = matchesByDate.get(targetDate) || [];
+      } else {
+         const finishedMatches = allMatches.matches.filter(m => /FINISHED|AWARDED/i.test(m.status));
+         if (finishedMatches.length > 0) {
+            finishedMatches.sort((a, b) => new Date(b.utcDate).getTime() - new Date(a.utcDate).getTime());
+            targetDate = finishedMatches[0].utcDate.split('T')[0];
+            selectedMatches = matchesByDate.get(targetDate) || [];
+         }
+      }
+    }
+
+    if (selectedMatches.length === 0) return { matches: [] };
+
+    // 3. If LIVE_MODE is true, fetch fresh data for this specific targetDate
+    if (LIVE_MODE) {
+      const api = await getApiFootball();
+      const apiState = api.createApiState();
+      try {
+        const rows = await api.apiFootballCached<any[]>(
+          apiState,
+          `/competitions/WC/matches?dateFrom=${targetDate}&dateTo=${targetDate}`,
+          60_000
+        );
+        if (rows && rows.length > 0) {
+          selectedMatches = rows;
+        }
+      } catch (e) {
+        // Silently fallback to D1 matches
+      }
+    }
+
+    // 4. Map type and Sort
+    const resultMatches = selectedMatches.map(match => {
+      let type: "live" | "upcoming" | "recent" = "upcoming";
+      if (["IN_PLAY", "PAUSED"].includes(match.status)) {
+         type = "live";
+      } else if (["FINISHED", "AWARDED"].includes(match.status)) {
+         type = "recent";
+      }
+      return { match, type };
+    });
+
+    resultMatches.sort((a, b) => {
+      const typeRank = { live: 0, upcoming: 1, recent: 2 };
+      if (typeRank[a.type] !== typeRank[b.type]) {
+        return typeRank[a.type] - typeRank[b.type];
+      }
+      return new Date(a.match.utcDate).getTime() - new Date(b.match.utcDate).getTime();
+    });
+
+    return { matches: resultMatches };
   });
 
 export const getTournamentOverview = createServerFn({ method: "GET" })
@@ -213,7 +279,7 @@ export const getUpcomingMatches = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     // Read the stable historical baseline data from D1 first.
     const d1Data = await getMatchesFromD1({ seasonId: data.seasonId, limit: 1000 });
-    const upcoming = d1Data.matches.filter(m => /NS|TBD|PST|ABD|CANC/i.test(m.status));
+    const upcoming = d1Data.matches.filter(m => /SCHEDULED|TIMED|POSTPONED|CANCELED|SUSPENDED|TBD/i.test(m.status));
     
     // API is completely bypassed for upcoming matches, reducing quota usage.
     return { matches: upcoming.slice(0, data.limit) };
@@ -233,15 +299,15 @@ export const getLiveMatches = createServerFn({ method: "GET" })
 
     const api = await getApiFootball();
     const apiState = api.createApiState();
-    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+    const rows = await api.apiFootballCached<any[]>(
       apiState,
-      `/fixtures?${api.wcQuery({ status: LIVE_STATUSES }, apiState)}`,
+      `/competitions/WC/matches?status=${LIVE_STATUSES}`,
       60_000,
     );
-    const matches = sortByKickoff(rows.map(mapFixtureToMatch)).slice(0, data.limit);
+    const matches = sortByKickoff(rows).slice(0, data.limit);
 
     // Intercept and persist finished matches
-    const finishedMatches = matches.filter(m => /FT|AET|PEN/i.test(m.status));
+    const finishedMatches = matches.filter(m => /FINISHED|AWARDED/i.test(m.status));
     if (finishedMatches.length > 0) {
       // Import dynamically to avoid circular dependencies and execute async without blocking
       import("./d1.functions").then(({ upsertMatch }) => {
@@ -267,19 +333,19 @@ export const getRecentMatches = createServerFn({ method: "GET" })
 
     const api = await getApiFootball();
     const apiState = api.createApiState();
-    const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
+    const rows = await api.apiFootballCached<any[]>(
       apiState,
-      `/fixtures?${api.wcQuery({ status: FINISHED_STATUSES }, apiState)}`,
+      `/competitions/WC/matches?status=${FINISHED_STATUSES}`,
       3_600_000,
     );
-    const matches = sortByKickoff(rows.map(mapFixtureToMatch))
+    const matches = sortByKickoff(rows)
       .reverse()
       .slice(0, data.limit);
     return { matches };
   });
 
 export const getStandings = createServerFn({ method: "GET" })
-  .inputValidator((d: { competition?: string; seasonId?: string }) => ({
+  .inputValidator((d: { competition?: string; seasonId?: string } = {}) => ({
     competition: d.competition,
     seasonId: d.seasonId,
   }))
@@ -291,79 +357,54 @@ export const getStandings = createServerFn({ method: "GET" })
       return baseline;
     }
 
-    // 2. Fetch actively running live games from API
     const api = await getApiFootball();
     const apiState = api.createApiState();
-    const liveRows = await api.apiFootballCached<ApiFixtureResponse[]>(
-      apiState,
-      `/fixtures?${api.wcQuery({ status: LIVE_STATUSES }, apiState)}`,
-      60_000,
-    );
+    
+    try {
+      const rawStandings = await api.apiFootballCached<any[]>(
+        apiState,
+        `/competitions/WC/standings`,
+        60_000,
+      );
 
-    if (liveRows.length === 0) {
-      return baseline; // No live games, return stable D1 baseline
-    }
-
-    // 3. Dynamically calculate live points/goals and merge them cleanly into the D1 payload
-    const liveMatches = liveRows.map(mapFixtureToMatch);
-    for (const match of liveMatches) {
-      const homeScore = match.score.fullTime.home ?? 0;
-      const awayScore = match.score.fullTime.away ?? 0;
+      const flatGroups: Array<{ group: string; table: ApiStanding[] }> = [];
       
-      const homeTeamTla = match.homeTeam.tla;
-      const awayTeamTla = match.awayTeam.tla;
-      
-      let homePoints = 0, homeWin = 0, homeDraw = 0, homeLoss = 0;
-      let awayPoints = 0, awayWin = 0, awayDraw = 0, awayLoss = 0;
-      
-      if (homeScore > awayScore) {
-         homePoints = 3; homeWin = 1; awayLoss = 1;
-      } else if (homeScore < awayScore) {
-         awayPoints = 3; awayWin = 1; homeLoss = 1;
-      } else {
-         homePoints = 1; awayPoints = 1; homeDraw = 1; awayDraw = 1;
+      for (const groupRows of rawStandings) {
+        if (groupRows.type !== "TOTAL") continue;
+        const groupName = groupRows.group || "GROUP_A";
+        const table: ApiStanding[] = groupRows.table.map((row: any) => ({
+          position: row.position,
+          team: {
+            id: row.team.id,
+            name: row.team.name,
+            shortName: row.team.shortName || row.team.name,
+            tla: row.team.tla || row.team.name.substring(0, 3).toUpperCase(),
+            crest: row.team.crest || "",
+          },
+          playedGames: row.playedGames,
+          won: row.won,
+          draw: row.draw,
+          lost: row.lost,
+          points: row.points,
+          goalsFor: row.goalsFor,
+          goalsAgainst: row.goalsAgainst,
+          goalDifference: row.goalDifference,
+          form: row.form,
+        }));
+        flatGroups.push({ group: groupName, table });
       }
-      
-      for (const entry of baseline.table) {
-        if (entry.team.tla === homeTeamTla) {
-          entry.playedGames += 1;
-          entry.won += homeWin;
-          entry.draw += homeDraw;
-          entry.lost += homeLoss;
-          entry.points += homePoints;
-          entry.goalsFor += homeScore;
-          entry.goalsAgainst += awayScore;
-          entry.goalDifference = entry.goalsFor - entry.goalsAgainst;
-        } else if (entry.team.tla === awayTeamTla) {
-          entry.playedGames += 1;
-          entry.won += awayWin;
-          entry.draw += awayDraw;
-          entry.lost += awayLoss;
-          entry.points += awayPoints;
-          entry.goalsFor += awayScore;
-          entry.goalsAgainst += homeScore;
-          entry.goalDifference = entry.goalsFor - entry.goalsAgainst;
-        }
+
+      if (flatGroups.length > 0) {
+        const totalTable = flatGroups.flatMap((g) => g.table);
+        return {
+          groups: flatGroups,
+          table: totalTable,
+        };
       }
+    } catch (err) {
+      console.error("[getStandings] Live fetch failed, falling back to D1:", err);
     }
-
-    // Re-sort groups
-    for (const group of baseline.groups) {
-      group.table.sort((a, b) => {
-         if (b.points !== a.points) return b.points - a.points;
-         if (b.goalDifference !== a.goalDifference) return b.goalDifference - a.goalDifference;
-         return b.goalsFor - a.goalsFor;
-      });
-      group.table.forEach((entry, idx) => entry.position = idx + 1);
-    }
-
-    // Re-sort total table
-    baseline.table.sort((a, b) => {
-         if (b.points !== a.points) return b.points - a.points;
-         if (b.goalDifference !== a.goalDifference) return b.goalDifference - a.goalDifference;
-         return b.goalsFor - a.goalsFor;
-    });
-
+    
     return baseline;
   });
 
@@ -380,21 +421,15 @@ export const getScorers = createServerFn({ method: "GET" })
 
     const api = await getApiFootball();
     const apiState = api.createApiState();
-    const rows = await api.apiFootballCached<
-      Array<{
-        player: { id: number; name: string; nationality: string | null };
-        statistics: Array<{
-          team: { id: number; name: string; logo: string | null };
-          goals: { total: number | null; assists: number | null };
-          games: { played: number | null };
-        }>;
-      }>
-    >(apiState, `/players/topscorers?${api.wcQuery({}, apiState)}`, 3_600_000);
+    const rows = await api.apiFootballCached<any[]>(
+      apiState,
+      `/competitions/WC/scorers?limit=${data.limit}`,
+      3_600_000,
+    );
 
     const scorers: ApiScorer[] = rows
-      .map((row) => {
-        const s = row.statistics[0];
-        if (!s) return null;
+      .map((row: any) => {
+        if (!row.player || !row.team) return null;
         return {
           player: {
             id: row.player.id,
@@ -402,14 +437,14 @@ export const getScorers = createServerFn({ method: "GET" })
             nationality: row.player.nationality,
           },
           team: {
-            id: s.team.id,
-            name: s.team.name,
-            tla: s.team.name.slice(0, 3).toUpperCase(),
-            crest: s.team.logo ?? "",
+            id: row.team.id,
+            name: row.team.name,
+            tla: row.team.tla || row.team.name.substring(0, 3).toUpperCase(),
+            crest: row.team.crest || "",
           },
-          goals: s.goals.total ?? 0,
-          assists: s.goals.assists ?? null,
-          playedMatches: s.games.played ?? null,
+          goals: row.goals ?? 0,
+          assists: row.assists ?? null,
+          playedMatches: row.playedMatches ?? null,
         };
       })
       .filter((s): s is ApiScorer => s != null)
@@ -463,7 +498,7 @@ export const getKnockoutBracket = createServerFn({ method: "GET" })
   });
 
 export const getCompetitionTeams = createServerFn({ method: "GET" })
-  .inputValidator((d: { competition?: string; seasonId?: string }) => ({
+  .inputValidator((d: { competition?: string; seasonId?: string } = {}) => ({
     competition: d.competition,
     seasonId: d.seasonId,
   }))
@@ -474,20 +509,19 @@ export const getCompetitionTeams = createServerFn({ method: "GET" })
 
     const api = await getApiFootball();
     const apiState = api.createApiState();
-    const rows = await api.apiFootballCached<
-      Array<{
-        team: { id: number; name: string; code: string | null; logo: string | null };
-        venue: { name: string | null } | null;
-      }>
-    >(apiState, `/teams?${api.wcQuery({}, apiState)}`, 86_400_000);
+    const rows = await api.apiFootballCached<any[]>(
+      apiState, 
+      `/competitions/WC/teams`, 
+      86_400_000
+    );
 
-    const teams: ApiTeam[] = rows.map((row) => ({
-      id: row.team.id,
-      name: row.team.name,
-      shortName: row.team.name,
-      tla: row.team.code ?? row.team.name.slice(0, 3).toUpperCase(),
-      crest: row.team.logo ?? "",
-      venue: row.venue?.name ?? undefined,
+    const teams: ApiTeam[] = rows.map((row: any) => ({
+      id: row.id,
+      name: row.name,
+      shortName: row.shortName || row.name,
+      tla: row.tla || row.name.slice(0, 3).toUpperCase(),
+      crest: row.crest || "",
+      venue: row.venue ?? undefined,
     }));
 
     return {
@@ -548,37 +582,29 @@ export const getTeamProfile = createServerFn({ method: "GET" })
     const api = await getApiFootball();
     const apiState = api.createApiState();
     try {
-      // Find API-Football team ID
-      const teamRes = await api.apiFootballCached<Array<{ team: { id: number } }>>(apiState, `/teams?name=${encodeURIComponent(teamBase.name)}`, 86_400_000);
-      const apiTeam = teamRes?.[0]?.team;
+      // Fetch the full team profile from Football-Data.org
+      const teamRes = await api.apiFootballCached<any>(apiState, `/teams/${teamBase.id}`, 86_400_000);
       
-      if (apiTeam?.id) {
-        // Fetch Coach
-        const coachRes = await api.apiFootballCached<Array<{ name: string; nationality: string; photo: string; age: number }>>(apiState, `/coachs?team=${apiTeam.id}`, 86_400_000);
-        if (coachRes && coachRes.length > 0) {
-           const c = coachRes[0];
+      if (teamRes) {
+        if (teamRes.coach) {
            profile.coach = {
-             name: c.name,
-             nationality: c.nationality,
-             photo: c.photo,
-             age: c.age,
+             name: teamRes.coach.name,
+             nationality: teamRes.coach.nationality,
            };
         }
 
-        // Fetch Squad
-        const squadRes = await api.apiFootballCached<Array<{ players: Array<{ id: number; name: string; position: string; number: number; photo: string }> }>>(apiState, `/players/squads?team=${apiTeam.id}`, 86_400_000);
-        if (squadRes && squadRes.length > 0 && squadRes[0].players) {
-           profile.squad = squadRes[0].players.map((p) => ({
+        if (teamRes.squad && teamRes.squad.length > 0) {
+           profile.squad = teamRes.squad.map((p: any) => ({
              id: p.id,
              name: p.name,
-             position: p.position,
-             number: p.number,
-             photo: p.photo
+             position: p.position || "Unknown",
+             number: p.shirtNumber || 0,
+             photo: ""
            }));
         }
       }
     } catch (e) {
-      console.error("Failed to fetch team profile from API-Football", e);
+      console.error("Failed to fetch team profile from Football-Data.org", e);
     }
 
     return profile;
@@ -588,57 +614,6 @@ export const getTeamProfile = createServerFn({ method: "GET" })
 // API-Football response mapper (used only when LIVE_MODE is on)
 // ─────────────────────────────────────────────
 
-function mapFixtureToMatch(row: ApiFixtureResponse): ApiMatch {
-  const { fixture, league, teams, goals } = row;
-  const homeGoals = goals.home;
-  const awayGoals = goals.away;
-  let winner: string | null = null;
-  if (homeGoals != null && awayGoals != null && /FT|AET|PEN/i.test(fixture.status.short)) {
-    if (homeGoals > awayGoals) {
-      winner = "HOME_TEAM";
-    } else if (homeGoals < awayGoals) {
-      winner = "AWAY_TEAM";
-    } else {
-      const penHome = row.score?.penalty?.home;
-      const penAway = row.score?.penalty?.away;
-      if (penHome != null && penAway != null && penHome !== penAway) {
-        winner = penHome > penAway ? "HOME_TEAM" : "AWAY_TEAM";
-      } else {
-        winner = "DRAW";
-      }
-    }
-  }
-  return {
-    id: fixture.id,
-    utcDate: fixture.date,
-    status: fixture.status.short,
-    matchday: null,
-    stage: league.round,
-    group: league.group ?? null,
-    competition: {
-      id: league.id,
-      name: league.name,
-      code: String(league.id),
-      emblem: league.logo ?? "",
-    },
-    homeTeam: {
-      id: teams.home.id,
-      name: teams.home.name,
-      shortName: teams.home.name,
-      tla: teams.home.code ?? teams.home.name.slice(0, 3).toUpperCase(),
-      crest: teams.home.logo ?? "",
-    },
-    awayTeam: {
-      id: teams.away.id,
-      name: teams.away.name,
-      shortName: teams.away.name,
-      tla: teams.away.code ?? teams.away.name.slice(0, 3).toUpperCase(),
-      crest: teams.away.logo ?? "",
-    },
-    score: {
-      fullTime: { home: homeGoals, away: awayGoals },
-      winner,
-    },
-    venue: fixture.venue?.name ?? null,
-  };
+function mapFixtureToMatch(row: FootballDataMatch): ApiMatch {
+  return row as ApiMatch;
 }

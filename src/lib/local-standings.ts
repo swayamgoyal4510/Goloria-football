@@ -1,5 +1,5 @@
-import { WC_2026_FIXTURES } from "@/data/wc2026-fixtures"; 
 import { WC_2026_GROUPS } from "@/data/wc2026-groups"; 
+import type { ApiMatch } from "@/lib/football.functions";
 
 export interface StandingRow {
   teamId: string;
@@ -14,7 +14,7 @@ export interface StandingRow {
   points: number;
 }
 
-export function computeGroupStandings(groupLetter: string): StandingRow[] {
+export function computeGroupStandings(groupLetter: string, fixtures: ApiMatch[]): StandingRow[] {
   const groupId = `Group ${groupLetter}`;
   const group = WC_2026_GROUPS.find(g => g.id === groupLetter);
   if (!group) return [];
@@ -31,20 +31,20 @@ export function computeGroupStandings(groupLetter: string): StandingRow[] {
   }
 
   // 2. Process only finished matches with valid scores
-  const playedFixtures = WC_2026_FIXTURES.filter(
+  const playedFixtures = fixtures.filter(
     m => m.group === groupId &&
-    m.homeScore !== null &&
-    m.awayScore !== null &&
-    m.status === "FT"
+    m.score?.fullTime?.home !== null && m.score?.fullTime?.home !== undefined &&
+    m.score?.fullTime?.away !== null && m.score?.fullTime?.away !== undefined &&
+    (m.status === "FT" || m.status === "FINISHED" || m.status === "AET" || m.status === "PEN")
   );
 
   for (const m of playedFixtures) {
-    const home = table[m.homeTeam];
-    const away = table[m.awayTeam];
+    const home = table[m.homeTeam.tla];
+    const away = table[m.awayTeam.tla];
     if (!home || !away) continue;
 
-    const hg = m.homeScore ?? 0;
-    const ag = m.awayScore ?? 0;
+    const hg = m.score.fullTime.home ?? 0;
+    const ag = m.score.fullTime.away ?? 0;
 
     home.played++; away.played++;
     home.goalsFor += hg; home.goalsAgainst += ag;
