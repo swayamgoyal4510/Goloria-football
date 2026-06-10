@@ -270,7 +270,7 @@ export const getRecentMatches = createServerFn({ method: "GET" })
     const rows = await api.apiFootballCached<ApiFixtureResponse[]>(
       apiState,
       `/fixtures?${api.wcQuery({ status: FINISHED_STATUSES }, apiState)}`,
-      180_000,
+      3_600_000,
     );
     const matches = sortByKickoff(rows.map(mapFixtureToMatch))
       .reverse()
@@ -389,7 +389,7 @@ export const getScorers = createServerFn({ method: "GET" })
           games: { played: number | null };
         }>;
       }>
-    >(apiState, `/players/topscorers?${api.wcQuery({}, apiState)}`, 300_000);
+    >(apiState, `/players/topscorers?${api.wcQuery({}, apiState)}`, 3_600_000);
 
     const scorers: ApiScorer[] = rows
       .map((row) => {
